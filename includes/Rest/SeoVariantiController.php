@@ -141,14 +141,16 @@ class SeoVariantiController {
 		if ( ! $prodotto || $prodotto->is_type( 'variation' ) ) {
 			return new WP_Error(
 				'push_contempt_prodotto_non_trovato',
-				"Nessun prodotto con id {$prodotto_id}",
+				/* translators: %d: product ID. */
+				sprintf( __( 'No product with ID %d', 'push-contempt' ), $prodotto_id ),
 				array( 'status' => 404 )
 			);
 		}
 		if ( ! $prodotto instanceof \WC_Product_Variable ) {
 			return new WP_Error(
 				'push_contempt_prodotto_non_variabile',
-				"Il prodotto {$prodotto_id} e' di tipo {$prodotto->get_type()}, non variabile: non ha varianti.",
+				/* translators: 1: product ID, 2: product type. */
+				sprintf( __( 'Product %1$d is of type %2$s, not variable: it has no variations.', 'push-contempt' ), $prodotto_id, $prodotto->get_type() ),
 				array( 'status' => 400 )
 			);
 		}
@@ -273,7 +275,8 @@ class SeoVariantiController {
 		if ( $estranee ) {
 			return new WP_Error(
 				'push_contempt_variante_non_del_prodotto',
-				'Le varianti ' . implode( ', ', $estranee ) . " non appartengono al prodotto {$prodotto_id}: non e' stato scritto niente.",
+				/* translators: 1: variation IDs, 2: product ID. */
+				sprintf( __( 'The variations %1$s do not belong to product %2$d: nothing was written.', 'push-contempt' ), implode( ', ', $estranee ), $prodotto_id ),
 				array( 'status' => 400 )
 			);
 		}
@@ -282,7 +285,8 @@ class SeoVariantiController {
 		if ( $conflitti ) {
 			return new WP_Error(
 				'push_contempt_sku_in_uso',
-				'SKU gia\' in uso: ' . implode( '; ', $conflitti ) . ". Non e' stato scritto niente.",
+				/* translators: %s: the SKU conflicts. */
+				sprintf( __( 'SKU already in use: %s. Nothing was written.', 'push-contempt' ), implode( '; ', $conflitti ) ),
 				array( 'status' => 409 )
 			);
 		}
@@ -344,14 +348,16 @@ class SeoVariantiController {
 			}
 			$sku = trim( (string) $voce['sku'] );
 			if ( isset( $visti[ strtolower( $sku ) ] ) ) {
-				$conflitti[] = "\"{$sku}\" e' dato sia alla variante {$visti[ strtolower( $sku ) ]} sia alla {$variante_id}";
+				/* translators: 1: SKU, 2: first variation ID, 3: second variation ID. */
+				$conflitti[] = sprintf( __( '"%1$s" is given both to variation %2$d and to %3$d', 'push-contempt' ), $sku, $visti[ strtolower( $sku ) ], $variante_id );
 				continue;
 			}
 			$visti[ strtolower( $sku ) ] = $variante_id;
 
 			$altro = (int) wc_get_product_id_by_sku( $sku );
 			if ( $altro && $altro !== (int) $variante_id ) {
-				$conflitti[] = "\"{$sku}\" e' gia' del prodotto {$altro}";
+				/* translators: 1: SKU, 2: product ID. */
+				$conflitti[] = sprintf( __( '"%1$s" already belongs to product %2$d', 'push-contempt' ), $sku, $altro );
 			}
 		}
 		return $conflitti;

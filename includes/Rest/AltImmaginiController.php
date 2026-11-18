@@ -98,7 +98,8 @@ class AltImmaginiController {
 		if ( ! $prodotto || $prodotto->is_type( 'variation' ) ) {
 			return new WP_Error(
 				'push_contempt_prodotto_non_trovato',
-				"Nessun prodotto con id {$prodotto_id}",
+				/* translators: %d: product ID. */
+				sprintf( __( 'No product with ID %d', 'push-contempt' ), $prodotto_id ),
 				array( 'status' => 404 )
 			);
 		}
@@ -257,7 +258,8 @@ class AltImmaginiController {
 		if ( $estranee ) {
 			return new WP_Error(
 				'push_contempt_immagine_non_del_prodotto',
-				'Le immagini ' . implode( ', ', $estranee ) . " non appartengono al prodotto {$prodotto_id}: non e' stato scritto niente.",
+				/* translators: 1: attachment IDs, 2: product ID. */
+				sprintf( __( 'The images %1$s do not belong to product %2$d: nothing was written.', 'push-contempt' ), implode( ', ', $estranee ), $prodotto_id ),
 				array( 'status' => 400 )
 			);
 		}

@@ -1,6 +1,11 @@
 import apiFetch from '@wordpress/api-fetch';
 import { Button, Notice, Spinner } from '@wordpress/components';
-import { useEffect, useState } from '@wordpress/element';
+import {
+	createInterpolateElement,
+	useEffect,
+	useState,
+} from '@wordpress/element';
+import { __, sprintf } from '@wordpress/i18n';
 
 /**
  * Notice di stato del collegamento push_contempt_mcp, letto dal last_used
@@ -15,7 +20,15 @@ export default function StatoCollegamentoAI( { onNavigate } ) {
 	useEffect( () => {
 		apiFetch( { path: '/push-contempt/v1/credenziali' } )
 			.then( setStato )
-			.catch( ( err ) => setErrore( err.message || 'Errore nel controllo dello stato.' ) );
+			.catch( ( err ) =>
+				setErrore(
+					err.message ||
+						__(
+							'Error while checking the status.',
+							'push-contempt'
+						)
+				)
+			);
 	}, [] );
 
 	if ( ! stato && ! errore ) {
@@ -24,7 +37,11 @@ export default function StatoCollegamentoAI( { onNavigate } ) {
 
 	if ( errore ) {
 		return (
-			<Notice status="error" isDismissible={ false } style={ { maxWidth: '640px', marginBottom: '16px' } }>
+			<Notice
+				status="error"
+				isDismissible={ false }
+				style={ { maxWidth: '640px', marginBottom: '16px' } }
+			>
 				{ errore }
 			</Notice>
 		);
@@ -32,12 +49,25 @@ export default function StatoCollegamentoAI( { onNavigate } ) {
 
 	if ( ! stato.esiste ) {
 		return (
-			<Notice status="warning" isDismissible={ false } style={ { maxWidth: '640px', marginBottom: '16px' } }>
-				Nessuna credenziale push_contempt_mcp trovata.{ ' ' }
-				<Button variant="link" onClick={ () => onNavigate( 'impostazioni' ) }>
-					Vai a Impostazioni
-				</Button>{ ' ' }
-				per generarla.
+			<Notice
+				status="warning"
+				isDismissible={ false }
+				style={ { maxWidth: '640px', marginBottom: '16px' } }
+			>
+				{ createInterpolateElement(
+					__(
+						'No push_contempt_mcp credentials found. <link>Go to Settings</link> to generate them.',
+						'push-contempt'
+					),
+					{
+						link: (
+							<Button
+								variant="link"
+								onClick={ () => onNavigate( 'impostazioni' ) }
+							/>
+						),
+					}
+				) }
 			</Notice>
 		);
 	}
@@ -49,10 +79,20 @@ export default function StatoCollegamentoAI( { onNavigate } ) {
 			style={ { maxWidth: '640px', marginBottom: '16px' } }
 		>
 			{ stato.ultimo_utilizzo
-				? `Ultimo collegamento di push_contempt_mcp: ${ new Date(
-						stato.ultimo_utilizzo * 1000
-				  ).toLocaleString( 'it-IT' ) }.`
-				: "Credenziali generate, ma push_contempt_mcp non si è ancora collegato da qui." }
+				? sprintf(
+						/* translators: %s: date and time of the last connection. */
+						__(
+							'Last connection of push_contempt_mcp: %s.',
+							'push-contempt'
+						),
+						new Date(
+							stato.ultimo_utilizzo * 1000
+						).toLocaleString()
+				  )
+				: __(
+						'Credentials generated, but push_contempt_mcp has not connected from here yet.',
+						'push-contempt'
+				  ) }
 		</Notice>
 	);
 }

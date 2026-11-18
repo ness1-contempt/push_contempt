@@ -4,7 +4,8 @@
  * confronto con i siti analizzati ("concorrenti"). Sono a scomparsa, chiuse di
  * default, cosi' non occupano spazio a chi le conosce gia'.
  */
-
+import { createInterpolateElement } from '@wordpress/element';
+import { __ } from '@wordpress/i18n';
 const STILE_DETTAGLIO = {
 	maxWidth: '780px',
 	margin: '0 0 16px',
@@ -16,40 +17,67 @@ const STILE_DETTAGLIO = {
 
 const STILE_ELENCO = { margin: '6px 0 6px 18px', listStyle: 'disc' };
 
+/**
+ * Testo tradotto con le parti in grassetto (<strong>) del messaggio.
+ *
+ * @param {string} messaggio Testo con eventuali <strong>...</strong>.
+ */
+function testo( messaggio ) {
+	return createInterpolateElement( messaggio, { strong: <strong /> } );
+}
+
 function Versioni() {
 	return (
 		<>
 			<p>
-				Ogni volta che il tuo assistente AI scrive titolo SEO, meta description e parola chiave di un prodotto,
-				il plugin tiene traccia di <strong>tre versioni</strong>, così non perdi mai niente:
+				{ testo(
+					__(
+						'Every time your AI assistant writes the SEO title, meta description and keyword of a product, the plugin keeps track of <strong>three versions</strong>, so you never lose anything:',
+						'push-contempt'
+					)
+				) }
 			</p>
 			<ul style={ STILE_ELENCO }>
 				<li>
-					<strong>Base</strong>: il punto di partenza, com'era il prodotto prima del primo intervento (di
-					norma quello che avevi in Yoast). Non cambia mentre lavori. Puoi ridefinirla tu con «Usa l'attuale
-					come nuova base»: da quel momento la base non è più l'originale di Yoast, e quello stato non si
-					recupera più.
+					{ testo(
+						__(
+							'<strong>Base</strong>: the starting point, how the product was before the first intervention (normally what you had in Yoast). It does not change while you work. You can redefine it yourself with «Use the current one as the new base»: from that moment the base is no longer the Yoast original, and that state can no longer be recovered.',
+							'push-contempt'
+						)
+					) }
 				</li>
 				<li>
-					<strong>Precedente</strong>: la versione da cui vieni, cioè quella che c'era prima dell'ultima
-					modifica, comprese le correzioni fatte a mano in Yoast.
+					{ testo(
+						__(
+							'<strong>Previous</strong>: the version you come from, i.e. the one there was before the last change, including corrections made by hand in Yoast.',
+							'push-contempt'
+						)
+					) }
 				</li>
 				<li>
-					<strong>Attuale</strong>: quella in uso adesso in Yoast, la stessa che vede Google.
+					{ testo(
+						__(
+							'<strong>Current</strong>: the one in use now in Yoast, the same one Google sees.',
+							'push-contempt'
+						)
+					) }
 				</li>
 			</ul>
 			<p>
-				<strong>Come si usa.</strong> Nella colonna «Versioni» clicca «Mostra versioni» sulla riga di un
-				prodotto: vedi le tre versioni affiancate, con chi le ha scritte (es. «concorrente x.it» o «modifica
-				manuale») e quando. «Torna alla base» e «Torna al precedente» rimettono quei testi in Yoast. La
-				versione che lasci diventa il «precedente», quindi puoi sempre tornare indietro. Per più prodotti
-				insieme spunta «Seleziona» e usa la barra che compare sopra la tabella. Prima di ogni azione ti viene
-				chiesta una conferma.
+				{ testo(
+					__(
+						"<strong>How to use it.</strong> In the «Versions» column click «Show versions» on a product's row: you see the three versions side by side, with who wrote them (e.g. «competitor x.it» or «manual edit») and when. «Back to the base» and «Back to the previous» put those texts back in Yoast. The version you leave becomes the «previous», so you can always go back. For several products at once tick «Select» and use the bar that appears above the table. Before every action you are asked for a confirmation.",
+						'push-contempt'
+					)
+				) }
 			</p>
 			<p>
-				<strong>Da sapere.</strong> Le versioni riguardano solo i tre campi SEO, non la descrizione del
-				prodotto. Un prodotto compare con le versioni solo dopo che il plugin ha scritto i suoi campi SEO
-				almeno una volta; fino ad allora nella colonna c'è un trattino.
+				{ testo(
+					__(
+						'<strong>Good to know.</strong> The versions concern only the three SEO fields, not the product description. A product appears with versions only after the plugin has written its SEO fields at least once; until then there is a dash in the column.',
+						'push-contempt'
+					)
+				) }
 			</p>
 		</>
 	);
@@ -59,39 +87,52 @@ function Concorrenti() {
 	return (
 		<>
 			<p>
-				Qui compaiono i siti che hai fatto analizzare al tuo assistente AI, con un punteggio da 0 a 9 per area.
-				Serve a capire come sono fatti i siti dei concorrenti e dove il tuo si può migliorare.
+				{ __(
+					"Here appear the sites you had your AI assistant analyze, with a score from 0 to 9 per area. It helps to understand how the competitors' sites are built and where yours can improve.",
+					'push-contempt'
+				) }
 			</p>
 			<ol style={ { margin: '6px 0 6px 18px', listStyle: 'decimal' } }>
 				<li>
-					<strong>Chiedi l'analisi</strong> al tuo assistente AI, ad esempio: «Analizza il sito
-					https://… e dimmi com'è messo con la SEO». L'analisi gira sul tuo computer, non sul tuo sito, e
-					richiede da qualche decina di secondi a un paio di minuti.
+					{ testo(
+						__(
+							'<strong>Ask for the analysis</strong> to your AI assistant, for example: «Analyze the site https://… and tell me how its SEO is». The analysis runs on your computer, not on your site, and takes from a few tens of seconds to a couple of minutes.',
+							'push-contempt'
+						)
+					) }
 				</li>
 				<li>
-					<strong>Guarda il risultato qui.</strong> Clicca sul nome di un sito per vedere le prove dietro ogni
-					voto (es. «meta description con testo proprio: 3 su 14») e i limiti che hanno abbassato un'area.
+					{ testo(
+						__(
+							"<strong>See the result here.</strong> Click a site's name to see the evidence behind each score (e.g. «meta descriptions with own text: 3 out of 14») and the limits that lowered an area.",
+							'push-contempt'
+						)
+					) }
 				</li>
 				<li>
-					<strong>Fai analizzare anche il tuo sito.</strong> Compare per primo come «Il tuo sito» e per gli
-					altri vedi la differenza area per area: (+2) vuol dire due punti meglio di te, (−1) un punto peggio.
+					{ testo(
+						__(
+							'<strong>Have your own site analyzed too.</strong> It appears first as «Your site» and for the others you see the difference area by area: (+2) means two points better than you, (−1) one point worse.',
+							'push-contempt'
+						)
+					) }
 				</li>
 				<li>
-					<strong>Decidi tu come usarlo.</strong> Spunta i prodotti nella tabella in alto e vai al pannello
-					«Riscrivi con ispirazione da un concorrente»: scegli il sito, le aree da cui prendere ispirazione
-					(titoli SEO e/o meta description) e, se vuoi, fino a che livello di somiglianza accetti (da 0,
-					nessuna, a 9, copia). Il pannello prepara un messaggio da incollare al tuo assistente, che scrive
-					testi originali e li controlla prima di applicarli: se non hai fissato un livello, lo scegli tu
-					dopo aver visto i risultati e non viene applicato niente prima. Le modifiche portano il nome del
-					concorrente e le puoi annullare dalle versioni.
+					{ testo(
+						__(
+							"<strong>You decide how to use it.</strong> Tick the products in the table above and go to the «Rewrite with inspiration from a competitor» panel: choose the site, the areas to take inspiration from (SEO titles and/or meta description) and, if you want, up to which level of similarity you accept (from 0, none, to 9, copy). The panel prepares a message to paste to your assistant, which writes original texts and checks them before applying them: if you have not set a level, you choose it after seeing the results and nothing is applied before. The changes carry the competitor's name and you can undo them from the versions.",
+							'push-contempt'
+						)
+					) }
 				</li>
 			</ol>
 			<p>
-				<strong>Cosa misura il punteggio.</strong> La struttura SEO del sito: titoli, meta description,
-				intestazioni, dati strutturati, contenuto e aspetti tecnici, su un campione di pagine. Non misura
-				posizionamento, autorevolezza, velocità né qualità dei testi, ed è solo un riferimento: un sito
-				mediocre può essere un buon modello per una sola area. Del sito analizzato qui restano solo i
-				punteggi, mai i suoi testi.
+				{ testo(
+					__(
+						"<strong>What the score measures.</strong> The site's SEO structure: titles, meta descriptions, headings, structured data, content and technical aspects, on a sample of pages. It does not measure ranking, authority, speed or quality of the texts, and it is only a reference: a mediocre site can be a good model for a single area. Of the analyzed site only the scores stay here, never its texts.",
+						'push-contempt'
+					)
+				) }
 			</p>
 		</>
 	);
@@ -102,11 +143,27 @@ function Concorrenti() {
  * @param {string} props.argomento "versioni" o "concorrenti".
  */
 export default function GuidaSeo( { argomento } ) {
-	const titolo = 'versioni' === argomento ? 'Come funzionano le versioni' : 'Come usare il confronto con i concorrenti';
+	const titolo =
+		'versioni' === argomento
+			? __( 'How versions work', 'push-contempt' )
+			: __(
+					'How to use the comparison with competitors',
+					'push-contempt'
+			  );
 	return (
 		<details style={ STILE_DETTAGLIO }>
-			<summary style={ { cursor: 'pointer', fontWeight: 600, padding: '4px 0' } }>{ titolo }</summary>
-			<div style={ { padding: '4px 0 6px' } }>{ 'versioni' === argomento ? <Versioni /> : <Concorrenti /> }</div>
+			<summary
+				style={ {
+					cursor: 'pointer',
+					fontWeight: 600,
+					padding: '4px 0',
+				} }
+			>
+				{ titolo }
+			</summary>
+			<div style={ { padding: '4px 0 6px' } }>
+				{ 'versioni' === argomento ? <Versioni /> : <Concorrenti /> }
+			</div>
 		</details>
 	);
 }

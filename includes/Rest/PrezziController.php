@@ -124,7 +124,7 @@ class PrezziController {
 		if ( ( null === $percentuale ) === ( null === $delta ) ) {
 			return new WP_Error(
 				'push_contempt_parametri_invalidi',
-				'Specificare esattamente uno tra percentuale e delta.',
+				__( 'Specify exactly one of percentuale and delta.', 'push-contempt' ),
 				array( 'status' => 400 )
 			);
 		}
@@ -192,7 +192,7 @@ class PrezziController {
 			if ( ! $prodotto ) {
 				$risultati[] = array(
 					'id'     => $prodotto_id,
-					'errore' => 'Prodotto non trovato',
+					'errore' => __( 'Product not found', 'push-contempt' ),
 				);
 				continue;
 			}

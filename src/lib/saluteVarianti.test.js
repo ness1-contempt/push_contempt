@@ -13,16 +13,16 @@ describe( 'etichettaSaluteVarianti', () => {
 	it( "dice che e' a posto quando non ci sono problemi", () => {
 		expect(
 			etichettaSaluteVarianti( { errori: 0, avvisi: 0, suggerimenti: 0 } )
-		).toBe( 'Varianti a posto' );
+		).toBe( 'Variations all right' );
 	} );
 
 	it( "conta singolare e plurale e salta le gravita' a zero", () => {
 		expect(
 			etichettaSaluteVarianti( { errori: 1, avvisi: 0, suggerimenti: 3 } )
-		).toBe( '1 errore, 3 suggerimenti' );
+		).toBe( '1 error, 3 suggestions' );
 		expect(
 			etichettaSaluteVarianti( { errori: 2, avvisi: 1, suggerimenti: 1 } )
-		).toBe( '2 errori, 1 avviso, 1 suggerimento' );
+		).toBe( '2 errors, 1 warning, 1 suggestion' );
 	} );
 } );
 
@@ -61,6 +61,6 @@ describe( 'messaggioProdottoVariabile', () => {
 				titolo: 'X',
 				parola_chiave_focus: null,
 			} )
-		).toContain( 'nessuna' );
+		).toContain( 'none' );
 	} );
 } );

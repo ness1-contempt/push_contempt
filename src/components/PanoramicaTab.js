@@ -1,9 +1,13 @@
 import apiFetch from '@wordpress/api-fetch';
 import { Notice, Spinner } from '@wordpress/components';
 import { useEffect, useState } from '@wordpress/element';
+import { __, sprintf } from '@wordpress/i18n';
 import BarChart from './BarChart';
 import StatCard from './StatCard';
-import { SOGLIA_DESCRIZIONE_DEFAULT, SOGLIA_SCORTE_DEFAULT } from '../constants';
+import {
+	SOGLIA_DESCRIZIONE_DEFAULT,
+	SOGLIA_SCORTE_DEFAULT,
+} from '../constants';
 import etichettaScorta from '../lib/etichettaScorta';
 
 const COLORE_ESAURITO = '#d63638';
@@ -20,22 +24,37 @@ export default function PanoramicaTab( { onNavigate } ) {
 
 	useEffect( () => {
 		Promise.all( [
-			apiFetch( { path: `/push-contempt/v1/scorte?soglia=${ SOGLIA_SCORTE_DEFAULT }` } ),
+			apiFetch( {
+				path: `/push-contempt/v1/scorte?soglia=${ SOGLIA_SCORTE_DEFAULT }`,
+			} ),
 			apiFetch( { path: '/push-contempt/v1/vendite?periodo=1_mese' } ),
 			apiFetch( {
 				path: `/push-contempt/v1/salute-catalogo?soglia_descrizione=${ SOGLIA_DESCRIZIONE_DEFAULT }`,
 			} ),
 		] )
-			.then( ( [ scorte, vendite, salute ] ) => setDati( { scorte, vendite, salute } ) )
-			.catch( ( err ) => setErrore( err.message || 'Errore nel caricamento.' ) );
+			.then( ( [ scorte, vendite, salute ] ) =>
+				setDati( { scorte, vendite, salute } )
+			)
+			.catch( ( err ) =>
+				setErrore(
+					err.message || __( 'Error while loading.', 'push-contempt' )
+				)
+			);
 	}, [] );
 
 	return (
 		<div style={ { marginTop: '16px' } }>
-			<p style={ { maxWidth: '780px', marginBottom: '16px', color: '#50575e' } }>
-				Prima lettura del negozio: scorte critiche, vendite dell'ultimo mese e problemi nel catalogo, con le
-				soglie di default delle rispettive tab. Clicca "Vai a..." su ogni riquadro per i filtri e l'elenco
-				completo.
+			<p
+				style={ {
+					maxWidth: '780px',
+					marginBottom: '16px',
+					color: '#50575e',
+				} }
+			>
+				{ __(
+					'First look at the shop: critical stock, last month\'s sales and catalog problems, with the default thresholds of the respective tabs. Click "Go to..." on each box for the filters and the full list.',
+					'push-contempt'
+				) }
 			</p>
 
 			{ errore && (
@@ -56,15 +75,25 @@ function Riquadri( { dati, onNavigate } ) {
 		etichetta: etichettaScorta( prodotto ),
 		valore: prodotto.scorte ?? 0,
 		colore: prodotto.esaurito ? COLORE_ESAURITO : COLORE_NORMALE,
-		etichettaValore: prodotto.esaurito ? 'Esaurito' : String( prodotto.scorte ),
+		etichettaValore: prodotto.esaurito
+			? __( 'Out of stock', 'push-contempt' )
+			: String( prodotto.scorte ),
 	} ) );
 
-	const righeVendite = dati.vendite.piu_venduti.slice( 0, 5 ).map( ( riga ) => ( {
-		etichetta: riga.titolo,
-		valore: riga.quantita_venduta,
-		colore: COLORE_NORMALE,
-		etichettaValore: `${ riga.quantita_venduta } pz`,
-	} ) );
+	const righeVendite = dati.vendite.piu_venduti
+		.slice( 0, 5 )
+		.map( ( riga ) => ( {
+			etichetta: riga.titolo,
+			valore: riga.quantita_venduta,
+			colore: COLORE_NORMALE,
+			etichettaValore: sprintf(
+				/* translators: %d: number of pieces sold. */ __(
+					'%d pcs',
+					'push-contempt'
+				),
+				riga.quantita_venduta
+			),
+		} ) );
 
 	const conteggiProblemi = {};
 	dati.salute.forEach( ( prodotto ) =>
@@ -72,7 +101,8 @@ function Riquadri( { dati, onNavigate } ) {
 			// Il testo della descrizione troppo corta include la soglia scelta
 			// ("... meno di 50 caratteri"): si raggruppa sulla parte fissa.
 			const chiave = problema.split( ' (' )[ 0 ];
-			conteggiProblemi[ chiave ] = ( conteggiProblemi[ chiave ] || 0 ) + 1;
+			conteggiProblemi[ chiave ] =
+				( conteggiProblemi[ chiave ] || 0 ) + 1;
 		} )
 	);
 	const righeSalute = Object.entries( conteggiProblemi )
@@ -87,43 +117,98 @@ function Riquadri( { dati, onNavigate } ) {
 	return (
 		<div style={ { display: 'flex', gap: '16px', flexWrap: 'wrap' } }>
 			<StatCard
-				titolo="Scorte"
+				titolo={ __( 'Stock', 'push-contempt' ) }
 				valoreGrande={ dati.scorte.length }
-				descrizione={ `Prodotti (o varianti) esauriti o con scorte pari o sotto ${ SOGLIA_SCORTE_DEFAULT } unita'.` }
-				azioneLabel="Vai a Scorte →"
+				descrizione={ sprintf(
+					/* translators: %d: stock threshold. */
+					__(
+						'Products (or variations) out of stock or with stock at or below %d units.',
+						'push-contempt'
+					),
+					SOGLIA_SCORTE_DEFAULT
+				) }
+				azioneLabel={ __( 'Go to Stock →', 'push-contempt' ) }
 				onAzione={ () => onNavigate( 'scorte' ) }
 			>
-				{ 0 === righeScorte.length && <p>Nessun prodotto sotto scorta.</p> }
+				{ 0 === righeScorte.length && (
+					<p>
+						{ __(
+							'No product below the threshold.',
+							'push-contempt'
+						) }
+					</p>
+				) }
 				{ righeScorte.length > 0 && (
 					<>
 						<BarChart righe={ righeScorte } />
-						<div style={ { display: 'flex', gap: '16px', marginTop: '8px', fontSize: '12px', color: '#50575e' } }>
-							<Legenda colore={ COLORE_ESAURITO } etichetta="Esaurito" />
-							<Legenda colore={ COLORE_NORMALE } etichetta="Sotto soglia" />
+						<div
+							style={ {
+								display: 'flex',
+								gap: '16px',
+								marginTop: '8px',
+								fontSize: '12px',
+								color: '#50575e',
+							} }
+						>
+							<Legenda
+								colore={ COLORE_ESAURITO }
+								etichetta={ __(
+									'Out of stock',
+									'push-contempt'
+								) }
+							/>
+							<Legenda
+								colore={ COLORE_NORMALE }
+								etichetta={ __(
+									'Below threshold',
+									'push-contempt'
+								) }
+							/>
 						</div>
 					</>
 				) }
 			</StatCard>
 
 			<StatCard
-				titolo="Vendite"
+				titolo={ __( 'Sales', 'push-contempt' ) }
 				valoreGrande={ `€ ${ dati.vendite.ricavo_totale_periodo }` }
-				descrizione={ `Ricavo netto nell'ultimo mese (dal ${ dati.vendite.dal }). Prodotti più venduti per quantita'.` }
-				azioneLabel="Vai a Vendite →"
+				descrizione={ sprintf(
+					/* translators: %s: start date. */
+					__(
+						'Net revenue in the last month (since %s). Best-selling products by quantity.',
+						'push-contempt'
+					),
+					dati.vendite.dal
+				) }
+				azioneLabel={ __( 'Go to Sales →', 'push-contempt' ) }
 				onAzione={ () => onNavigate( 'vendite' ) }
 			>
-				{ 0 === righeVendite.length && <p>Nessuna vendita nel periodo.</p> }
-				{ righeVendite.length > 0 && <BarChart righe={ righeVendite } /> }
+				{ 0 === righeVendite.length && (
+					<p>{ __( 'No sales in the period.', 'push-contempt' ) }</p>
+				) }
+				{ righeVendite.length > 0 && (
+					<BarChart righe={ righeVendite } />
+				) }
 			</StatCard>
 
 			<StatCard
-				titolo="Salute catalogo"
+				titolo={ __( 'Catalog health', 'push-contempt' ) }
 				valoreGrande={ dati.salute.length }
-				descrizione="Prodotti pubblicati con almeno un problema, per tipo di problema piu' frequente."
-				azioneLabel="Vai a Salute catalogo →"
+				descrizione={ __(
+					'Published products with at least one problem, by most frequent type of problem.',
+					'push-contempt'
+				) }
+				azioneLabel={ __( 'Go to Catalog health →', 'push-contempt' ) }
 				onAzione={ () => onNavigate( 'salute-catalogo' ) }
 			>
-				{ 0 === righeSalute.length && <p>Nessun problema trovato nel catalogo.</p> }
+				{ 0 === righeSalute.length && (
+					<p>
+						{ __(
+							'No problems found in the catalog.',
+							'push-contempt'
+						) }
+					</p>
+				) }
 				{ righeSalute.length > 0 && <BarChart righe={ righeSalute } /> }
 			</StatCard>
 		</div>
@@ -132,8 +217,21 @@ function Riquadri( { dati, onNavigate } ) {
 
 function Legenda( { colore, etichetta } ) {
 	return (
-		<span style={ { display: 'inline-flex', alignItems: 'center', gap: '4px' } }>
-			<span style={ { width: '10px', height: '10px', background: colore, borderRadius: '2px' } } />
+		<span
+			style={ {
+				display: 'inline-flex',
+				alignItems: 'center',
+				gap: '4px',
+			} }
+		>
+			<span
+				style={ {
+					width: '10px',
+					height: '10px',
+					background: colore,
+					borderRadius: '2px',
+				} }
+			/>
 			{ etichetta }
 		</span>
 	);

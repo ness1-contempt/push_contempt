@@ -55,11 +55,12 @@ class PercorsoCategorie {
 		if ( ! is_array( $percorso ) || array() === $percorso ) {
 			return array(
 				'percorso' => array(),
-				'errori'   => array( 'Il percorso delle categorie e\' vuoto.' ),
+				'errori'   => array( __( 'The category path is empty.', 'push-contempt' ) ),
 			);
 		}
 		if ( count( $percorso ) > self::MAX_LIVELLI ) {
-			$errori[] = 'Troppi livelli di categorie (' . count( $percorso ) . '): al massimo ' . self::MAX_LIVELLI . '.';
+			/* translators: 1: number of levels given, 2: maximum number of levels. */
+			$errori[] = sprintf( __( 'Too many category levels (%1$d): at most %2$d.', 'push-contempt' ), count( $percorso ), self::MAX_LIVELLI );
 		}
 
 		$puliti = array();
@@ -67,15 +68,18 @@ class PercorsoCategorie {
 		foreach ( array_values( $percorso ) as $posizione => $nome ) {
 			$nome = trim( (string) preg_replace( '/\s+/u', ' ', is_scalar( $nome ) ? (string) $nome : '' ) );
 			if ( '' === $nome ) {
-				$errori[] = 'Il livello n. ' . ( $posizione + 1 ) . ' del percorso non ha un nome.';
+				/* translators: %d: position of the level in the path. */
+				$errori[] = sprintf( __( 'Level no. %d of the path has no name.', 'push-contempt' ), $posizione + 1 );
 				continue;
 			}
 			if ( mb_strlen( $nome ) > self::MAX_LUNGHEZZA ) {
-				$errori[] = "Il nome della categoria «{$nome}» e' troppo lungo.";
+				/* translators: %s: category name. */
+				$errori[] = sprintf( __( 'The category name «%s» is too long.', 'push-contempt' ), $nome );
 			}
 			$chiave = self::normalizza( $nome );
 			if ( isset( $visti[ $chiave ] ) ) {
-				$errori[] = "La categoria «{$nome}» compare piu' di una volta nello stesso percorso.";
+				/* translators: %s: category name. */
+				$errori[] = sprintf( __( 'The category «%s» appears more than once in the same path.', 'push-contempt' ), $nome );
 			}
 			$visti[ $chiave ] = true;
 			$puliti[]         = $nome;
@@ -112,8 +116,9 @@ class PercorsoCategorie {
 			$atteso    = implode( ' > ', $cammino );
 
 			if ( count( $trovate ) > 1 ) {
-				$dove      = array_map( static fn( $c ) => self::percorso_di( $c, $categorie ), $trovate );
-				$errori[]  = 'Esistono ' . count( $trovate ) . " categorie chiamate «{$nome}» (" . implode( '; ', $dove ) . '): i nomi delle categorie devono essere unici, sistemale su WooCommerce.';
+				$dove = array_map( static fn( $c ) => self::percorso_di( $c, $categorie ), $trovate );
+				/* translators: 1: number of categories, 2: category name, 3: where they are. */
+				$errori[]  = sprintf( __( 'There are %1$d categories named «%2$s» (%3$s): category names must be unique, fix them in WooCommerce.', 'push-contempt' ), count( $trovate ), $nome, implode( '; ', $dove ) );
 				$livelli[] = array(
 					'nome'     => $nome,
 					'stato'    => 'conflitto',
@@ -148,9 +153,14 @@ class PercorsoCategorie {
 				continue;
 			}
 
-			$trovato   = self::percorso_di( $esistente, $categorie );
-			$errori[]  = "La categoria «{$nome}» esiste gia' come «{$trovato}», ma la cartella la vuole in «{$atteso}»: " .
-				'un nome di categoria deve esistere una volta sola. Sposta la cartella o la categoria cosi\' che coincidano.';
+			$trovato  = self::percorso_di( $esistente, $categorie );
+			$errori[] = sprintf(
+				/* translators: 1: category name, 2: where the category is, 3: where the folder wants it. */
+				__( 'The category «%1$s» already exists as «%2$s», but the folder wants it in «%3$s»: a category name must exist only once. Move the folder or the category so that they match.', 'push-contempt' ),
+				$nome,
+				$trovato,
+				$atteso
+			);
 			$livelli[] = array(
 				'nome'     => $nome,
 				'stato'    => 'conflitto',
@@ -207,7 +217,8 @@ class PercorsoCategorie {
 	public static function conflitti_tra_percorsi( array $percorsi ): array {
 		$errori = array();
 		foreach ( self::conflitti_dettaglio( $percorsi ) as $conflitto ) {
-			$errori[] = 'Lo stesso nome di categoria compare in piu\' punti delle cartelle (' . implode( '; ', $conflitto['posti'] ) . '): i nomi delle categorie devono essere unici.';
+			/* translators: %s: the places where the name appears. */
+			$errori[] = sprintf( __( 'The same category name appears in several places in the folders (%s): category names must be unique.', 'push-contempt' ), implode( '; ', $conflitto['posti'] ) );
 		}
 		return $errori;
 	}

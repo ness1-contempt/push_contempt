@@ -27,15 +27,17 @@ class NuovaCategoria {
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags -- logica pura, senza WordPress (wp_strip_all_tags non c'e').
 		$nome = trim( (string) preg_replace( '/\s+/u', ' ', strip_tags( is_scalar( $nome ) ? (string) $nome : '' ) ) );
 		if ( '' === $nome ) {
-			return self::errore( 'nome_vuoto', 'Il nome della categoria e\' vuoto.', 400 );
+			return self::errore( 'nome_vuoto', __( 'The category name is empty.', 'push-contempt' ), 400 );
 		}
 		if ( mb_strlen( $nome ) > PercorsoCategorie::MAX_LUNGHEZZA ) {
-			return self::errore( 'nome_troppo_lungo', "Il nome della categoria e' troppo lungo (al massimo " . PercorsoCategorie::MAX_LUNGHEZZA . ' caratteri).', 400 );
+			/* translators: %d: maximum number of characters. */
+			return self::errore( 'nome_troppo_lungo', sprintf( __( 'The category name is too long (at most %d characters).', 'push-contempt' ), PercorsoCategorie::MAX_LUNGHEZZA ), 400 );
 		}
 
 		$per_id = array_column( $categorie, null, 'id' );
 		if ( $madre > 0 && ! isset( $per_id[ $madre ] ) ) {
-			return self::errore( 'madre_non_trovata', "Nessuna categoria con id {$madre} dove metterla.", 404 );
+			/* translators: %d: category ID. */
+			return self::errore( 'madre_non_trovata', sprintf( __( 'No category with ID %d to put it under.', 'push-contempt' ), $madre ), 404 );
 		}
 
 		$chiave = PercorsoCategorie::normalizza( $nome );
@@ -43,7 +45,12 @@ class NuovaCategoria {
 			if ( PercorsoCategorie::normalizza( (string) $categoria['nome'] ) === $chiave ) {
 				return self::errore(
 					'nome_gia_esistente',
-					"La categoria «{$nome}» esiste gia': " . SpostamentoCategoria::percorso( $categorie, (int) $categoria['id'] ) . '. Un nome di categoria esiste una volta sola nell\'albero: non se ne crea una seconda (per metterla sotto un\'altra, spostala).',
+					sprintf(
+						/* translators: 1: category name, 2: where the category already is. */
+						__( 'The category «%1$s» already exists: %2$s. A category name exists only once in the tree: a second one is not created (to put it under another one, move it).', 'push-contempt' ),
+						$nome,
+						SpostamentoCategoria::percorso( $categorie, (int) $categoria['id'] )
+					),
 					409
 				);
 			}
@@ -52,7 +59,8 @@ class NuovaCategoria {
 		$antenati = SpostamentoCategoria::catena( $per_id, $madre );
 		$livello  = count( $antenati ) + 1;
 		if ( $livello > PercorsoCategorie::MAX_LIVELLI ) {
-			return self::errore( 'troppi_livelli', 'La categoria sarebbe al livello ' . $livello . ': al massimo ' . PercorsoCategorie::MAX_LIVELLI . '.', 400 );
+			/* translators: 1: level of the new category, 2: maximum number of levels. */
+			return self::errore( 'troppi_livelli', sprintf( __( 'The category would be at level %1$d: at most %2$d.', 'push-contempt' ), $livello, PercorsoCategorie::MAX_LIVELLI ), 400 );
 		}
 
 		$nomi_madre = array_map( static fn( int $id ): string => $per_id[ $id ]['nome'], $antenati );

@@ -7,7 +7,11 @@
  */
 export default function LinkProdotto( { id, children } ) {
 	return (
-		<a href={ `post.php?post=${ id }&action=edit` } target="_blank" rel="noopener noreferrer">
+		<a
+			href={ `post.php?post=${ id }&action=edit` }
+			target="_blank"
+			rel="noopener noreferrer"
+		>
 			{ children }
 		</a>
 	);

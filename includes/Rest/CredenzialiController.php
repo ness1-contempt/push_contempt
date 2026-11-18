@@ -98,7 +98,7 @@ class CredenzialiController {
 		if ( ! wp_is_application_passwords_available() ) {
 			return new WP_Error(
 				'push_contempt_app_password_non_disponibile',
-				"Le Application Password di WordPress non sono attive su questo sito (di solito serve HTTPS). Contatta chi gestisce l'hosting.",
+				__( 'WordPress Application Passwords are not active on this site (HTTPS is usually needed). Contact whoever manages the hosting.', 'push-contempt' ),
 				array( 'status' => 400 )
 			);
 		}

@@ -23,7 +23,7 @@ class PricingCalculator {
 	 */
 	public static function nuovo_prezzo( string $prezzo_attuale, ?float $percentuale, ?float $delta ): string {
 		if ( ( null === $percentuale ) === ( null === $delta ) ) {
-			throw new \InvalidArgumentException( 'Specificare esattamente uno tra percentuale e delta.' );
+			throw new \InvalidArgumentException( esc_html__( 'Specify exactly one of percentuale and delta.', 'push-contempt' ) );
 		}
 
 		$attuale = (float) $prezzo_attuale;

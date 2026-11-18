@@ -52,7 +52,7 @@ class PubblicaProdottiControllerTest extends RestTestCase {
 		$this->assertTrue( $dati['solo_anteprima'] );
 		$this->assertSame( $bozza, $dati['da_pubblicare'][0]['id'] );
 		$this->assertSame( '10', $dati['da_pubblicare'][0]['prezzo_min'] );
-		$this->assertContains( 'Nessuna immagine in evidenza.', $dati['da_pubblicare'][0]['avvisi'] );
+		$this->assertContains( 'No featured image.', $dati['da_pubblicare'][0]['avvisi'] );
 		$this->assertNotEmpty( $dati['codice_conferma'] );
 		$this->assertSame( 'draft', get_post_status( $bozza ), 'L\'anteprima non cambia lo stato.' );
 	}

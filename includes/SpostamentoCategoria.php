@@ -29,29 +29,35 @@ class SpostamentoCategoria {
 		$per_id = array_column( $categorie, null, 'id' );
 
 		if ( ! isset( $per_id[ $id ] ) ) {
-			return self::errore( 'categoria_non_trovata', "Nessuna categoria con id {$id}.", 404 );
+			/* translators: %d: category ID. */
+			return self::errore( 'categoria_non_trovata', sprintf( __( 'No category with ID %d.', 'push-contempt' ), $id ), 404 );
 		}
 		if ( $nuova_madre > 0 && ! isset( $per_id[ $nuova_madre ] ) ) {
-			return self::errore( 'nuova_madre_non_trovata', "Nessuna categoria con id {$nuova_madre} dove spostarla.", 404 );
+			/* translators: %d: category ID. */
+			return self::errore( 'nuova_madre_non_trovata', sprintf( __( 'No category with ID %d to move it into.', 'push-contempt' ), $nuova_madre ), 404 );
 		}
 		$categoria = $per_id[ $id ];
 		if ( $id === $predefinita ) {
-			return self::errore( 'categoria_predefinita', "«{$categoria['nome']}» e' la categoria predefinita di WooCommerce: non si sposta.", 400 );
+			/* translators: %s: category name. */
+			return self::errore( 'categoria_predefinita', sprintf( __( '«%s» is the WooCommerce default category: it cannot be moved.', 'push-contempt' ), $categoria['nome'] ), 400 );
 		}
 		if ( (int) $categoria['madre'] === $nuova_madre ) {
-			return self::errore( 'nessun_cambiamento', "«{$categoria['nome']}» e' gia' li': non c'e' niente da spostare.", 400 );
+			/* translators: %s: category name. */
+			return self::errore( 'nessun_cambiamento', sprintf( __( '«%s» is already there: there is nothing to move.', 'push-contempt' ), $categoria['nome'] ), 400 );
 		}
 
 		$discendenti = self::discendenti( $categorie, $id );
 		if ( $nuova_madre === $id || in_array( $nuova_madre, $discendenti, true ) ) {
-			return self::errore( 'spostamento_in_se_stessa', "Non si puo' spostare «{$categoria['nome']}» dentro se stessa o dentro una sua sottocategoria.", 400 );
+			/* translators: %s: category name. */
+			return self::errore( 'spostamento_in_se_stessa', sprintf( __( 'You cannot move «%s» into itself or into one of its subcategories.', 'push-contempt' ), $categoria['nome'] ), 400 );
 		}
 
 		$livelli_madre = self::catena( $per_id, $nuova_madre );
 		$altezza       = self::altezza( $categorie, $id );
 		$livelli_dopo  = count( $livelli_madre ) + $altezza;
 		if ( $livelli_dopo > PercorsoCategorie::MAX_LIVELLI ) {
-			return self::errore( 'troppi_livelli', 'Dopo lo spostamento l\'albero avrebbe ' . $livelli_dopo . ' livelli: al massimo ' . PercorsoCategorie::MAX_LIVELLI . '.', 400 );
+			/* translators: 1: levels after the move, 2: maximum number of levels. */
+			return self::errore( 'troppi_livelli', sprintf( __( 'After the move the tree would have %1$d levels: at most %2$d.', 'push-contempt' ), $livelli_dopo, PercorsoCategorie::MAX_LIVELLI ), 400 );
 		}
 
 		$nomi_prima = self::nomi( $per_id, self::catena( $per_id, $id ) );

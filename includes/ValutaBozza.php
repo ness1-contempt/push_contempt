@@ -32,34 +32,36 @@ class ValutaBozza {
 		$avvisi    = array();
 
 		if ( 'draft' !== $p['stato'] ) {
-			$bloccanti[] = 'Non e\' in bozza (stato: ' . $p['stato'] . '): si pubblicano solo le bozze.';
+			/* translators: %s: current status of the product. */
+			$bloccanti[] = sprintf( __( 'It is not a draft (status: %s): only drafts are published.', 'push-contempt' ), $p['stato'] );
 		}
 		if ( '' === trim( (string) $p['titolo'] ) ) {
-			$bloccanti[] = 'Il titolo e\' vuoto.';
+			$bloccanti[] = __( 'The title is empty.', 'push-contempt' );
 		}
 		if ( null === $p['prezzo_min'] || '' === trim( (string) $p['prezzo_min'] ) ) {
-			$bloccanti[] = 'Nessun prezzo: pubblicato non si potrebbe acquistare.';
+			$bloccanti[] = __( 'No price: once published it could not be bought.', 'push-contempt' );
 		}
 		foreach ( $p['errori_varianti'] as $messaggio ) {
-			$bloccanti[] = 'Varianti: ' . $messaggio;
+			/* translators: %s: a problem with the variations. */
+			$bloccanti[] = sprintf( __( 'Variations: %s', 'push-contempt' ), $messaggio );
 		}
 
 		if ( ! $p['immagine_evidenza'] ) {
-			$avvisi[] = 'Nessuna immagine in evidenza.';
+			$avvisi[] = __( 'No featured image.', 'push-contempt' );
 		}
 		foreach (
 			array(
-				'titolo_seo'       => 'titolo SEO',
-				'meta_description' => 'meta description',
-				'parola_chiave'    => 'parola chiave focus',
-			) as $campo => $nome
+				'titolo_seo'       => __( 'SEO title missing.', 'push-contempt' ),
+				'meta_description' => __( 'Meta description missing.', 'push-contempt' ),
+				'parola_chiave'    => __( 'Focus keyword missing.', 'push-contempt' ),
+			) as $campo => $messaggio
 		) {
 			if ( '' === trim( (string) $p[ $campo ] ) ) {
-				$avvisi[] = ucfirst( $nome ) . ' mancante.';
+				$avvisi[] = $messaggio;
 			}
 		}
 		if ( $p['solo_categoria_predefinita'] ) {
-			$avvisi[] = 'Solo nella categoria predefinita («Senza categoria»).';
+			$avvisi[] = __( 'Only in the default category («Uncategorized»).', 'push-contempt' );
 		}
 
 		return array(

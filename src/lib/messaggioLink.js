@@ -1,3 +1,5 @@
+import { __, sprintf } from '@wordpress/i18n';
+
 /**
  * Messaggio pronto per l'assistente AI del cliente: aggiungere un link in
  * uscita alla descrizione di un prodotto che non ne ha. Il testo resta sul
@@ -9,11 +11,30 @@
  */
 export function messaggioLink( prodotto ) {
 	return (
-		`Aggiungi un link in uscita alla descrizione del prodotto «${ prodotto.titolo }» (ID ${ prodotto.id }).\n\n` +
-		'1. Leggi la descrizione attuale con leggi_descrizione_prodotto e i link che ha già con analizza_link_prodotto.\n' +
-		'2. Scegli un link pertinente verso una fonte autorevole (sito del produttore, scheda tecnica ufficiale) ' +
-		'e inseriscilo nel testo in modo naturale, senza cambiare il resto.\n' +
-		'3. Scrivi la nuova descrizione con aggiorna_descrizione_prodotto e mostrami prima e dopo.'
+		sprintf(
+			/* translators: 1: product name, 2: product ID. */
+			__(
+				'Add an outgoing link to the description of the product «%1$s» (ID %2$d).',
+				'push-contempt'
+			),
+			prodotto.titolo,
+			prodotto.id
+		) +
+		'\n\n' +
+		__(
+			'1. Read the current description with leggi_descrizione_prodotto and the links it already has with analizza_link_prodotto.',
+			'push-contempt'
+		) +
+		'\n' +
+		__(
+			'2. Choose a relevant link to an authoritative source (manufacturer site, official data sheet) and insert it in the text naturally, without changing the rest.',
+			'push-contempt'
+		) +
+		'\n' +
+		__(
+			'3. Write the new description with aggiorna_descrizione_prodotto and show me before and after.',
+			'push-contempt'
+		)
 	);
 }
 
@@ -25,10 +46,10 @@ export function messaggioLink( prodotto ) {
  */
 export function esitoLink( riga ) {
 	if ( ! riga.ha_link_in_uscita && 0 === riga.totale_interni ) {
-		return 'Nessun link';
+		return __( 'No links', 'push-contempt' );
 	}
 	if ( ! riga.ha_link_in_uscita ) {
-		return 'Manca il link in uscita';
+		return __( 'Outgoing link missing', 'push-contempt' );
 	}
 	return 'OK';
 }

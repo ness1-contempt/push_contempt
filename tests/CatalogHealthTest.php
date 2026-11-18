@@ -55,7 +55,7 @@ class CatalogHealthTest extends TestCase {
 	 */
 	public function test_segnala_nessuna_immagine(): void {
 		$problemi = CatalogHealth::problemi( $this->prodotto( array( 'ha_immagine' => false ) ), 50 );
-		$this->assertContains( 'Nessuna immagine in evidenza', $problemi );
+		$this->assertContains( 'No featured image', $problemi );
 	}
 
 	/**
@@ -63,7 +63,7 @@ class CatalogHealthTest extends TestCase {
 	 */
 	public function test_segnala_nessuna_categoria(): void {
 		$problemi = CatalogHealth::problemi( $this->prodotto( array( 'numero_categorie' => 0 ) ), 50 );
-		$this->assertContains( 'Nessuna categoria', $problemi );
+		$this->assertContains( 'No category', $problemi );
 	}
 
 	/**
@@ -71,7 +71,7 @@ class CatalogHealthTest extends TestCase {
 	 */
 	public function test_segnala_prezzo_mancante_solo_se_il_prezzo_sta_sul_prodotto(): void {
 		$semplice = CatalogHealth::problemi( $this->prodotto( array( 'prezzo_regolare' => null ) ), 50 );
-		$this->assertTrue( $this->contiene_sottostringa( $semplice, 'Prezzo' ) );
+		$this->assertTrue( $this->contiene_sottostringa( $semplice, 'price' ) );
 
 		$variabile = CatalogHealth::problemi(
 			$this->prodotto(
@@ -93,7 +93,7 @@ class CatalogHealthTest extends TestCase {
 			$this->prodotto( array( 'descrizione' => '<p>Troppo corta</p>' ) ),
 			50
 		);
-		$this->assertTrue( $this->contiene_sottostringa( $problemi, 'Descrizione' ) );
+		$this->assertTrue( $this->contiene_sottostringa( $problemi, 'Description' ) );
 	}
 
 	/**

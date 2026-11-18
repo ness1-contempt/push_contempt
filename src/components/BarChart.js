@@ -11,7 +11,12 @@ export default function BarChart( { righe } ) {
 			{ righe.map( ( riga, indice ) => (
 				<div
 					key={ indice }
-					style={ { display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' } }
+					style={ {
+						display: 'flex',
+						alignItems: 'center',
+						gap: '8px',
+						marginBottom: '6px',
+					} }
 				>
 					<span
 						title={ riga.etichetta }
@@ -27,7 +32,13 @@ export default function BarChart( { righe } ) {
 					>
 						{ riga.etichetta }
 					</span>
-					<div style={ { flex: 1, background: '#f0f0f1', height: '14px' } }>
+					<div
+						style={ {
+							flex: 1,
+							background: '#f0f0f1',
+							height: '14px',
+						} }
+					>
 						<div
 							style={ {
 								width: `${ ( riga.valore / massimo ) * 100 }%`,

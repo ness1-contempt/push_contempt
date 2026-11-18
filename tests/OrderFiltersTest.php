@@ -41,7 +41,7 @@ class OrderFiltersTest extends TestCase {
 	 */
 	public function test_parse_stati_rifiuta_stato_inesistente(): void {
 		$this->expectException( InvalidArgumentException::class );
-		$this->expectExceptionMessage( 'Validi: pending, processing' );
+		$this->expectExceptionMessage( 'Valid ones: pending, processing' );
 		OrderFilters::parse_stati( 'evaso', self::VALIDI );
 	}
 

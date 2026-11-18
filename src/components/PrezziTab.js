@@ -11,6 +11,7 @@ import {
 	TextControl,
 } from '@wordpress/components';
 import { useEffect, useState } from '@wordpress/element';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import LinkProdotto from './LinkProdotto';
 
 /**
@@ -70,8 +71,12 @@ export default function PrezziTab() {
 	// Categorie prodotto per il menu a tendina: endpoint nativo di WordPress,
 	// WooCommerce registra "product_cat" come tassonomia REST-abilitata.
 	useEffect( () => {
-		apiFetch( { path: '/wp/v2/product_cat?per_page=100&orderby=name&order=asc' } )
-			.then( ( risposta ) => setCategorie( risposta.filter( ( cat ) => cat.count > 0 ) ) )
+		apiFetch( {
+			path: '/wp/v2/product_cat?per_page=100&orderby=name&order=asc',
+		} )
+			.then( ( risposta ) =>
+				setCategorie( risposta.filter( ( cat ) => cat.count > 0 ) )
+			)
 			.catch( () => setCategorie( [] ) );
 	}, [] );
 
@@ -86,7 +91,11 @@ export default function PrezziTab() {
 		}
 
 		setCaricamentoProdotti( true );
-		apiFetch( { path: `/wc/store/v1/products?category=${ encodeURIComponent( categoria ) }&per_page=100` } )
+		apiFetch( {
+			path: `/wc/store/v1/products?category=${ encodeURIComponent(
+				categoria
+			) }&per_page=100`,
+		} )
 			.then( setProdottiCategoria )
 			.catch( () => setProdottiCategoria( [] ) )
 			.finally( () => setCaricamentoProdotti( false ) );
@@ -94,7 +103,12 @@ export default function PrezziTab() {
 
 	const calcola = () => {
 		if ( '' === categoria || ( '' === percentuale ) === ( '' === delta ) ) {
-			setErrore( 'Specificare una categoria ed esattamente uno tra percentuale e delta.' );
+			setErrore(
+				__(
+					'Specify a category and exactly one of percentage and delta.',
+					'push-contempt'
+				)
+			);
 			return;
 		}
 
@@ -110,25 +124,41 @@ export default function PrezziTab() {
 			parametri.set( 'delta', delta );
 		}
 
-		apiFetch( { path: `/push-contempt/v1/prezzi/calcola?${ parametri.toString() }` } )
+		apiFetch( {
+			path: `/push-contempt/v1/prezzi/calcola?${ parametri.toString() }`,
+		} )
 			.then( ( risposta ) => {
 				// Se l'utente ha scelto solo alcuni prodotti dal menu, l'anteprima
 				// si restringe a quelli (nessuna modifica lato REST: filtro lato client).
 				if ( prodottiScelti.length > 0 ) {
-					const idScelti = new Set( prodottiScelti.map( ( token ) => idDaEtichetta( token ) ) );
+					const idScelti = new Set(
+						prodottiScelti.map( ( token ) =>
+							idDaEtichetta( token )
+						)
+					);
 					risposta = {
 						...risposta,
-						aggiornamenti: risposta.aggiornamenti.filter( ( riga ) => idScelti.has( riga.id ) ),
-						prodotti_variabili_esclusi: risposta.prodotti_variabili_esclusi.filter( ( riga ) =>
-							idScelti.has( riga.id )
+						aggiornamenti: risposta.aggiornamenti.filter(
+							( riga ) => idScelti.has( riga.id )
 						),
+						prodotti_variabili_esclusi:
+							risposta.prodotti_variabili_esclusi.filter(
+								( riga ) => idScelti.has( riga.id )
+							),
 					};
 				}
 				setAnteprima( risposta );
 				// Di default tutti i prodotti proposti sono selezionati per lo sconto.
-				setSelezionati( new Set( risposta.aggiornamenti.map( ( riga ) => riga.id ) ) );
+				setSelezionati(
+					new Set( risposta.aggiornamenti.map( ( riga ) => riga.id ) )
+				);
 			} )
-			.catch( ( err ) => setErrore( err.message || 'Errore nel calcolo.' ) )
+			.catch( ( err ) =>
+				setErrore(
+					err.message ||
+						__( 'Error while calculating.', 'push-contempt' )
+				)
+			)
 			.finally( () => setCaricamento( false ) );
 	};
 
@@ -145,9 +175,16 @@ export default function PrezziTab() {
 	};
 
 	const applica = () => {
-		const daApplicare = anteprima.aggiornamenti.filter( ( riga ) => selezionati.has( riga.id ) );
+		const daApplicare = anteprima.aggiornamenti.filter( ( riga ) =>
+			selezionati.has( riga.id )
+		);
 		if ( 0 === daApplicare.length ) {
-			setErrore( 'Seleziona almeno un prodotto da scontare.' );
+			setErrore(
+				__(
+					'Select at least one product to discount.',
+					'push-contempt'
+				)
+			);
 			return;
 		}
 
@@ -163,25 +200,51 @@ export default function PrezziTab() {
 				setEsito( risposta );
 				setAnteprima( null );
 			} )
-			.catch( ( err ) => setErrore( err.message || "Errore nell'applicazione." ) )
+			.catch( ( err ) =>
+				setErrore(
+					err.message ||
+						__( 'Error while applying.', 'push-contempt' )
+				)
+			)
 			.finally( () => setApplicazione( false ) );
 	};
 
 	return (
 		<div style={ { marginTop: '16px' } }>
-			<p style={ { maxWidth: '780px', marginBottom: '16px', color: '#50575e' } }>
-				Scegli una categoria, poi eventualmente uno o più prodotti specifici se non vuoi scontarli tutti, e indica
-				di quanto cambiare il prezzo (percentuale, es. "10" per +10%, oppure un importo fisso in euro, es. "-5").
-				"Calcola anteprima" mostra solo i nuovi prezzi senza scrivere nulla: puoi togliere la spunta ai prodotti
-				che non vuoi toccare prima di premere "Applica".
+			<p
+				style={ {
+					maxWidth: '780px',
+					marginBottom: '16px',
+					color: '#50575e',
+				} }
+			>
+				{ __(
+					'Choose a category, then optionally one or more specific products if you do not want to discount them all, and say how much to change the price (percentage, e.g. "10" for +10%, or a fixed amount in the shop currency, e.g. "-5"). "Calculate preview" only shows the new prices without writing anything: you can untick the products you do not want to touch before pressing "Apply".',
+					'push-contempt'
+				) }
 			</p>
-			<Flex justify="flex-start" align="flex-end" wrap gap={ 3 } style={ { marginBottom: '16px' } }>
+			<Flex
+				justify="flex-start"
+				align="flex-end"
+				wrap
+				gap={ 3 }
+				style={ { marginBottom: '16px' } }
+			>
 				<FlexItem style={ { minWidth: '200px' } }>
 					<SelectControl
-						label="Categoria"
+						label={ __( 'Category', 'push-contempt' ) }
 						value={ categoria }
 						options={ [
-							{ label: null === categorie ? 'Caricamento…' : 'Seleziona una categoria', value: '' },
+							{
+								label:
+									null === categorie
+										? __( 'Loading…', 'push-contempt' )
+										: __(
+												'Select a category',
+												'push-contempt'
+										  ),
+								value: '',
+							},
 							...( categorie || [] ).map( ( cat ) => ( {
 								label: `${ cat.name } (${ cat.count })`,
 								value: cat.slug,
@@ -193,7 +256,10 @@ export default function PrezziTab() {
 				</FlexItem>
 				<FlexItem style={ { minWidth: '140px' } }>
 					<TextControl
-						label="Percentuale (es. 10 o -10)"
+						label={ __(
+							'Percentage (e.g. 10 or -10)',
+							'push-contempt'
+						) }
 						type="number"
 						value={ percentuale }
 						onChange={ ( valore ) => {
@@ -205,7 +271,10 @@ export default function PrezziTab() {
 				</FlexItem>
 				<FlexItem style={ { minWidth: '140px' } }>
 					<TextControl
-						label="Delta fisso (es. 5 o -5)"
+						label={ __(
+							'Fixed delta (e.g. 5 or -5)',
+							'push-contempt'
+						) }
 						type="number"
 						value={ delta }
 						onChange={ ( valore ) => {
@@ -216,8 +285,12 @@ export default function PrezziTab() {
 					/>
 				</FlexItem>
 				<FlexItem>
-					<Button variant="primary" onClick={ calcola } isBusy={ caricamento }>
-						Calcola anteprima
+					<Button
+						variant="primary"
+						onClick={ calcola }
+						isBusy={ caricamento }
+					>
+						{ __( 'Calculate preview', 'push-contempt' ) }
 					</Button>
 				</FlexItem>
 			</Flex>
@@ -228,22 +301,28 @@ export default function PrezziTab() {
 			tutto il resto del form, qui invece cresce solo verso il basso. */ }
 			<div style={ { maxWidth: '640px', marginBottom: '16px' } }>
 				<FormTokenField
-					label="Prodotti"
+					label={ __( 'Products', 'push-contempt' ) }
 					value={ prodottiScelti }
 					suggestions={ prodottiCategoria.map( etichettaProdotto ) }
 					onChange={ ( token ) => {
 						// Solo prodotti scelti dai suggerimenti: niente token liberi
 						// che non corrisponderebbero a nessun id.
-						const valide = prodottiCategoria.map( etichettaProdotto );
-						setProdottiScelti( token.filter( ( t ) => valide.includes( t ) ) );
+						const valide =
+							prodottiCategoria.map( etichettaProdotto );
+						setProdottiScelti(
+							token.filter( ( t ) => valide.includes( t ) )
+						);
 					} }
 					disabled={ '' === categoria }
 					placeholder={
 						'' === categoria
-							? 'Scegli prima una categoria'
+							? __( 'Choose a category first', 'push-contempt' )
 							: caricamentoProdotti
-							? 'Caricamento prodotti…'
-							: 'Vuoto = tutta la categoria'
+							? __( 'Loading products…', 'push-contempt' )
+							: __(
+									'Empty = the whole category',
+									'push-contempt'
+							  )
 					}
 					__experimentalExpandOnFocus
 					__experimentalShowHowTo={ false }
@@ -259,7 +338,16 @@ export default function PrezziTab() {
 
 			{ esito && (
 				<Notice status="success" isDismissible={ false }>
-					Prezzi applicati a { esito.aggiornati.length } prodotti.
+					{ sprintf(
+						/* translators: %d: number of products. */
+						_n(
+							'Prices applied to %d product.',
+							'Prices applied to %d products.',
+							esito.aggiornati.length,
+							'push-contempt'
+						),
+						esito.aggiornati.length
+					) }
 				</Notice>
 			) }
 
@@ -269,34 +357,86 @@ export default function PrezziTab() {
 				<>
 					{ anteprima.prodotti_variabili_esclusi.length > 0 && (
 						<Notice status="warning" isDismissible={ false }>
-							{ anteprima.prodotti_variabili_esclusi.length } prodotti variabili esclusi (prezzo gestito dalle varianti):{ ' ' }
-							{ anteprima.prodotti_variabili_esclusi.map( ( p ) => p.titolo ).join( ', ' ) }
+							{ sprintf(
+								/* translators: %d: number of variable products. */
+								_n(
+									'%d variable product excluded (price managed by the variations):',
+									'%d variable products excluded (price managed by the variations):',
+									anteprima.prodotti_variabili_esclusi.length,
+									'push-contempt'
+								),
+								anteprima.prodotti_variabili_esclusi.length
+							) }{ ' ' }
+							{ anteprima.prodotti_variabili_esclusi
+								.map( ( p ) => p.titolo )
+								.join( ', ' ) }
 						</Notice>
 					) }
 
-					{ 0 === anteprima.aggiornamenti.length && <p>Nessun prodotto semplice da aggiornare in questa categoria.</p> }
+					{ 0 === anteprima.aggiornamenti.length && (
+						<p>
+							{ __(
+								'No simple product to update in this category.',
+								'push-contempt'
+							) }
+						</p>
+					) }
 
 					{ anteprima.aggiornamenti.length > 0 && (
 						<>
-							<div style={ { margin: '16px 0', display: 'flex', gap: '12px' } }>
+							<div
+								style={ {
+									margin: '16px 0',
+									display: 'flex',
+									gap: '12px',
+								} }
+							>
 								<Button
 									variant="link"
-									onClick={ () => setSelezionati( new Set( anteprima.aggiornamenti.map( ( r ) => r.id ) ) ) }
+									onClick={ () =>
+										setSelezionati(
+											new Set(
+												anteprima.aggiornamenti.map(
+													( r ) => r.id
+												)
+											)
+										)
+									}
 								>
-									Seleziona tutti
+									{ __( 'Select all', 'push-contempt' ) }
 								</Button>
-								<Button variant="link" onClick={ () => setSelezionati( new Set() ) }>
-									Deseleziona tutti
+								<Button
+									variant="link"
+									onClick={ () =>
+										setSelezionati( new Set() )
+									}
+								>
+									{ __( 'Deselect all', 'push-contempt' ) }
 								</Button>
 							</div>
 
-							<table className="wp-list-table widefat fixed striped" style={ { marginBottom: '16px' } }>
+							<table
+								className="wp-list-table widefat fixed striped"
+								style={ { marginBottom: '16px' } }
+							>
 								<thead>
 									<tr>
 										<th style={ { width: '40px' } }></th>
-										<th>Prodotto</th>
-										<th>Prezzo attuale</th>
-										<th>Prezzo nuovo</th>
+										<th>
+											{ __( 'Product', 'push-contempt' ) }
+										</th>
+										<th>
+											{ __(
+												'Current price',
+												'push-contempt'
+											) }
+										</th>
+										<th>
+											{ __(
+												'New price',
+												'push-contempt'
+											) }
+										</th>
 									</tr>
 								</thead>
 								<tbody>
@@ -305,22 +445,50 @@ export default function PrezziTab() {
 											<td>
 												<CheckboxControl
 													__nextHasNoMarginBottom
-													checked={ selezionati.has( riga.id ) }
-													onChange={ ( selezionato ) => alternaSelezione( riga.id, selezionato ) }
+													checked={ selezionati.has(
+														riga.id
+													) }
+													onChange={ (
+														selezionato
+													) =>
+														alternaSelezione(
+															riga.id,
+															selezionato
+														)
+													}
 												/>
 											</td>
 											<td>
-												<LinkProdotto id={ riga.id }>{ riga.titolo }</LinkProdotto>
+												<LinkProdotto id={ riga.id }>
+													{ riga.titolo }
+												</LinkProdotto>
 											</td>
-											<td>{ riga.prezzo_regolare_attuale }</td>
-											<td>{ riga.prezzo_regolare_nuovo }</td>
+											<td>
+												{ riga.prezzo_regolare_attuale }
+											</td>
+											<td>
+												{ riga.prezzo_regolare_nuovo }
+											</td>
 										</tr>
 									) ) }
 								</tbody>
 							</table>
 
-							<Button variant="primary" onClick={ applica } isBusy={ applicazione }>
-								Applica a { selezionati.size } prodotti selezionati
+							<Button
+								variant="primary"
+								onClick={ applica }
+								isBusy={ applicazione }
+							>
+								{ sprintf(
+									/* translators: %d: number of selected products. */
+									_n(
+										'Apply to %d selected product',
+										'Apply to %d selected products',
+										selezionati.size,
+										'push-contempt'
+									),
+									selezionati.size
+								) }
 							</Button>
 						</>
 					) }

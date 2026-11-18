@@ -6,5 +6,7 @@
  * @return {string} Etichetta da mostrare.
  */
 export default function etichettaScorta( riga ) {
-	return riga.variante ? `${ riga.titolo } — ${ riga.variante }` : riga.titolo;
+	return riga.variante
+		? `${ riga.titolo } — ${ riga.variante }`
+		: riga.titolo;
 }

@@ -1,12 +1,19 @@
 import { Button } from '@wordpress/components';
+import { __, sprintf } from '@wordpress/i18n';
 
 /**
  * I campi delle versioni SEO (Yoast): quelli di default del componente.
  */
-export const CAMPI_SEO = [
-	{ chiave: 'titolo_seo', etichetta: 'Titolo SEO' },
-	{ chiave: 'meta_description', etichetta: 'Meta description' },
-	{ chiave: 'parola_chiave_focus', etichetta: 'Parola chiave' },
+const CAMPI_SEO = [
+	{ chiave: 'titolo_seo', etichetta: __( 'SEO title', 'push-contempt' ) },
+	{
+		chiave: 'meta_description',
+		etichetta: __( 'Meta description', 'push-contempt' ),
+	},
+	{
+		chiave: 'parola_chiave_focus',
+		etichetta: __( 'Keyword', 'push-contempt' ),
+	},
 ];
 
 /**
@@ -15,14 +22,37 @@ export const CAMPI_SEO = [
  * @param {string} iso Data in formato ISO 8601.
  */
 function data( iso ) {
-	return iso ? new Date( iso ).toLocaleString( 'it-IT' ) : '';
+	return iso ? new Date( iso ).toLocaleString() : '';
 }
+
+// Origins the plugin saves with a version (stored in Italian, see SeoSnapshot), as shown to the
+// user. Free-text origins (e.g. "concorrente tomatosmartphone.it") are shown as they are.
+const ORIGINI = {
+	'stato iniziale': __( 'initial state', 'push-contempt' ),
+	'modifica manuale': __( 'manual edit', 'push-contempt' ),
+	"impostata dall'utente": __( 'set by the user', 'push-contempt' ),
+	'ripristino della base': __( 'restore of the base', 'push-contempt' ),
+	'ripristino del precedente': __(
+		'restore of the previous',
+		'push-contempt'
+	),
+};
 
 /**
  * Una delle tre versioni: nome, che cos'e', i tre campi, chi l'ha prodotta e
  * il pulsante dell'azione che la riguarda.
  */
-function Scheda( { titolo, sottotitolo, colore, etichetta, versione, nota, azione, campi, formatta } ) {
+function Scheda( {
+	titolo,
+	sottotitolo,
+	colore,
+	etichetta,
+	versione,
+	nota,
+	azione,
+	campi,
+	formatta,
+} ) {
 	return (
 		<div
 			style={ {
@@ -35,7 +65,15 @@ function Scheda( { titolo, sottotitolo, colore, etichetta, versione, nota, azion
 			} }
 		>
 			<div style={ { fontWeight: 600 } }>{ titolo }</div>
-			<div style={ { color: '#50575e', fontSize: '12px', marginBottom: '6px' } }>{ sottotitolo }</div>
+			<div
+				style={ {
+					color: '#50575e',
+					fontSize: '12px',
+					marginBottom: '6px',
+				} }
+			>
+				{ sottotitolo }
+			</div>
 			<div
 				style={ {
 					display: 'inline-block',
@@ -51,14 +89,37 @@ function Scheda( { titolo, sottotitolo, colore, etichetta, versione, nota, azion
 			</div>
 			{ campi.map( ( campo ) => (
 				<div key={ campo.chiave } style={ { marginBottom: '4px' } }>
-					<span style={ { color: '#50575e', fontSize: '12px' } }>{ campo.etichetta }: </span>
+					<span style={ { color: '#50575e', fontSize: '12px' } }>
+						{ campo.etichetta }:{ ' ' }
+					</span>
 					{ formatta( versione[ campo.chiave ] ) || '—' }
 				</div>
 			) ) }
-			<div style={ { color: '#50575e', fontSize: '12px', margin: '8px 0' } }>
-				{ [ versione.origine, data( versione.salvato_il ) ].filter( Boolean ).join( ', ' ) }
+			<div
+				style={ {
+					color: '#50575e',
+					fontSize: '12px',
+					margin: '8px 0',
+				} }
+			>
+				{ [
+					ORIGINI[ versione.origine ] ?? versione.origine,
+					data( versione.salvato_il ),
+				]
+					.filter( Boolean )
+					.join( ', ' ) }
 			</div>
-			{ nota && <div style={ { color: '#50575e', fontSize: '12px', marginBottom: '6px' } }>{ nota }</div> }
+			{ nota && (
+				<div
+					style={ {
+						color: '#50575e',
+						fontSize: '12px',
+						marginBottom: '6px',
+					} }
+				>
+					{ nota }
+				</div>
+			) }
 			{ azione }
 		</div>
 	);
@@ -90,12 +151,33 @@ export default function VersioniTesti( {
 	const baseOriginale = 'originale' === base.tipo;
 
 	return (
-		<div style={ { display: 'flex', gap: '12px', flexWrap: 'wrap', padding: '8px 0' } }>
+		<div
+			style={ {
+				display: 'flex',
+				gap: '12px',
+				flexWrap: 'wrap',
+				padding: '8px 0',
+			} }
+		>
 			<Scheda
-				titolo="Base"
-				sottotitolo="Il punto di partenza"
+				titolo={ __( 'Base', 'push-contempt' ) }
+				sottotitolo={ __( 'The starting point', 'push-contempt' ) }
 				colore={ baseOriginale ? '#2271b1' : '#996800' }
-				etichetta={ baseOriginale ? 'Originale: com\'era prima dei nostri interventi' : `Impostata da te: non è l'originale di ${ fonte }` }
+				etichetta={
+					baseOriginale
+						? __(
+								'Original: as it was before our changes',
+								'push-contempt'
+						  )
+						: sprintf(
+								/* translators: %s: where the texts come from (Yoast, WooCommerce). */
+								__(
+									'Set by you: it is not the %s original',
+									'push-contempt'
+								),
+								fonte
+						  )
+				}
 				versione={ base }
 				campi={ campi }
 				formatta={ formatta }
@@ -105,45 +187,63 @@ export default function VersioniTesti( {
 						disabled={ occupato || versioni.attuale_e_base }
 						onClick={ () => onAzione( 'base' ) }
 					>
-						Torna alla base
+						{ __( 'Back to the base', 'push-contempt' ) }
 					</Button>
 				}
 			/>
 			<Scheda
-				titolo="Precedente"
-				sottotitolo="La versione da cui vieni"
+				titolo={ __( 'Previous', 'push-contempt' ) }
+				sottotitolo={ __(
+					'The version you come from',
+					'push-contempt'
+				) }
 				colore="#787c82"
-				etichetta="Prima dell'ultima modifica"
+				etichetta={ __( 'Before the last change', 'push-contempt' ) }
 				versione={ precedente }
 				campi={ campi }
 				formatta={ formatta }
-				nota={ versioni.precedente_e_base ? 'Uguale alla base.' : null }
+				nota={
+					versioni.precedente_e_base
+						? __( 'Same as the base.', 'push-contempt' )
+						: null
+				}
 				azione={
 					<Button
 						variant="secondary"
 						disabled={ occupato || versioni.attuale_e_precedente }
 						onClick={ () => onAzione( 'precedente' ) }
 					>
-						Torna al precedente
+						{ __( 'Back to the previous', 'push-contempt' ) }
 					</Button>
 				}
 			/>
 			<Scheda
-				titolo="Attuale"
-				sottotitolo={ `In uso adesso in ${ fonte }` }
+				titolo={ __( 'Current', 'push-contempt' ) }
+				sottotitolo={ sprintf(
+					/* translators: %s: where the texts come from (Yoast, WooCommerce). */
+					__( 'In use now in %s', 'push-contempt' ),
+					fonte
+				) }
 				colore="#00a32a"
-				etichetta="In uso"
+				etichetta={ __( 'In use', 'push-contempt' ) }
 				versione={ attuale }
 				campi={ campi }
 				formatta={ formatta }
-				nota={ versioni.attuale_e_base ? 'Uguale alla base.' : null }
+				nota={
+					versioni.attuale_e_base
+						? __( 'Same as the base.', 'push-contempt' )
+						: null
+				}
 				azione={
 					<Button
 						variant="tertiary"
 						disabled={ occupato || versioni.attuale_e_base }
 						onClick={ () => onAzione( 'nuova_base' ) }
 					>
-						Usa l'attuale come nuova base
+						{ __(
+							'Use the current one as the new base',
+							'push-contempt'
+						) }
 					</Button>
 				}
 			/>

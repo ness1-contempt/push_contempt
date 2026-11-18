@@ -1,6 +1,11 @@
 import { CheckboxControl, SelectControl } from '@wordpress/components';
-import { useState } from '@wordpress/element';
-import { AREE_ISPIRAZIONE, LIVELLI_SOMIGLIANZA, messaggioIspirazione } from '../lib/messaggioIspirazione';
+import { createInterpolateElement, useState } from '@wordpress/element';
+import { __, sprintf } from '@wordpress/i18n';
+import {
+	AREE_ISPIRAZIONE,
+	LIVELLI_SOMIGLIANZA,
+	messaggioIspirazione,
+} from '../lib/messaggioIspirazione';
 import MessaggioProntoAI from './MessaggioProntoAI';
 
 /**
@@ -16,89 +21,181 @@ import MessaggioProntoAI from './MessaggioProntoAI';
  * @param {Object[]} props.analisi  Elenco di /concorrenti (con `ultima` e `storico`).
  */
 export default function IspirazioneConcorrente( { prodotti, analisi } ) {
-	const concorrenti = ( analisi || [] ).filter( ( riga ) => ! riga.ultima.proprio );
+	const concorrenti = ( analisi || [] ).filter(
+		( riga ) => ! riga.ultima.proprio
+	);
 	const [ sito, setSito ] = useState( '' );
 	const [ aree, setAree ] = useState( [] );
 	const [ livello, setLivello ] = useState( '' );
 
-	const scelto = concorrenti.find( ( riga ) => riga.ultima.sito === sito )?.ultima;
+	const scelto = concorrenti.find(
+		( riga ) => riga.ultima.sito === sito
+	)?.ultima;
 	const pronto = scelto && aree.length > 0 && prodotti.length > 0;
 
 	const attivaArea = ( chiave, attiva ) =>
-		setAree( ( precedenti ) => ( attiva ? [ ...precedenti, chiave ] : precedenti.filter( ( a ) => a !== chiave ) ) );
+		setAree( ( precedenti ) =>
+			attiva
+				? [ ...precedenti, chiave ]
+				: precedenti.filter( ( a ) => a !== chiave )
+		);
 
 	return (
 		<div style={ { marginTop: '32px', maxWidth: '780px' } }>
-			<h3>Riscrivi con ispirazione da un concorrente</h3>
+			<h3>
+				{ __(
+					'Rewrite with inspiration from a competitor',
+					'push-contempt'
+				) }
+			</h3>
 			<p style={ { color: '#50575e' } }>
-				Scegli i prodotti nella tabella, un sito già analizzato e le aree da cui prendere ispirazione: ti preparo il
-				messaggio da incollare al tuo assistente AI. Non scrive niente da solo: i testi li scrive l'assistente,
-				originali, e tu decidi il livello di somiglianza che accetti prima che venga applicato qualcosa.
+				{ __(
+					'Choose the products in the table, an already analyzed site and the areas to take inspiration from: I will prepare the message to paste to your AI assistant. It writes nothing by itself: the texts are written by the assistant, original, and you decide the level of similarity you accept before anything is applied.',
+					'push-contempt'
+				) }
 			</p>
 
 			{ 0 === concorrenti.length ? (
 				<p>
-					<strong>Nessun concorrente analizzato per ora.</strong> Chiedi al tuo assistente di analizzare un sito:
-					comparirà nella sezione «Concorrenti e confronto» e potrai sceglierlo qui.
+					{ createInterpolateElement(
+						__(
+							'<strong>No competitor analyzed yet.</strong> Ask your assistant to analyze a site: it will appear in the «Competitors and comparison» section and you will be able to choose it here.',
+							'push-contempt'
+						),
+						{ strong: <strong /> }
+					) }
 				</p>
 			) : (
 				<>
 					<p>
-						<strong>1. Prodotti:</strong>{ ' ' }
+						<strong>
+							{ __( '1. Products:', 'push-contempt' ) }
+						</strong>{ ' ' }
 						{ 0 === prodotti.length
-							? 'spunta almeno un prodotto nella prima colonna della tabella.'
-							: `${ prodotti.length } selezionati nella tabella.` }
+							? __(
+									'tick at least one product in the first column of the table.',
+									'push-contempt'
+							  )
+							: sprintf(
+									/* translators: %d: number of selected products. */
+									__(
+										'%d selected in the table.',
+										'push-contempt'
+									),
+									prodotti.length
+							  ) }
 					</p>
 
 					<SelectControl
-						label="2. Concorrente"
+						label={ __( '2. Competitor', 'push-contempt' ) }
 						value={ sito }
 						options={ [
-							{ label: 'Scegli un sito analizzato…', value: '' },
+							{
+								label: __(
+									'Choose an analyzed site…',
+									'push-contempt'
+								),
+								value: '',
+							},
 							...concorrenti.map( ( { ultima } ) => ( {
-								label: `${ ultima.sito } (punteggio ${ ultima.punteggio ?? '—' }/9, ${ new Date( ultima.ricevuta_il ).toLocaleDateString( 'it-IT' ) })`,
+								label: sprintf(
+									/* translators: 1: site, 2: score, 3: date of the analysis. */
+									__(
+										'%1$s (score %2$s/9, %3$s)',
+										'push-contempt'
+									),
+									ultima.sito,
+									ultima.punteggio ?? '—',
+									new Date(
+										ultima.ricevuta_il
+									).toLocaleDateString()
+								),
 								value: ultima.sito,
 							} ) ),
 						] }
 						onChange={ setSito }
 					/>
 
-					<fieldset style={ { border: 0, padding: 0, margin: '0 0 16px' } }>
-						<legend style={ { fontWeight: 600, marginBottom: '4px' } }>3. Aree da cui prendere ispirazione</legend>
+					<fieldset
+						style={ { border: 0, padding: 0, margin: '0 0 16px' } }
+					>
+						<legend
+							style={ { fontWeight: 600, marginBottom: '4px' } }
+						>
+							{ __(
+								'3. Areas to take inspiration from',
+								'push-contempt'
+							) }
+						</legend>
 						{ AREE_ISPIRAZIONE.map( ( area ) => (
 							<CheckboxControl
 								key={ area.chiave }
 								label={
 									scelto?.aree[ area.chiave ]
-										? `${ area.etichetta } (il concorrente ha ${ scelto.aree[ area.chiave ].punteggio }/9)`
+										? sprintf(
+												/* translators: 1: area name, 2: competitor score in that area. */
+												__(
+													'%1$s (the competitor has %2$s/9)',
+													'push-contempt'
+												),
+												area.etichetta,
+												scelto.aree[ area.chiave ]
+													.punteggio
+										  )
 										: area.etichetta
 								}
 								checked={ aree.includes( area.chiave ) }
-								onChange={ ( attiva ) => attivaArea( area.chiave, attiva ) }
+								onChange={ ( attiva ) =>
+									attivaArea( area.chiave, attiva )
+								}
 							/>
 						) ) }
-						<p style={ { color: '#50575e', fontSize: '12px', margin: '4px 0 0' } }>
-							Sono le due aree che corrispondono ai campi che l'assistente scrive. Le altre (intestazioni, dati
-							strutturati, contenuto, aspetti tecnici) riguardano la struttura del sito o la descrizione. Il
-							punteggio del concorrente è solo un riferimento: un voto basso non esclude un buon modello.
+						<p
+							style={ {
+								color: '#50575e',
+								fontSize: '12px',
+								margin: '4px 0 0',
+							} }
+						>
+							{ __(
+								"These are the two areas that correspond to the fields the assistant writes. The others (headings, structured data, content, technical aspects) concern the site structure or the description. The competitor's score is only a reference: a low score does not rule out a good model.",
+								'push-contempt'
+							) }
 						</p>
 					</fieldset>
 
 					<SelectControl
-						label="4. Somiglianza accettata (0 = nessuna, 9 = copia)"
+						label={ __(
+							'4. Accepted similarity (0 = none, 9 = copy)',
+							'push-contempt'
+						) }
 						value={ livello }
-						options={ LIVELLI_SOMIGLIANZA.map( ( l ) => ( { label: l.etichetta, value: l.valore } ) ) }
+						options={ LIVELLI_SOMIGLIANZA.map( ( l ) => ( {
+							label: l.etichetta,
+							value: l.valore,
+						} ) ) }
 						onChange={ setLivello }
 					/>
 
 					{ pronto ? (
 						<MessaggioProntoAI
-							testo={ messaggioIspirazione( { prodotti, concorrente: scelto, aree, livello } ) }
-							etichetta="Messaggio pronto per il tuo assistente AI:"
+							testo={ messaggioIspirazione( {
+								prodotti,
+								concorrente: scelto,
+								aree,
+								livello,
+							} ) }
+							etichetta={ __(
+								'Message ready for your AI assistant:',
+								'push-contempt'
+							) }
 						/>
 					) : (
 						<p style={ { color: '#50575e' } }>
-							Il messaggio compare qui quando hai scelto almeno un prodotto, un concorrente e un'area.
+							{ __(
+								'The message appears here when you have chosen at least one product, a competitor and an area.',
+								'push-contempt'
+							) }
 						</p>
 					) }
 				</>

@@ -1,5 +1,12 @@
-import { haProblemiVarianti, etichettaSaluteVarianti } from '../lib/saluteVarianti';
-import { etichettaPrezzo, etichettaTipo, etichettaVarianti } from '../lib/tipoPrezzo';
+import {
+	haProblemiVarianti,
+	etichettaSaluteVarianti,
+} from '../lib/saluteVarianti';
+import {
+	etichettaPrezzo,
+	etichettaTipo,
+	etichettaVarianti,
+} from '../lib/tipoPrezzo';
 
 /**
  * Contenuto della colonna "Tipo e prezzo": tipo (e numero di varianti) sopra,
@@ -13,10 +20,22 @@ export default function CellaTipoPrezzo( { prodotto } ) {
 	const varianti = etichettaVarianti( prodotto );
 	return (
 		<>
-			<div>{ [ etichettaTipo( prodotto.tipo ), varianti ].filter( Boolean ).join( ' · ' ) }</div>
-			<div style={ { color: '#50575e' } }>{ etichettaPrezzo( prodotto ) }</div>
+			<div>
+				{ [ etichettaTipo( prodotto.tipo ), varianti ]
+					.filter( Boolean )
+					.join( ' · ' ) }
+			</div>
+			<div style={ { color: '#50575e' } }>
+				{ etichettaPrezzo( prodotto ) }
+			</div>
 			{ prodotto.problemi_varianti && (
-				<div style={ { color: haProblemiVarianti( prodotto.problemi_varianti ) ? '#996800' : '#00a32a' } }>
+				<div
+					style={ {
+						color: haProblemiVarianti( prodotto.problemi_varianti )
+							? '#996800'
+							: '#00a32a',
+					} }
+				>
 					{ etichettaSaluteVarianti( prodotto.problemi_varianti ) }
 				</div>
 			) }

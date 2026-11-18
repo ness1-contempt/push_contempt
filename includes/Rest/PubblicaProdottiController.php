@@ -79,10 +79,11 @@ class PubblicaProdottiController {
 	public static function handle( WP_REST_Request $request ) {
 		$ids = array_values( array_unique( array_filter( array_map( 'intval', (array) $request->get_param( 'ids' ) ) ) ) );
 		if ( ! $ids ) {
-			return new WP_Error( 'push_contempt_nessun_prodotto', 'Indica almeno un prodotto.', array( 'status' => 400 ) );
+			return new WP_Error( 'push_contempt_nessun_prodotto', __( 'Give at least one product.', 'push-contempt' ), array( 'status' => 400 ) );
 		}
 		if ( count( $ids ) > self::MAX_PRODOTTI ) {
-			return new WP_Error( 'push_contempt_troppi_prodotti', 'Al massimo ' . self::MAX_PRODOTTI . ' prodotti per volta.', array( 'status' => 400 ) );
+			/* translators: %d: maximum number of products. */
+			return new WP_Error( 'push_contempt_troppi_prodotti', sprintf( __( 'At most %d products at a time.', 'push-contempt' ), self::MAX_PRODOTTI ), array( 'status' => 400 ) );
 		}
 
 		$da_pubblicare    = array();
@@ -132,12 +133,12 @@ class PubblicaProdottiController {
 		}
 
 		if ( ! $da_pubblicare ) {
-			return new WP_Error( 'push_contempt_niente_da_pubblicare', 'Nessuno dei prodotti indicati e\' pubblicabile.', array( 'status' => 400 ) );
+			return new WP_Error( 'push_contempt_niente_da_pubblicare', __( 'None of the given products can be published.', 'push-contempt' ), array( 'status' => 400 ) );
 		}
 		if ( ! ConfermaAzione::valido( (string) $request->get_param( 'codice_conferma' ), self::AZIONE, $stato, $segreto ) ) {
 			return new WP_Error(
 				'push_contempt_conferma_non_valida',
-				"Manca il codice di conferma dell'anteprima, o almeno un prodotto e' cambiato dopo: rifai l'anteprima, falla vedere all'utente e usa il nuovo codice. Non e' stato pubblicato niente.",
+				__( 'The preview confirmation code is missing, or at least one product changed afterwards: redo the preview, show it to the user and use the new code. Nothing was published.', 'push-contempt' ),
 				array( 'status' => 409 )
 			);
 		}
@@ -162,7 +163,8 @@ class PubblicaProdottiController {
 				$falliti[] = array(
 					'id'     => $id,
 					'titolo' => $da_pubblicare[ $id ]['titolo'],
-					'motivo' => 'Dopo il salvataggio lo stato e\' "' . get_post_status( $id ) . '", non "publish".',
+					/* translators: %s: post status after saving. */
+					'motivo' => sprintf( __( 'After saving the status is "%s", not "publish".', 'push-contempt' ), get_post_status( $id ) ),
 				);
 				continue;
 			}

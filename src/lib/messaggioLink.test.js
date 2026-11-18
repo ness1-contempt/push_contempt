@@ -13,8 +13,14 @@ describe( 'messaggioLink', () => {
 
 describe( 'esitoLink', () => {
 	it( 'distingue nessun link, solo interni e link in uscita presenti', () => {
-		expect( esitoLink( { totale_interni: 0, ha_link_in_uscita: false } ) ).toBe( 'Nessun link' );
-		expect( esitoLink( { totale_interni: 2, ha_link_in_uscita: false } ) ).toBe( 'Manca il link in uscita' );
-		expect( esitoLink( { totale_interni: 0, ha_link_in_uscita: true } ) ).toBe( 'OK' );
+		expect(
+			esitoLink( { totale_interni: 0, ha_link_in_uscita: false } )
+		).toBe( 'No links' );
+		expect(
+			esitoLink( { totale_interni: 2, ha_link_in_uscita: false } )
+		).toBe( 'Outgoing link missing' );
+		expect(
+			esitoLink( { totale_interni: 0, ha_link_in_uscita: true } )
+		).toBe( 'OK' );
 	} );
 } );

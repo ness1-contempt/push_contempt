@@ -49,6 +49,11 @@ case "${1:-}" in
             --admin_password="$E2E_ADMIN_PASSWORD" --admin_email=admin@example.org --skip-email
         ln -sfn "$RADICE" "$E2E_DIR/wp-content/plugins/push_contempt"
         wpcli plugin activate woocommerce push_contempt
+        # The tests check the Italian interface: the plugin's source language is English and the
+        # Italian comes from languages/push-contempt-it_IT.*. WordPress refuses WPLANG=it_IT
+        # without the core language pack, so a must-use plugin sets the locale (core stays English).
+        mkdir -p "$E2E_DIR/wp-content/mu-plugins"
+        echo "<?php add_filter( 'locale', static fn() => 'it_IT' );" > "$E2E_DIR/wp-content/mu-plugins/e2e-locale-it.php"
         wpcli eval 'WC_Install::install();'
         wpcli transient delete _wc_activation_redirect || true
         echo "Sito pronto: http://$E2E_HOST:$E2E_PORT (utente admin)"

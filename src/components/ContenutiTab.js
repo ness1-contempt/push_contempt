@@ -1,4 +1,5 @@
 import { Button } from '@wordpress/components';
+import { __ } from '@wordpress/i18n';
 import { useState } from '@wordpress/element';
 import AltSezione from './AltSezione';
 import DescrizioniSezione from './DescrizioniSezione';
@@ -6,9 +7,21 @@ import LinkDescrizioniSezione from './LinkDescrizioniSezione';
 import StatoCollegamentoAI from './StatoCollegamentoAI';
 
 const SEZIONI = [
-	{ nome: 'descrizioni', titolo: 'Descrizioni', Contenuto: DescrizioniSezione },
-	{ nome: 'alt', titolo: 'Immagini (ALT)', Contenuto: AltSezione },
-	{ nome: 'link', titolo: 'Link', Contenuto: LinkDescrizioniSezione },
+	{
+		nome: 'descrizioni',
+		titolo: __( 'Descriptions', 'push-contempt' ),
+		Contenuto: DescrizioniSezione,
+	},
+	{
+		nome: 'alt',
+		titolo: __( 'Images (ALT)', 'push-contempt' ),
+		Contenuto: AltSezione,
+	},
+	{
+		nome: 'link',
+		titolo: __( 'Links', 'push-contempt' ),
+		Contenuto: LinkDescrizioniSezione,
+	},
 ];
 
 /**
@@ -27,11 +40,17 @@ export default function ContenutiTab( { onNavigate } ) {
 	return (
 		<div style={ { marginTop: '16px' } }>
 			<StatoCollegamentoAI onNavigate={ onNavigate } />
-			<div role="group" aria-label="Sezione" style={ { display: 'flex', gap: '8px', margin: '16px 0 0' } }>
+			<div
+				role="group"
+				aria-label={ __( 'Section', 'push-contempt' ) }
+				style={ { display: 'flex', gap: '8px', margin: '16px 0 0' } }
+			>
 				{ SEZIONI.map( ( voce ) => (
 					<Button
 						key={ voce.nome }
-						variant={ voce.nome === sezione ? 'primary' : 'secondary' }
+						variant={
+							voce.nome === sezione ? 'primary' : 'secondary'
+						}
 						aria-pressed={ voce.nome === sezione }
 						onClick={ () => setSezione( voce.nome ) }
 					>

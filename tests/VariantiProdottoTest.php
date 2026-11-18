@@ -79,7 +79,7 @@ class VariantiProdottoTest extends TestCase {
 		$this->assertSame( array( 'Nero scuro', 'Blu' ), $esito['attributi'][0]['valori'] );
 
 		$doppio = VariantiProdotto::analizza( array( $this->a( 'Colore', array( 'Nero', 'nero' ) ) ) );
-		$this->assertStringContainsString( 'compare piu\' di una volta', $doppio['errori'][0] );
+		$this->assertStringContainsString( 'appears more than once', $doppio['errori'][0] );
 		$this->assertSame( array(), $doppio['combinazioni'] );
 	}
 
@@ -112,7 +112,7 @@ class VariantiProdottoTest extends TestCase {
 			)
 		);
 
-		$this->assertStringContainsString( 'compare piu\' di una volta', $esito['errori'][0] );
+		$this->assertStringContainsString( 'appears more than once', $esito['errori'][0] );
 	}
 
 	public function test_troppe_combinazioni_o_troppi_attributi_sono_errori(): void {
@@ -130,7 +130,7 @@ class VariantiProdottoTest extends TestCase {
 		foreach ( array( 'A', 'B', 'C', 'D', 'E' ) as $nome ) {
 			$cinque[] = $this->a( $nome, array( '1' ) );
 		}
-		$this->assertStringContainsString( 'Troppi attributi', VariantiProdotto::analizza( $cinque )['errori'][0] );
+		$this->assertStringContainsString( 'Too many attributes', VariantiProdotto::analizza( $cinque )['errori'][0] );
 	}
 
 	public function test_il_tetto_e_inclusivo(): void {

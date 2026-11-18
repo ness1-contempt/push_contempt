@@ -34,7 +34,7 @@ class MenuPage {
 	 */
 	public static function aggiungi_link_azioni( array $links ): array {
 		$url = admin_url( 'admin.php?page=push-contempt' );
-		array_unshift( $links, '<a href="' . esc_url( $url ) . '">Impostazioni</a>' );
+		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'push-contempt' ) . '</a>' );
 		return $links;
 	}
 
@@ -75,6 +75,7 @@ class MenuPage {
 			$asset['version'],
 			true
 		);
+		wp_set_script_translations( 'push-contempt-admin', 'push-contempt', PUSH_CONTEMPT_DIR . 'languages' );
 		wp_enqueue_style( 'wp-components' );
 	}
 

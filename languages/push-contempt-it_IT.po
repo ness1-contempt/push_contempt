@@ -1,0 +1,2151 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Push Contempt\n"
+"Report-Msgid-Bugs-To: https://github.com/ness1-contempt/push_contempt/issues\n"
+"POT-Creation-Date: 2026-11-18T14:56:37+00:00\n"
+"PO-Revision-Date: 2026-11-18 14:15+0000\n"
+"Last-Translator: push_contempt\n"
+"Language-Team: Italiano\n"
+"Language: it_IT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: push-contempt\n"
+
+#. Plugin Name of the plugin
+#: push-contempt.php
+msgid "Push Contempt"
+msgstr "Push Contempt"
+
+#. Description of the plugin
+#: push-contempt.php
+msgid "WooCommerce tools: stock, bulk prices, sales report, catalog health, SEO, product upload (with an AI assistant via MCP)."
+msgstr "Strumenti WooCommerce: scorte, prezzi in blocco, report vendite, salute catalogo, SEO, caricamento prodotti (con assistente AI via MCP)."
+
+#. Author of the plugin
+#: push-contempt.php
+msgid "ness1-contempt"
+msgstr "ness1-contempt"
+
+#. Author URI of the plugin
+#: push-contempt.php
+msgid "https://github.com/ness1-contempt"
+msgstr "https://github.com/ness1-contempt"
+
+#: includes/Admin/MenuPage.php:37 src/components/App.js:17
+msgid "Settings"
+msgstr "Impostazioni"
+
+#: includes/AnalisiVarianti.php:91
+msgid "No variation is published: the product has no price and no offer data."
+msgstr "Nessuna variante e' pubblicata: il prodotto non ha prezzo ne' dati di offerta."
+
+#: includes/AnalisiVarianti.php:97
+msgid "Published variations without a price: they cannot be bought and are left out of the price range."
+msgstr "Varianti pubblicate senza prezzo: non si possono acquistare e non entrano nell'intervallo di prezzo."
+
+#: includes/AnalisiVarianti.php:115
+msgid "Variations with an attribute set to \"any\": the combination is ambiguous and cannot be described as a precise offer in the structured data."
+msgstr "Varianti con un attributo su \"qualsiasi\": la combinazione e' ambigua e non si puo' descrivere come offerta precisa nei dati strutturati."
+
+#: includes/AnalisiVarianti.php:130
+msgid "Several published variations have the same combination of attributes: the customer cannot tell them apart and the offers overlap."
+msgstr "Piu' varianti pubblicate hanno la stessa combinazione di attributi: il cliente non le distingue e le offerte si sovrappongono."
+
+#. translators: %s: names of the hidden attributes.
+#: includes/AnalisiVarianti.php:152
+#, php-format
+msgid "Attributes not shown on the product page (%s): their values stay out of the page text."
+msgstr "Attributi non mostrati nella scheda prodotto (%s): i loro valori restano fuori dal testo della pagina."
+
+#. translators: %s: the variation values the SEO title names.
+#: includes/AnalisiVarianti.php:164
+#, php-format
+msgid "The SEO title names only one variation (%s): there is a single page for all the variations, that text would make it look like only that one."
+msgstr "Il titolo SEO cita solo una variante (%s): la pagina e' una sola per tutte le varianti, quel testo la farebbe sembrare solo quella."
+
+#. translators: %s: the variation values the focus keyword names.
+#: includes/AnalisiVarianti.php:166
+#, php-format
+msgid "The focus keyword names only one variation (%s): there is a single page for all the variations, that text would make it look like only that one."
+msgstr "La parola chiave focus cita solo una variante (%s): la pagina e' una sola per tutte le varianti, quel testo la farebbe sembrare solo quella."
+
+#. translators: 1: the missing values, 2: an example of a missing value.
+#: includes/AnalisiVarianti.php:196
+#, php-format
+msgid "Values that do not appear in the page text (%1$s): people searching for \"%2$s\" find no matching words."
+msgstr "Valori che nel testo della pagina non compaiono (%1$s): chi cerca \"%2$s\" non trova parole corrispondenti."
+
+#: includes/AnalisiVarianti.php:213
+msgid "No variation has its own image: they all show the product one, even where the color or model changes."
+msgstr "Nessuna variante ha un'immagine propria: tutte mostrano quella del prodotto, anche dove il colore o il modello cambia."
+
+#: includes/AnalisiVarianti.php:215
+msgid "Some variations have their own image and others do not: whoever chooses them sees the parent one."
+msgstr "Alcune varianti hanno un'immagine propria e altre no: chi le sceglie vede quella del padre."
+
+#: includes/AnalisiVarianti.php:228
+msgid "Variations without an SKU: in the structured data and in feeds they have no code to identify them."
+msgstr "Varianti senza SKU: nei dati strutturati e nei feed non hanno un codice che le identifichi."
+
+#: includes/CatalogHealth.php:30
+msgid "No featured image"
+msgstr "Nessuna immagine in evidenza"
+
+#: includes/CatalogHealth.php:34
+msgid "No category"
+msgstr "Nessuna categoria"
+
+#: includes/CatalogHealth.php:38
+msgid "Missing, zero or invalid price"
+msgstr "Prezzo mancante, zero o non valido"
+
+#. translators: %d: minimum number of characters.
+#: includes/CatalogHealth.php:44
+#, php-format
+msgid "Description too short (fewer than %d characters)"
+msgstr "Descrizione troppo corta (meno di %d caratteri)"
+
+#: includes/NuovaCategoria.php:30
+msgid "The category name is empty."
+msgstr "Il nome della categoria e' vuoto."
+
+#. translators: %d: maximum number of characters.
+#: includes/NuovaCategoria.php:34
+#, php-format
+msgid "The category name is too long (at most %d characters)."
+msgstr "Il nome della categoria e' troppo lungo (al massimo %d caratteri)."
+
+#. translators: %d: category ID.
+#: includes/NuovaCategoria.php:40
+#, php-format
+msgid "No category with ID %d to put it under."
+msgstr "Nessuna categoria con id %d dove metterla."
+
+#. translators: 1: category name, 2: where the category already is.
+#: includes/NuovaCategoria.php:50
+#, php-format
+msgid "The category «%1$s» already exists: %2$s. A category name exists only once in the tree: a second one is not created (to put it under another one, move it)."
+msgstr "La categoria «%1$s» esiste gia': %2$s. Un nome di categoria esiste una volta sola nell'albero: non se ne crea una seconda (per metterla sotto un'altra, spostala)."
+
+#. translators: 1: level of the new category, 2: maximum number of levels.
+#: includes/NuovaCategoria.php:63
+#, php-format
+msgid "The category would be at level %1$d: at most %2$d."
+msgstr "La categoria sarebbe al livello %1$d: al massimo %2$d."
+
+#. translators: 1: the status given, 2: the valid statuses.
+#: includes/OrderFilters.php:47
+#, php-format
+msgid "Unknown order status \"%1$s\". Valid ones: %2$s."
+msgstr "Stato ordine sconosciuto \"%1$s\". Validi: %2$s."
+
+#. translators: %s: the date given.
+#: includes/OrderFilters.php:72
+#, php-format
+msgid "Invalid date \"%s\": use YYYY-MM-DD or YYYY-MM-DDTHH:MM."
+msgstr "Data non valida \"%s\": usa YYYY-MM-DD oppure YYYY-MM-DDTHH:MM."
+
+#. translators: %s: name of the parameter.
+#: includes/OrderFilters.php:108
+#, php-format
+msgid "%s cannot be negative."
+msgstr "%s non puo' essere negativo."
+
+#: includes/OrderFilters.php:131
+msgid "The date filters leave no valid interval (start after the end)."
+msgstr "I filtri di data non lasciano nessun intervallo valido (inizio dopo la fine)."
+
+#: includes/PercorsoCategorie.php:58
+msgid "The category path is empty."
+msgstr "Il percorso delle categorie e' vuoto."
+
+#. translators: 1: number of levels given, 2: maximum number of levels.
+#: includes/PercorsoCategorie.php:63
+#, php-format
+msgid "Too many category levels (%1$d): at most %2$d."
+msgstr "Troppi livelli di categorie (%1$d): al massimo %2$d."
+
+#. translators: %d: position of the level in the path.
+#: includes/PercorsoCategorie.php:72
+#, php-format
+msgid "Level no. %d of the path has no name."
+msgstr "Il livello n. %d del percorso non ha un nome."
+
+#. translators: %s: category name.
+#: includes/PercorsoCategorie.php:77
+#, php-format
+msgid "The category name «%s» is too long."
+msgstr "Il nome della categoria «%s» e' troppo lungo."
+
+#. translators: %s: category name.
+#: includes/PercorsoCategorie.php:82
+#, php-format
+msgid "The category «%s» appears more than once in the same path."
+msgstr "La categoria «%s» compare piu' di una volta nello stesso percorso."
+
+#. translators: 1: number of categories, 2: category name, 3: where they are.
+#: includes/PercorsoCategorie.php:121
+#, php-format
+msgid "There are %1$d categories named «%2$s» (%3$s): category names must be unique, fix them in WooCommerce."
+msgstr "Esistono %1$d categorie chiamate «%2$s» (%3$s): i nomi delle categorie devono essere unici, sistemale su WooCommerce."
+
+#. translators: 1: category name, 2: where the category is, 3: where the folder wants it.
+#: includes/PercorsoCategorie.php:159
+#, php-format
+msgid "The category «%1$s» already exists as «%2$s», but the folder wants it in «%3$s»: a category name must exist only once. Move the folder or the category so that they match."
+msgstr "La categoria «%1$s» esiste gia' come «%2$s», ma la cartella la vuole in «%3$s»: un nome di categoria deve esistere una volta sola. Sposta la cartella o la categoria cosi' che coincidano."
+
+#. translators: %s: the places where the name appears.
+#: includes/PercorsoCategorie.php:221
+#, php-format
+msgid "The same category name appears in several places in the folders (%s): category names must be unique."
+msgstr "Lo stesso nome di categoria compare in piu' punti delle cartelle (%s): i nomi delle categorie devono essere unici."
+
+#: includes/PricingCalculator.php:26 includes/Rest/PrezziController.php:127
+msgid "Specify exactly one of percentuale and delta."
+msgstr "Specificare esattamente uno tra percentuale e delta."
+
+#. translators: %d: product ID.
+#: includes/Rest/AltImmaginiController.php:102
+#: includes/Rest/DescrizioneProdottoController.php:140
+#: includes/Rest/LinkProdottoController.php:84
+#: includes/Rest/SeoProdottoController.php:142
+#: includes/Rest/SeoVariantiController.php:145
+#, php-format
+msgid "No product with ID %d"
+msgstr "Nessun prodotto con id %d"
+
+#. translators: 1: attachment IDs, 2: product ID.
+#: includes/Rest/AltImmaginiController.php:262
+#, php-format
+msgid "The images %1$s do not belong to product %2$d: nothing was written."
+msgstr "Le immagini %1$s non appartengono al prodotto %2$d: non e' stato scritto niente."
+
+#: includes/Rest/BlogController.php:301
+msgid "The article title is required."
+msgstr "Serve il titolo dell'articolo."
+
+#: includes/Rest/BlogController.php:304
+msgid "The article text is empty."
+msgstr "Il testo dell'articolo e' vuoto."
+
+#. translators: 1: ID of the existing article, 2: its status.
+#: includes/Rest/BlogController.php:313
+#, php-format
+msgid "An article with this title already exists (ID %1$d, %2$s). Change the title, edit the existing one or pass consenti_duplicato."
+msgstr "Esiste gia' un articolo con questo titolo (id %1$d, %2$s). Cambia titolo, modifica quello esistente o passa consenti_duplicato."
+
+#. translators: 1: article ID, 2: article status.
+#: includes/Rest/BlogController.php:373
+#, php-format
+msgid "Article %1$d is %2$s, not a draft: only drafts are edited from here. To change it use wp-admin."
+msgstr "L'articolo %1$d e' %2$s, non in bozza: da qui si modificano solo le bozze. Per cambiarlo usa wp-admin."
+
+#: includes/Rest/BlogController.php:382
+msgid "The title cannot be empty."
+msgstr "Il titolo non puo' essere vuoto."
+
+#: includes/Rest/BlogController.php:389
+msgid "The article text cannot be empty."
+msgstr "Il testo dell'articolo non puo' essere vuoto."
+
+#. translators: %d: article ID.
+#: includes/Rest/BlogController.php:525
+#, php-format
+msgid "No article with ID %d"
+msgstr "Nessun articolo con id %d"
+
+#. translators: %d: attachment ID.
+#: includes/Rest/BlogController.php:558
+#, php-format
+msgid "No image with ID %d in the media library."
+msgstr "Nessuna immagine con id %d nella libreria media."
+
+#. translators: %d: product ID.
+#: includes/Rest/BlogController.php:563
+#, php-format
+msgid "No product with ID %d."
+msgstr "Nessun prodotto con id %d."
+
+#: includes/Rest/CategorieController.php:240
+msgid "The preview confirmation code is missing, or the category tree changed afterwards: redo the preview, show it to the user and use the new code. Nothing was moved."
+msgstr "Manca il codice di conferma dell'anteprima, o l'albero delle categorie e' cambiato dopo: rifai l'anteprima, falla vedere all'utente e usa il nuovo codice. Non e' stato spostato niente."
+
+#. translators: 1: old address, 2: new address.
+#: includes/Rest/CategorieController.php:287
+#, php-format
+msgid "The category address changes from %1$s to %2$s (and so do those of its subcategories). The old address keeps answering but has the new one as canonical; WordPress does not create a 301 redirect: if needed it must be set up separately."
+msgstr "L'indirizzo della categoria cambia da %1$s a %2$s (e cambiano anche quelli delle sue sottocategorie). Il vecchio indirizzo continua a rispondere ma ha come canonical il nuovo; WordPress non crea un redirect 301: se serve va configurato a parte."
+
+#. translators: 1: old address, 2: new address.
+#: includes/Rest/CategorieController.php:289
+#, php-format
+msgid "The category address changes from %1$s to %2$s. The old address keeps answering but has the new one as canonical; WordPress does not create a 301 redirect: if needed it must be set up separately."
+msgstr "L'indirizzo della categoria cambia da %1$s a %2$s. Il vecchio indirizzo continua a rispondere ma ha come canonical il nuovo; WordPress non crea un redirect 301: se serve va configurato a parte."
+
+#. translators: %d: number of products.
+#: includes/Rest/CategorieController.php:294
+#, php-format
+msgid "The product addresses include the category: the addresses of %d products will change too."
+msgstr "Gli indirizzi dei prodotti includono la categoria: cambieranno anche quelli di %d prodotti."
+
+#: includes/Rest/ConcorrentiController.php:92
+msgid "Summary not usable: \"sito\" and at least one area with a score from 0 to 9 are required."
+msgstr "Riepilogo non utilizzabile: servono \"sito\" e almeno un'area con punteggio da 0 a 9."
+
+#: includes/Rest/CredenzialiController.php:101
+msgid "WordPress Application Passwords are not active on this site (HTTPS is usually needed). Contact whoever manages the hosting."
+msgstr "Le Application Password di WordPress non sono attive su questo sito (di solito serve HTTPS). Contatta chi gestisce l'hosting."
+
+#: includes/Rest/LinkProdottoController.php:190
+msgid "The PHP dom extension is not active on this hosting: I cannot read the links."
+msgstr "L'estensione PHP dom non e' attiva su questo hosting: non posso leggere i link."
+
+#: includes/Rest/OrdiniController.php:157
+msgid "Order not found."
+msgstr "Ordine non trovato."
+
+#: includes/Rest/PrezziController.php:195
+msgid "Product not found"
+msgstr "Prodotto non trovato"
+
+#: includes/Rest/ProdottiController.php:256
+msgid "The single price of the variations must be a number greater than zero, with a dot as the decimal separator."
+msgstr "Il prezzo unico delle varianti deve essere un numero maggiore di zero, con il punto come decimale."
+
+#: includes/Rest/ProdottiController.php:279
+msgid "The category (or the category path) is required."
+msgstr "Serve la categoria (o il percorso delle categorie)."
+
+#. translators: %s: error message.
+#: includes/Rest/ProdottiController.php:330
+#, php-format
+msgid "Creating the variations failed, nothing was created: %s"
+msgstr "Creazione delle varianti non riuscita, non e' stato creato niente: %s"
+
+#: includes/Rest/ProdottiController.php:540
+msgid "not managed"
+msgstr "non gestite"
+
+#. translators: %s: attribute name.
+#: includes/Rest/ProdottiController.php:568
+#, php-format
+msgid "The name of the attribute «%s» contains no letters or numbers."
+msgstr "Il nome dell'attributo «%s» non contiene lettere o numeri."
+
+#. translators: 1: first attribute name, 2: second attribute name, 3: the shared identifier.
+#: includes/Rest/ProdottiController.php:571
+#, php-format
+msgid "The attributes «%1$s» and «%2$s» have the same identifier (%3$s)."
+msgstr "Gli attributi «%1$s» e «%2$s» hanno lo stesso identificativo (%3$s)."
+
+#: includes/Rest/PubblicaProdottiController.php:82
+msgid "Give at least one product."
+msgstr "Indica almeno un prodotto."
+
+#. translators: %d: maximum number of products.
+#: includes/Rest/PubblicaProdottiController.php:86
+#, php-format
+msgid "At most %d products at a time."
+msgstr "Al massimo %d prodotti per volta."
+
+#: includes/Rest/PubblicaProdottiController.php:136
+msgid "None of the given products can be published."
+msgstr "Nessuno dei prodotti indicati e' pubblicabile."
+
+#: includes/Rest/PubblicaProdottiController.php:141
+msgid "The preview confirmation code is missing, or at least one product changed afterwards: redo the preview, show it to the user and use the new code. Nothing was published."
+msgstr "Manca il codice di conferma dell'anteprima, o almeno un prodotto e' cambiato dopo: rifai l'anteprima, falla vedere all'utente e usa il nuovo codice. Non e' stato pubblicato niente."
+
+#. translators: %s: post status after saving.
+#: includes/Rest/PubblicaProdottiController.php:167
+#, php-format
+msgid "After saving the status is \"%s\", not \"publish\"."
+msgstr "Dopo il salvataggio lo stato e' \"%s\", non \"publish\"."
+
+#. translators: 1: product ID, 2: product type.
+#: includes/Rest/SeoVariantiController.php:153
+#, php-format
+msgid "Product %1$d is of type %2$s, not variable: it has no variations."
+msgstr "Il prodotto %1$d e' di tipo %2$s, non variabile: non ha varianti."
+
+#. translators: 1: variation IDs, 2: product ID.
+#: includes/Rest/SeoVariantiController.php:279
+#, php-format
+msgid "The variations %1$s do not belong to product %2$d: nothing was written."
+msgstr "Le varianti %1$s non appartengono al prodotto %2$d: non e' stato scritto niente."
+
+#. translators: %s: the SKU conflicts.
+#: includes/Rest/SeoVariantiController.php:289
+#, php-format
+msgid "SKU already in use: %s. Nothing was written."
+msgstr "SKU gia' in uso: %s. Non e' stato scritto niente."
+
+#. translators: 1: SKU, 2: first variation ID, 3: second variation ID.
+#: includes/Rest/SeoVariantiController.php:352
+#, php-format
+msgid "\"%1$s\" is given both to variation %2$d and to %3$d"
+msgstr "\"%1$s\" e' dato sia alla variante %2$d sia alla %3$d"
+
+#. translators: 1: SKU, 2: product ID.
+#: includes/Rest/SeoVariantiController.php:360
+#, php-format
+msgid "\"%1$s\" already belongs to product %2$d"
+msgstr "\"%1$s\" e' gia' del prodotto %2$d"
+
+#. translators: %d: category ID.
+#: includes/SpostamentoCategoria.php:33
+#, php-format
+msgid "No category with ID %d."
+msgstr "Nessuna categoria con id %d."
+
+#. translators: %d: category ID.
+#: includes/SpostamentoCategoria.php:37
+#, php-format
+msgid "No category with ID %d to move it into."
+msgstr "Nessuna categoria con id %d dove spostarla."
+
+#. translators: %s: category name.
+#: includes/SpostamentoCategoria.php:42
+#, php-format
+msgid "«%s» is the WooCommerce default category: it cannot be moved."
+msgstr "«%s» e' la categoria predefinita di WooCommerce: non si sposta."
+
+#. translators: %s: category name.
+#: includes/SpostamentoCategoria.php:46
+#, php-format
+msgid "«%s» is already there: there is nothing to move."
+msgstr "«%s» e' gia' li': non c'e' niente da spostare."
+
+#. translators: %s: category name.
+#: includes/SpostamentoCategoria.php:52
+#, php-format
+msgid "You cannot move «%s» into itself or into one of its subcategories."
+msgstr "Non si puo' spostare «%s» dentro se stessa o dentro una sua sottocategoria."
+
+#. translators: 1: levels after the move, 2: maximum number of levels.
+#: includes/SpostamentoCategoria.php:60
+#, php-format
+msgid "After the move the tree would have %1$d levels: at most %2$d."
+msgstr "Dopo lo spostamento l'albero avrebbe %1$d livelli: al massimo %2$d."
+
+#. translators: %s: current status of the product.
+#: includes/ValutaBozza.php:36
+#, php-format
+msgid "It is not a draft (status: %s): only drafts are published."
+msgstr "Non e' in bozza (stato: %s): si pubblicano solo le bozze."
+
+#: includes/ValutaBozza.php:39
+msgid "The title is empty."
+msgstr "Il titolo e' vuoto."
+
+#: includes/ValutaBozza.php:42
+msgid "No price: once published it could not be bought."
+msgstr "Nessun prezzo: pubblicato non si potrebbe acquistare."
+
+#. translators: %s: a problem with the variations.
+#: includes/ValutaBozza.php:46
+#, php-format
+msgid "Variations: %s"
+msgstr "Varianti: %s"
+
+#: includes/ValutaBozza.php:50
+msgid "No featured image."
+msgstr "Nessuna immagine in evidenza."
+
+#: includes/ValutaBozza.php:54
+msgid "SEO title missing."
+msgstr "Titolo SEO mancante."
+
+#: includes/ValutaBozza.php:55
+msgid "Meta description missing."
+msgstr "Meta description mancante."
+
+#: includes/ValutaBozza.php:56
+msgid "Focus keyword missing."
+msgstr "Parola chiave focus mancante."
+
+#: includes/ValutaBozza.php:64
+msgid "Only in the default category («Uncategorized»)."
+msgstr "Solo nella categoria predefinita («Senza categoria»)."
+
+#: includes/VariantiProdotto.php:54
+msgid "A variable product needs at least one attribute (for example Color with its values)."
+msgstr "Un prodotto variabile ha bisogno di almeno un attributo (per esempio Colore con i suoi valori)."
+
+#. translators: 1: number of attributes given, 2: maximum number of attributes.
+#: includes/VariantiProdotto.php:59
+#, php-format
+msgid "Too many attributes (%1$d): at most %2$d."
+msgstr "Troppi attributi (%1$d): al massimo %2$d."
+
+#. translators: %d: position of the attribute.
+#: includes/VariantiProdotto.php:67
+#, php-format
+msgid "Attribute no. %d has no name."
+msgstr "L'attributo n. %d non ha un nome."
+
+#. translators: %s: attribute name.
+#: includes/VariantiProdotto.php:73
+#, php-format
+msgid "The attribute «%s» appears more than once."
+msgstr "L'attributo «%s» compare piu' di una volta."
+
+#. translators: %s: attribute name.
+#: includes/VariantiProdotto.php:79
+#, php-format
+msgid "The name of the attribute «%s» is too long."
+msgstr "Il nome dell'attributo «%s» e' troppo lungo."
+
+#. translators: 1: number of combinations, 2: maximum number of variations.
+#: includes/VariantiProdotto.php:104
+#, php-format
+msgid "There are %1$d combinations: at most %2$d variations. Reduce the values or split into several products."
+msgstr "Le combinazioni sono %1$d: al massimo %2$d varianti. Riduci i valori o dividi in piu' prodotti."
+
+#. translators: %s: attribute name.
+#: includes/VariantiProdotto.php:122
+#, php-format
+msgid "The attribute «%s» has no value."
+msgstr "L'attributo «%s» non ha nessun valore."
+
+#. translators: %s: attribute name.
+#: includes/VariantiProdotto.php:131
+#, php-format
+msgid "The attribute «%s» has an empty value."
+msgstr "L'attributo «%s» ha un valore vuoto."
+
+#. translators: 1: value, 2: attribute name.
+#: includes/VariantiProdotto.php:136
+#, php-format
+msgid "The value «%1$s» of the attribute «%2$s» is too long."
+msgstr "Il valore «%1$s» dell'attributo «%2$s» e' troppo lungo."
+
+#. translators: 1: value, 2: attribute name.
+#: includes/VariantiProdotto.php:142
+#, php-format
+msgid "The value «%1$s» of the attribute «%2$s» appears more than once."
+msgstr "Il valore «%1$s» dell'attributo «%2$s» compare piu' di una volta."
+
+#: src/components/AltSezione.js:18
+msgid "featured image"
+msgstr "immagine in evidenza"
+
+#: src/components/AltSezione.js:19
+msgid "gallery"
+msgstr "galleria"
+
+#: src/components/AltSezione.js:20
+msgid "image of a variation"
+msgstr "immagine di una variante"
+
+#: src/components/AltSezione.js:25
+msgid "Only with problems (missing ALT or without keyword)"
+msgstr "Solo con problemi (ALT mancante o senza parola chiave)"
+
+#: src/components/AltSezione.js:32
+msgid "All products with images"
+msgstr "Tutti i prodotti con immagini"
+
+#: src/components/AltSezione.js:44
+msgid "Missing ALT"
+msgstr "ALT mancante"
+
+#: src/components/AltSezione.js:45
+msgid "Keyword missing"
+msgstr "Manca la parola chiave"
+
+#: src/components/AltSezione.js:69
+msgid "Focus keyword:"
+msgstr "Parola chiave focus:"
+
+#: src/components/AltSezione.js:152
+msgid "Save ALT"
+msgstr "Salva ALT"
+
+#. translators: %d: number of changed images.
+#: src/components/AltSezione.js:155
+msgid "Save ALT (%d)"
+msgstr "Salva ALT (%d)"
+
+#. translators: 1: product name, 2: number of images saved.
+#: src/components/AltSezione.js:197
+msgid "ALT saved for «%1$s»: %2$d."
+msgstr "ALT salvati per «%1$s»: %2$d."
+
+#: src/components/AltSezione.js:208 src/components/BlogTab.js:101
+msgid "Saving failed."
+msgstr "Salvataggio non riuscito."
+
+#: src/components/AltSezione.js:223
+msgid "For each product counts the images (featured, gallery and, in variable products, those of the variations) with the ALT text missing or not containing the focus keyword: these are two Yoast checks. \"Edit ALT\" shows the images and lets you fix the text by hand; \"Prepare message\" gives you the text to give your AI assistant to write them for you."
+msgstr "Per ogni prodotto conta le immagini (in evidenza, galleria e, nei prodotti variabili, delle varianti) con il testo ALT mancante o che non contiene la parola chiave focus: sono due controlli di Yoast. \"Modifica ALT\" mostra le immagini e ti lascia correggere il testo a mano; \"Prepara messaggio\" ti dà il testo da dare al tuo assistente AI per scriverli al posto tuo."
+
+#: src/components/AltSezione.js:243 src/components/BlogTab.js:263
+#: src/components/CaricaProdottiTab.js:53
+#: src/components/ConcorrentiSezione.js:224
+#: src/components/DescrizioniSezione.js:185
+#: src/components/SaluteCatalogoTab.js:64 src/components/ScorteTab.js:59
+#: src/components/SeoStatoTab.js:255 src/components/VenditeTab.js:59
+msgid "Update"
+msgstr "Aggiorna"
+
+#: src/components/AltSezione.js:246 src/components/DescrizioniSezione.js:219
+#: src/components/SeoStatoTab.js:287
+msgid "Show"
+msgstr "Mostra"
+
+#: src/components/AltSezione.js:275 src/components/DescrizioniSezione.js:263
+#: src/components/LinkDescrizioniSezione.js:211 src/components/PrezziTab.js:426
+#: src/components/SaluteCatalogoTab.js:89 src/components/ScorteTab.js:81
+#: src/components/SeoStatoTab.js:333 src/components/VenditeTab.js:102
+msgid "Product"
+msgstr "Prodotto"
+
+#: src/components/AltSezione.js:278 src/components/DescrizioniSezione.js:266
+#: src/components/SaluteCatalogoTab.js:90 src/components/SeoStatoTab.js:335
+msgid "Type and price"
+msgstr "Tipo e prezzo"
+
+#: src/components/AltSezione.js:281 src/components/SeoStatoTab.js:347
+msgid "Focus keyword"
+msgstr "Parola chiave focus"
+
+#: src/components/AltSezione.js:283
+msgid "Images"
+msgstr "Immagini"
+
+#: src/components/AltSezione.js:284
+msgid "Missing ALTs"
+msgstr "ALT mancanti"
+
+#: src/components/AltSezione.js:286
+msgid "Without keyword"
+msgstr "Senza parola chiave"
+
+#: src/components/AltSezione.js:289
+#: src/components/LinkDescrizioniSezione.js:222
+msgid "Actions"
+msgstr "Azioni"
+
+#: src/components/AltSezione.js:302
+#: src/components/LinkDescrizioniSezione.js:234
+msgctxt "post status"
+msgid "draft"
+msgstr "bozza"
+
+#: src/components/AltSezione.js:338
+msgid "Close"
+msgstr "Chiudi"
+
+#: src/components/AltSezione.js:342
+msgid "Edit ALT"
+msgstr "Modifica ALT"
+
+#: src/components/AltSezione.js:356 src/components/DescrizioniSezione.js:366
+#: src/components/LinkDescrizioniSezione.js:268
+#: src/components/SeoStatoTab.js:494
+msgid "Prepare message"
+msgstr "Prepara messaggio"
+
+#: src/components/AltSezione.js:385
+msgid "No product with ALT to fix."
+msgstr "Nessun prodotto con ALT da sistemare."
+
+#: src/components/AltSezione.js:386
+msgid "No product with images."
+msgstr "Nessun prodotto con immagini."
+
+#. translators: %s: product name.
+#: src/components/AltSezione.js:396 src/components/DescrizioniSezione.js:438
+#: src/components/SeoStatoTab.js:579
+msgid "Message ready for \"%s\":"
+msgstr "Messaggio pronto per \"%s\":"
+
+#: src/components/App.js:16
+msgid "Overview"
+msgstr "Panoramica"
+
+#: src/components/App.js:20
+msgid "Upload products"
+msgstr "Carica prodotti"
+
+#: src/components/App.js:22
+msgid "SEO"
+msgstr "SEO"
+
+#: src/components/App.js:23
+msgid "Content"
+msgstr "Contenuti"
+
+#: src/components/App.js:24
+msgid "Blog"
+msgstr "Blog"
+
+#: src/components/App.js:25
+msgid "Prices"
+msgstr "Prezzi"
+
+#: src/components/App.js:26 src/components/PanoramicaTab.js:120
+#: src/components/ScorteTab.js:83
+msgid "Stock"
+msgstr "Scorte"
+
+#: src/components/App.js:27 src/components/PanoramicaTab.js:173
+msgid "Sales"
+msgstr "Vendite"
+
+#: src/components/App.js:28 src/components/PanoramicaTab.js:195
+msgid "Catalog health"
+msgstr "Salute catalogo"
+
+#: src/components/BarraAzioniVersioni.js:5 src/components/VersioniTesti.js:190
+msgid "Back to the base"
+msgstr "Torna alla base"
+
+#: src/components/BarraAzioniVersioni.js:6 src/components/VersioniTesti.js:216
+msgid "Back to the previous"
+msgstr "Torna al precedente"
+
+#: src/components/BarraAzioniVersioni.js:7
+msgid "Use the current one as base"
+msgstr "Usa l'attuale come base"
+
+#. translators: %d: number of selected products.
+#: src/components/BarraAzioniVersioni.js:45
+msgid "%d selected"
+msgstr "%d selezionati"
+
+#. translators: %d: number of selected products with saved versions.
+#: src/components/BarraAzioniVersioni.js:52
+msgid "(%d with saved versions: the version actions only concern those)"
+msgstr "(%d con versioni salvate: le azioni sulle versioni riguardano solo quelli)"
+
+#: src/components/BarraAzioniVersioni.js:71
+msgid "Deselect"
+msgstr "Deseleziona"
+
+#. translators: %d: number of words.
+#: src/components/BlogTab.js:30
+msgid "about %d words"
+msgstr "circa %d parole"
+
+#: src/components/BlogTab.js:57
+msgid "Error while loading the brief."
+msgstr "Errore nel caricamento del brief."
+
+#: src/components/BlogTab.js:110
+msgid "Blog brief"
+msgstr "Brief del blog"
+
+#: src/components/BlogTab.js:113
+msgid "Topic"
+msgstr "Argomento"
+
+#: src/components/BlogTab.js:114
+msgid "What the blog must talk about (e.g. backpacks and trekking gear)."
+msgstr "Di cosa deve parlare il blog (es. zaini e attrezzatura per il trekking)."
+
+#: src/components/BlogTab.js:123
+msgid "Audience"
+msgstr "Pubblico"
+
+#: src/components/BlogTab.js:124
+msgid "Who it is aimed at (e.g. beginner hikers)."
+msgstr "A chi si rivolge (es. escursionisti alle prime armi)."
+
+#: src/components/BlogTab.js:133
+msgid "Tone"
+msgstr "Tono"
+
+#: src/components/BlogTab.js:134
+msgid "How to write (e.g. friendly and practical, without jargon)."
+msgstr "Come scrivere (es. amichevole e pratico, senza tecnicismi)."
+
+#: src/components/BlogTab.js:144
+msgid "Language"
+msgstr "Lingua"
+
+#: src/components/BlogTab.js:151
+msgid "Length"
+msgstr "Lunghezza"
+
+#: src/components/BlogTab.js:160
+msgid "Articles at a time"
+msgstr "Articoli per volta"
+
+#: src/components/BlogTab.js:177
+msgid "Products to feature (no choice = the whole catalog)"
+msgstr "Prodotti da far comparire (nessuna scelta = tutto il catalogo)"
+
+#: src/components/BlogTab.js:199
+msgid "Optimize for AEO and GEO"
+msgstr "Ottimizza per AEO e GEO"
+
+#: src/components/BlogTab.js:200
+msgid "Writing designed for answer engines and AIs like ChatGPT or Perplexity: questions as subheadings with a short answer, lists, tables and FAQ. The rules are in the MCP server."
+msgstr "Scrittura pensata per motori di risposta e AI come ChatGPT o Perplexity: domande come sottotitoli con risposta breve, elenchi, tabelle e FAQ. Le regole sono nel server MCP."
+
+#: src/components/BlogTab.js:210
+msgid "Notes for the assistant"
+msgstr "Note per l'assistente"
+
+#: src/components/BlogTab.js:211
+msgid "Extra rules: what to avoid, how to mention the products, AEO/GEO directions..."
+msgstr "Regole in più: cosa evitare, come citare i prodotti, indicazioni AEO/GEO..."
+
+#: src/components/BlogTab.js:226
+msgid "Save brief"
+msgstr "Salva brief"
+
+#: src/components/BlogTab.js:230
+msgid "Saved ✓"
+msgstr "Salvato ✓"
+
+#: src/components/BlogTab.js:260
+msgid "Draft articles"
+msgstr "Articoli in bozza"
+
+#: src/components/BlogTab.js:267
+msgid "Articles written by your AI assistant and not yet published: open them to review them (text, sources, images, SEO) and publish them from wp-admin when they are ready. Drafts must always be read by a person before going out."
+msgstr "Articoli scritti dal tuo assistente AI e non ancora pubblicati: aprili per rivederli (testo, fonti, immagini, SEO) e pubblicali da wp-admin quando sono pronti. Le bozze vanno sempre lette da una persona prima di uscire."
+
+#: src/components/BlogTab.js:283
+msgid "No draft articles at the moment."
+msgstr "Nessun articolo in bozza al momento."
+
+#: src/components/BlogTab.js:294
+msgid "Title"
+msgstr "Titolo"
+
+#: src/components/BlogTab.js:295
+msgid "Words"
+msgstr "Parole"
+
+#: src/components/BlogTab.js:296
+msgid "Internal links"
+msgstr "Link interni"
+
+#: src/components/BlogTab.js:297
+msgid "External links"
+msgstr "Link esterni"
+
+#: src/components/BlogTab.js:299
+msgid "Linked products"
+msgstr "Prodotti collegati"
+
+#: src/components/BlogTab.js:344
+msgid "Articles are not written from here: your AI assistant writes them (Claude Code, Cursor, Windsurf and the like, with push_contempt_mcp configured) and leaves them as drafts. Here you define what the blog must talk about, copy the message to paste in the chat and review the drafts."
+msgstr "Gli articoli non si scrivono da qui: li scrive il tuo assistente AI (Claude Code, Cursor, Windsurf e simili, con push_contempt_mcp configurato) e li lascia in bozza. Qui definisci di cosa deve parlare il blog, copi il messaggio da incollare nella chat e rivedi le bozze."
+
+#: src/components/BlogTab.js:364
+msgid "Write the topic and save the brief to get the message ready."
+msgstr "Scrivi l'argomento e salva il brief per avere il messaggio pronto."
+
+#: src/components/CaricaProdottiTab.js:50
+msgid "Draft products"
+msgstr "Prodotti in bozza"
+
+#: src/components/CaricaProdottiTab.js:57
+msgid "Products created by your AI assistant but not yet published: open each one to review it (text, images, SEO) and publish it from wp-admin when it is ready."
+msgstr "Prodotti creati dal tuo assistente AI ma non ancora pubblicati: apri ciascuno per rivederlo (testo, immagini, SEO) e pubblicarlo da wp-admin quando è pronto."
+
+#: src/components/CaricaProdottiTab.js:73
+msgid "No draft products at the moment."
+msgstr "Nessun prodotto in bozza al momento."
+
+#. translators: %d: number of variations.
+#: src/components/CaricaProdottiTab.js:90
+msgid "variable, %d variation"
+msgid_plural "variable, %d variations"
+msgstr[0] "variabile, %d variante"
+msgstr[1] "variabile, %d varianti"
+
+#: src/components/CaricaProdottiTab.js:126
+msgid "The upload does not happen from here: it needs to read files on your computer and write the texts with AI, things a browser cannot do. Your AI assistant does it - Claude Code, Cursor, Windsurf and the like (with push_contempt_mcp configured - see the Settings tab if you have not done it yet). Below you prepare the path and the message to paste in the chat with your AI assistant."
+msgstr "Il caricamento non avviene da qui: serve leggere file sul tuo computer e scrivere i testi con l'AI, cose che un browser non può fare. Lo fa il tuo assistente AI - Claude Code, Cursor, Windsurf e simili (con push_contempt_mcp configurato - vedi la tab Impostazioni se non l'hai ancora fatto). Qui sotto prepari il percorso e il messaggio da incollare nella chat con il tuo assistente AI."
+
+#: src/components/CaricaProdottiTab.js:142
+msgid "Find the products folder on your computer."
+msgstr "Trova la cartella dei prodotti sul tuo computer."
+
+#: src/components/CaricaProdottiTab.js:148
+msgid "Copy its full path: on Windows, Shift + right click on the folder → \"Copy as path\"; on Mac, Option + right click → \"Copy [folder] as Pathname\" (or drag it onto a terminal, if you have one open)."
+msgstr "Copiane il percorso completo: su Windows, Maiusc + click destro sulla cartella → \"Copia come percorso\"; su Mac, Option + click destro → \"Copia [cartella] come nome percorso\" (oppure trascinala su un terminale, se ne hai uno aperto)."
+
+#: src/components/CaricaProdottiTab.js:154
+msgid "Paste that path in the field below."
+msgstr "Incolla quel percorso nel campo qui sotto."
+
+#: src/components/CaricaProdottiTab.js:163
+msgid "Path of the products folder"
+msgstr "Percorso della cartella prodotti"
+
+#: src/components/CaricaProdottiTab.js:169
+msgid "/Users/name/Desktop/Products"
+msgstr "/Utenti/nome/Scrivania/Prodotti"
+
+#: src/components/CaricaProdottiTab.js:181
+msgid "How to organize the folders (categories)"
+msgstr "Come organizzare le cartelle (categorie)"
+
+#: src/components/CaricaProdottiTab.js:188
+msgid "The folders are the <strong>mirror of the categories</strong> of WooCommerce, at any depth (up to 5 levels). A folder with the photos and a text file is a product; the folders above it are its categories, one inside the other:"
+msgstr "Le cartelle sono lo <strong>specchio delle categorie</strong> di WooCommerce, a qualsiasi profondità (fino a 5 livelli). Una cartella con le foto e un file di testo è un prodotto; le cartelle sopra di lei sono le sue categorie, una dentro l'altra:"
+
+#: src/components/CaricaProdottiTab.js:204
+msgid "photos + text file"
+msgstr "foto + file di testo"
+
+#: src/components/CaricaProdottiTab.js:207
+msgid "The missing categories are created in the right place (here Magliette inside Indumenti), the existing ones are reused, and the product goes in the lowest category."
+msgstr "Le categorie che mancano vengono create nel posto giusto (qui Magliette dentro Indumenti), quelle che esistono già si riusano, e il prodotto va nella categoria più in basso."
+
+#: src/components/CaricaProdottiTab.js:214
+msgid "<strong>A category name can exist only once</strong> in the whole tree. If the same category appears in two places (among the folders, or between the folders and the site, for example Magliette both inside Indumenti and inside Sport) the upload of those products <strong>is stopped and the problem is reported to you</strong>, without creating anything: fix the folders or the categories and try again. Doubtful folders are reported too (with photos and subfolders together, or a product outside a category folder)."
+msgstr "<strong>Un nome di categoria può esistere una volta sola</strong> in tutto l'albero. Se la stessa categoria compare in due punti (fra le cartelle, o fra le cartelle e il sito, per esempio Magliette sia dentro Indumenti sia dentro Sport) il caricamento di quei prodotti <strong>viene fermato e il problema ti viene segnalato</strong>, senza creare niente: sistema le cartelle o le categorie e riprova. Vengono segnalate anche le cartelle dubbie (con foto e sottocartelle insieme, o un prodotto fuori da una cartella di categoria)."
+
+#: src/components/CaricaProdottiTab.js:224
+msgid "Products with variations (colors, memory, sizes)"
+msgstr "Prodotti con varianti (colori, memoria, taglie)"
+
+#: src/components/CaricaProdottiTab.js:231
+msgid "A <strong>variable</strong> product has several variations of the same item. They are always created as drafts, with <strong>one price</strong> for all the variations and <strong>no stock</strong> (prices and stock for each single variation are changed later from wp-admin)."
+msgstr "Un prodotto <strong>variabile</strong> ha più varianti dello stesso articolo. Si creano sempre in bozza, con <strong>un prezzo unico</strong> per tutte le varianti e <strong>senza scorte</strong> (prezzi e scorte per singola variante si cambiano poi da wp-admin)."
+
+#: src/components/CaricaProdottiTab.js:239
+msgid "<strong>Precise way.</strong> In the product's text file write a single line with the attributes separated by <code>|</code> and the values separated by commas:"
+msgstr "<strong>Modo preciso.</strong> Nel file di testo del prodotto scrivi una riga sola con gli attributi separati da <code>|</code> e i valori separati da virgola:"
+
+#: src/components/CaricaProdottiTab.js:256
+msgid "The variations are all the combinations (here 4). Values and names cannot contain <code>|</code> or commas; at most 4 attributes and 50 variations."
+msgstr "Le varianti sono tutte le combinazioni (qui 4). Valori e nomi non possono contenere <code>|</code> o virgole; al massimo 4 attributi e 50 varianti."
+
+#: src/components/CaricaProdottiTab.js:264
+msgid "<strong>Automatic way.</strong> Without that line the assistant tries to work out the variations from the free text. It is more convenient but it can make mistakes: misread a value, invent one, take a description for a variation. That is why before creating it must show you the <strong>preview</strong> (the variations that would be created) and wait for your ok. Always check it."
+msgstr "<strong>Modo automatico.</strong> Senza quella riga l'assistente prova a ricavare le varianti dal testo libero. È più comodo ma può sbagliare: leggere male un valore, inventarne uno, scambiare una descrizione per una variante. Per questo prima di creare deve mostrarti l'<strong>anteprima</strong> (le varianti che nascerebbero) e aspettare il tuo ok. Controllala sempre."
+
+#: src/components/ConcorrentiSezione.js:8
+msgid "Titles"
+msgstr "Titoli"
+
+#: src/components/ConcorrentiSezione.js:11 src/components/SeoStatoTab.js:341
+#: src/components/VersioniTesti.js:11 src/lib/messaggioIspirazione.js:22
+msgid "Meta description"
+msgstr "Meta description"
+
+#: src/components/ConcorrentiSezione.js:13
+msgid "Headings"
+msgstr "Intestazioni"
+
+#: src/components/ConcorrentiSezione.js:16
+msgid "Structured data"
+msgstr "Dati strutturati"
+
+#: src/components/ConcorrentiSezione.js:20
+msgctxt "SEO area"
+msgid "Content"
+msgstr "Contenuto"
+
+#: src/components/ConcorrentiSezione.js:24
+msgid "Technical aspects"
+msgstr "Aspetti tecnici"
+
+#. translators: %d: number of pages evaluated.
+#: src/components/ConcorrentiSezione.js:84
+msgid "%d page evaluated"
+msgid_plural "%d pages evaluated"
+msgstr[0] "%d pagina valutata"
+msgstr[1] "%d pagine valutate"
+
+#. translators: %s: method used for the analysis (HTTP, curl, browser).
+#: src/components/ConcorrentiSezione.js:97
+msgid "method: %s"
+msgstr "metodo: %s"
+
+#: src/components/ConcorrentiSezione.js:104
+msgid "Total history:"
+msgstr "Storico del totale:"
+
+#: src/components/ConcorrentiSezione.js:140
+msgid "Limit:"
+msgstr "Limite:"
+
+#. translators: %s: site.
+#: src/components/ConcorrentiSezione.js:180
+msgid "Remove the analysis of %s from this list?"
+msgstr "Togliere l'analisi di %s da questa lista?"
+
+#: src/components/ConcorrentiSezione.js:204
+msgid "Error while deleting."
+msgstr "Errore nell'eliminazione."
+
+#: src/components/ConcorrentiSezione.js:211
+msgid "Competitors and comparison"
+msgstr "Concorrenti e confronto"
+
+#: src/components/ConcorrentiSezione.js:213
+msgid "0 to 9 score of the SEO structure of the sites you had your AI assistant analyze, area by area. It is only a reference: you choose whether and for which areas to take a site as inspiration."
+msgstr "Punteggio da 0 a 9 della struttura SEO dei siti che hai fatto analizzare al tuo assistente AI, area per area. È solo un riferimento: scegli tu se e per quali aree prendere un sito come ispirazione."
+
+#: src/components/ConcorrentiSezione.js:236
+msgid "No site analyzed yet. Ask your AI assistant to analyze a site: the result will appear here."
+msgstr "Nessun sito analizzato per ora. Chiedi al tuo assistente AI di analizzare un sito: il risultato comparirà qui."
+
+#: src/components/ConcorrentiSezione.js:250
+msgid "Site"
+msgstr "Sito"
+
+#: src/components/ConcorrentiSezione.js:251
+msgid "Analyzed"
+msgstr "Analizzato"
+
+#: src/components/ConcorrentiSezione.js:253
+msgid "Total"
+msgstr "Totale"
+
+#: src/components/ConcorrentiSezione.js:289
+msgid "Your site"
+msgstr "Il tuo sito"
+
+#: src/components/ConcorrentiSezione.js:346
+msgid "Remove from the list"
+msgstr "Togli dalla lista"
+
+#: src/components/ContenutiTab.js:12
+msgid "Descriptions"
+msgstr "Descrizioni"
+
+#: src/components/ContenutiTab.js:17
+msgid "Images (ALT)"
+msgstr "Immagini (ALT)"
+
+#: src/components/ContenutiTab.js:22
+msgid "Links"
+msgstr "Link"
+
+#: src/components/ContenutiTab.js:45
+msgid "Section"
+msgstr "Sezione"
+
+#: src/components/DescrizioniSezione.js:20
+#: src/components/DescrizioniSezione.js:269
+#: src/components/VariantiDettaglio.js:96
+msgid "Description"
+msgstr "Descrizione"
+
+#: src/components/DescrizioniSezione.js:23
+#: src/components/DescrizioniSezione.js:271
+msgid "Short description"
+msgstr "Descrizione breve"
+
+#: src/components/DescrizioniSezione.js:35
+#: src/components/LinkDescrizioniSezione.js:23 src/components/SeoStatoTab.js:58
+msgid "All"
+msgstr "Tutti"
+
+#: src/components/DescrizioniSezione.js:37 src/components/SeoStatoTab.js:72
+msgid "With saved versions (base and previous)"
+msgstr "Con versioni salvate (base e precedente)"
+
+#. translators: %d: minimum number of characters.
+#: src/components/DescrizioniSezione.js:43
+msgid "Description missing or under %d characters"
+msgstr "Descrizione assente o sotto i %d caratteri"
+
+#: src/components/DescrizioniSezione.js:52
+msgctxt "descriptions"
+msgid "Put back to the base"
+msgstr "Riportate alla base"
+
+#: src/components/DescrizioniSezione.js:56
+msgid "Put back the descriptions of this product as in the base?"
+msgstr "Rimettere le descrizioni di questo prodotto come nella base?"
+
+#. translators: %d: number of products.
+#: src/components/DescrizioniSezione.js:61
+msgid "Put back the descriptions of %d product as in the base?"
+msgid_plural "Put back the descriptions of %d products as in the base?"
+msgstr[0] "Rimettere le descrizioni di %d prodotto come nella base?"
+msgstr[1] "Rimettere le descrizioni di %d prodotti come nella base?"
+
+#: src/components/DescrizioniSezione.js:70
+msgctxt "descriptions"
+msgid "Put back to the previous"
+msgstr "Riportate al precedente"
+
+#: src/components/DescrizioniSezione.js:78
+msgid "Put back the descriptions of this product as in the previous?"
+msgstr "Rimettere le descrizioni di questo prodotto come nel precedente?"
+
+#. translators: %d: number of products.
+#: src/components/DescrizioniSezione.js:83
+msgid "Put back the descriptions of %d product as in the previous?"
+msgid_plural "Put back the descriptions of %d products as in the previous?"
+msgstr[0] "Rimettere le descrizioni di %d prodotto come nel precedente?"
+msgstr[1] "Rimettere le descrizioni di %d prodotti come nel precedente?"
+
+#: src/components/DescrizioniSezione.js:95
+msgid "Use the current descriptions of this product as the new base? The base stops being the original text before our changes and that text will no longer be recoverable."
+msgstr "Usare le descrizioni attuali di questo prodotto come nuova base? La base smette di essere il testo originale prima dei nostri interventi e quel testo non sarà più recuperabile."
+
+#. translators: %d: number of products.
+#: src/components/DescrizioniSezione.js:100
+msgid "Use the current descriptions of %d product as the new base? The base stops being the original text before our changes and that text will no longer be recoverable."
+msgid_plural "Use the current descriptions of %d products as the new base? The base stops being the original text before our changes and that text will no longer be recoverable."
+msgstr[0] "Usare le descrizioni attuali di %d prodotto come nuova base? La base smette di essere il testo originale prima dei nostri interventi e quel testo non sarà più recuperabile."
+msgstr[1] "Usare le descrizioni attuali di %d prodotti come nuova base? La base smette di essere il testo originale prima dei nostri interventi e quel testo non sarà più recuperabile."
+
+#: src/components/DescrizioniSezione.js:163
+msgid "For each product shows how long the description and the short description are. When the AI assistant rewrites a description, the plugin keeps the <strong>base</strong> (the text before the first intervention) and the <strong>previous</strong> (the one just replaced): from here you can put them back, even on several products at once, and you will always be able to go back. \"Prepare message\" gives you the text to give the assistant to rewrite one."
+msgstr "Per ogni prodotto mostra quanto sono lunghe la descrizione e la descrizione breve. Quando l'assistente AI riscrive una descrizione, il plugin conserva la <strong>base</strong> (il testo prima del primo intervento) e il <strong>precedente</strong> (quello appena sostituito): da qui puoi rimetterli, anche su più prodotti insieme, e potrai sempre tornare indietro. \"Prepara messaggio\" ti dà il testo da dare all'assistente per riscriverne una."
+
+#: src/components/DescrizioniSezione.js:196 src/components/SeoStatoTab.js:266
+msgid "Select all visible"
+msgstr "Seleziona tutti i visibili"
+
+#: src/components/DescrizioniSezione.js:212 src/components/SeoStatoTab.js:280
+msgid "Select all with saved versions"
+msgstr "Seleziona tutti con versioni salvate"
+
+#: src/components/DescrizioniSezione.js:259 src/components/SeoStatoTab.js:330
+msgid "Select"
+msgstr "Seleziona"
+
+#: src/components/DescrizioniSezione.js:268 src/components/ScorteTab.js:84
+#: src/components/SeoStatoTab.js:337
+msgid "Status"
+msgstr "Stato"
+
+#: src/components/DescrizioniSezione.js:273 src/components/SeoStatoTab.js:350
+msgid "Write with AI"
+msgstr "Scrivi con AI"
+
+#: src/components/DescrizioniSezione.js:274 src/components/SeoStatoTab.js:352
+msgid "Versions"
+msgstr "Versioni"
+
+#. translators: %s: product name.
+#: src/components/DescrizioniSezione.js:285 src/components/SeoStatoTab.js:364
+msgid "Select %s"
+msgstr "Seleziona %s"
+
+#: src/components/DescrizioniSezione.js:314 src/components/SeoStatoTab.js:417
+msgid "Draft"
+msgstr "Bozza"
+
+#: src/components/DescrizioniSezione.js:315 src/components/SeoStatoTab.js:418
+msgctxt "product status"
+msgid "Published"
+msgstr "Pubblicato"
+
+#. translators: %d: number of characters.
+#: src/components/DescrizioniSezione.js:325
+#: src/components/DescrizioniSezione.js:349 src/components/SeoStatoTab.js:435
+#: src/components/SeoStatoTab.js:460
+msgid "%d character"
+msgid_plural "%d characters"
+msgstr[0] "%d carattere"
+msgstr[1] "%d caratteri"
+
+#: src/components/DescrizioniSezione.js:337 src/components/SeoStatoTab.js:449
+#: src/components/SeoStatoTab.js:474 src/components/VariantiDettaglio.js:114
+msgid "Missing"
+msgstr "Mancante"
+
+#: src/components/DescrizioniSezione.js:385 src/components/SeoStatoTab.js:514
+msgid "Hide versions"
+msgstr "Nascondi versioni"
+
+#: src/components/DescrizioniSezione.js:389 src/components/SeoStatoTab.js:518
+msgid "Show versions"
+msgstr "Mostra versioni"
+
+#: src/components/DescrizioniSezione.js:428 src/components/SeoStatoTab.js:566
+msgid "No product in this category."
+msgstr "Nessun prodotto in questa categoria."
+
+#: src/components/GuidaSeo.js:34
+msgid "Every time your AI assistant writes the SEO title, meta description and keyword of a product, the plugin keeps track of <strong>three versions</strong>, so you never lose anything:"
+msgstr "Ogni volta che il tuo assistente AI scrive titolo SEO, meta description e parola chiave di un prodotto, il plugin tiene traccia di <strong>tre versioni</strong>, così non perdi mai niente:"
+
+#: src/components/GuidaSeo.js:43
+msgid "<strong>Base</strong>: the starting point, how the product was before the first intervention (normally what you had in Yoast). It does not change while you work. You can redefine it yourself with «Use the current one as the new base»: from that moment the base is no longer the Yoast original, and that state can no longer be recovered."
+msgstr "<strong>Base</strong>: il punto di partenza, com'era il prodotto prima del primo intervento (di norma quello che avevi in Yoast). Non cambia mentre lavori. Puoi ridefinirla tu con «Usa l'attuale come nuova base»: da quel momento la base non è più l'originale di Yoast, e quello stato non si recupera più."
+
+#: src/components/GuidaSeo.js:51
+msgid "<strong>Previous</strong>: the version you come from, i.e. the one there was before the last change, including corrections made by hand in Yoast."
+msgstr "<strong>Precedente</strong>: la versione da cui vieni, cioè quella che c'era prima dell'ultima modifica, comprese le correzioni fatte a mano in Yoast."
+
+#: src/components/GuidaSeo.js:59
+msgid "<strong>Current</strong>: the one in use now in Yoast, the same one Google sees."
+msgstr "<strong>Attuale</strong>: quella in uso adesso in Yoast, la stessa che vede Google."
+
+#: src/components/GuidaSeo.js:68
+msgid "<strong>How to use it.</strong> In the «Versions» column click «Show versions» on a product's row: you see the three versions side by side, with who wrote them (e.g. «competitor x.it» or «manual edit») and when. «Back to the base» and «Back to the previous» put those texts back in Yoast. The version you leave becomes the «previous», so you can always go back. For several products at once tick «Select» and use the bar that appears above the table. Before every action you are asked for a confirmation."
+msgstr "<strong>Come si usa.</strong> Nella colonna «Versioni» clicca «Mostra versioni» sulla riga di un prodotto: vedi le tre versioni affiancate, con chi le ha scritte (es. «concorrente x.it» o «modifica manuale») e quando. «Torna alla base» e «Torna al precedente» rimettono quei testi in Yoast. La versione che lasci diventa il «precedente», quindi puoi sempre tornare indietro. Per più prodotti insieme spunta «Seleziona» e usa la barra che compare sopra la tabella. Prima di ogni azione ti viene chiesta una conferma."
+
+#: src/components/GuidaSeo.js:76
+msgid "<strong>Good to know.</strong> The versions concern only the three SEO fields, not the product description. A product appears with versions only after the plugin has written its SEO fields at least once; until then there is a dash in the column."
+msgstr "<strong>Da sapere.</strong> Le versioni riguardano solo i tre campi SEO, non la descrizione del prodotto. Un prodotto compare con le versioni solo dopo che il plugin ha scritto i suoi campi SEO almeno una volta; fino ad allora nella colonna c'è un trattino."
+
+#: src/components/GuidaSeo.js:90
+msgid "Here appear the sites you had your AI assistant analyze, with a score from 0 to 9 per area. It helps to understand how the competitors' sites are built and where yours can improve."
+msgstr "Qui compaiono i siti che hai fatto analizzare al tuo assistente AI, con un punteggio da 0 a 9 per area. Serve a capire come sono fatti i siti dei concorrenti e dove il tuo si può migliorare."
+
+#: src/components/GuidaSeo.js:98
+msgid "<strong>Ask for the analysis</strong> to your AI assistant, for example: «Analyze the site https://… and tell me how its SEO is». The analysis runs on your computer, not on your site, and takes from a few tens of seconds to a couple of minutes."
+msgstr "<strong>Chiedi l'analisi</strong> al tuo assistente AI, ad esempio: «Analizza il sito https://… e dimmi com'è messo con la SEO». L'analisi gira sul tuo computer, non sul tuo sito, e richiede da qualche decina di secondi a un paio di minuti."
+
+#: src/components/GuidaSeo.js:106
+msgid "<strong>See the result here.</strong> Click a site's name to see the evidence behind each score (e.g. «meta descriptions with own text: 3 out of 14») and the limits that lowered an area."
+msgstr "<strong>Guarda il risultato qui.</strong> Clicca sul nome di un sito per vedere le prove dietro ogni voto (es. «meta description con testo proprio: 3 su 14») e i limiti che hanno abbassato un'area."
+
+#: src/components/GuidaSeo.js:114
+msgid "<strong>Have your own site analyzed too.</strong> It appears first as «Your site» and for the others you see the difference area by area: (+2) means two points better than you, (−1) one point worse."
+msgstr "<strong>Fai analizzare anche il tuo sito.</strong> Compare per primo come «Il tuo sito» e per gli altri vedi la differenza area per area: (+2) vuol dire due punti meglio di te, (−1) un punto peggio."
+
+#: src/components/GuidaSeo.js:122
+msgid "<strong>You decide how to use it.</strong> Tick the products in the table above and go to the «Rewrite with inspiration from a competitor» panel: choose the site, the areas to take inspiration from (SEO titles and/or meta description) and, if you want, up to which level of similarity you accept (from 0, none, to 9, copy). The panel prepares a message to paste to your assistant, which writes original texts and checks them before applying them: if you have not set a level, you choose it after seeing the results and nothing is applied before. The changes carry the competitor's name and you can undo them from the versions."
+msgstr "<strong>Decidi tu come usarlo.</strong> Spunta i prodotti nella tabella in alto e vai al pannello «Riscrivi con ispirazione da un concorrente»: scegli il sito, le aree da cui prendere ispirazione (titoli SEO e/o meta description) e, se vuoi, fino a che livello di somiglianza accetti (da 0, nessuna, a 9, copia). Il pannello prepara un messaggio da incollare al tuo assistente, che scrive testi originali e li controlla prima di applicarli: se non hai fissato un livello, lo scegli tu dopo aver visto i risultati e non viene applicato niente prima. Le modifiche portano il nome del concorrente e le puoi annullare dalle versioni."
+
+#: src/components/GuidaSeo.js:131
+msgid "<strong>What the score measures.</strong> The site's SEO structure: titles, meta descriptions, headings, structured data, content and technical aspects, on a sample of pages. It does not measure ranking, authority, speed or quality of the texts, and it is only a reference: a mediocre site can be a good model for a single area. Of the analyzed site only the scores stay here, never its texts."
+msgstr "<strong>Cosa misura il punteggio.</strong> La struttura SEO del sito: titoli, meta description, intestazioni, dati strutturati, contenuto e aspetti tecnici, su un campione di pagine. Non misura posizionamento, autorevolezza, velocità né qualità dei testi, ed è solo un riferimento: un sito mediocre può essere un buon modello per una sola area. Del sito analizzato qui restano solo i punteggi, mai i suoi testi."
+
+#: src/components/GuidaSeo.js:148
+msgid "How versions work"
+msgstr "Come funzionano le versioni"
+
+#: src/components/GuidaSeo.js:149
+msgid "How to use the comparison with competitors"
+msgstr "Come usare il confronto con i concorrenti"
+
+#: src/components/ImpostazioniTab.js:27
+msgid "Error while generating."
+msgstr "Errore nella generazione."
+
+#: src/components/ImpostazioniTab.js:47
+msgid "Generate the credentials to connect your AI assistant (Claude Code, Cursor, Windsurf and the like) to this site after installing push_contempt_mcp. Once you click the \"Generate credentials\" button the old ones stop working, so copy them and paste them into the <code>.env</code> file in the push_contempt_mcp folder, replacing the old fields with the newly generated ones."
+msgstr "Genera le credenziali per collegare il tuo assistente AI (Claude Code, Cursor, Windsurf e simili) a questo sito dopo aver installato push_contempt_mcp. Una volta cliccato il bottone \"Genera credenziali\" le vecchie smettono di funzionare, quindi copiale e incollale nel file <code>.env</code> che si trova nella cartella push_contempt_mcp sostituendo i vecchi campi con i nuovi generati."
+
+#: src/components/ImpostazioniTab.js:57
+msgid "Regenerate credentials"
+msgstr "Rigenera credenziali"
+
+#: src/components/ImpostazioniTab.js:58
+msgid "Generate credentials"
+msgstr "Genera credenziali"
+
+#: src/components/ImpostazioniTab.js:74
+msgid "This password is shown only once: WordPress does not store it again in clear text. Copy it now."
+msgstr "Questa password è mostrata una sola volta: WordPress non la rimemorizza in chiaro. Copiala subito."
+
+#: src/components/ImpostazioniTab.js:82
+msgid "Paste into push_contempt_mcp/.env:"
+msgstr "Incolla in push_contempt_mcp/.env:"
+
+#: src/components/ImpostazioniTab.js:86
+msgid "Copy"
+msgstr "Copia"
+
+#: src/components/InterruttoreSchemaVarianti.js:20
+#: src/components/LinkDescrizioniSezione.js:120
+#: src/components/PanoramicaTab.js:40 src/hooks/useRestFetch.js:30
+msgid "Error while loading."
+msgstr "Errore nel caricamento."
+
+#: src/components/InterruttoreSchemaVarianti.js:35
+msgid "Error while saving."
+msgstr "Errore nel salvataggio."
+
+#: src/components/InterruttoreSchemaVarianti.js:48
+msgid "Structured data of variable products"
+msgstr "Dati strutturati dei prodotti variabili"
+
+#: src/components/InterruttoreSchemaVarianti.js:54
+msgid "On: on the page of a variable product Google receives one entry for each variation (color, size, price, availability). If the variations data is not reliable, the WooCommerce markup stays."
+msgstr "Acceso: nella scheda di un prodotto variabile Google riceve una voce per ogni variante (colore, taglia, prezzo, disponibilità). Se i dati delle varianti non sono affidabili, resta il markup di WooCommerce."
+
+#: src/components/InterruttoreSchemaVarianti.js:58
+msgid "Off: the page of variable products has only the WooCommerce markup (a single minimum–maximum price)."
+msgstr "Spento: la scheda dei prodotti variabili ha solo il markup di WooCommerce (un unico prezzo minimo–massimo)."
+
+#: src/components/IspirazioneConcorrente.js:46
+msgid "Rewrite with inspiration from a competitor"
+msgstr "Riscrivi con ispirazione da un concorrente"
+
+#: src/components/IspirazioneConcorrente.js:52
+msgid "Choose the products in the table, an already analyzed site and the areas to take inspiration from: I will prepare the message to paste to your AI assistant. It writes nothing by itself: the texts are written by the assistant, original, and you decide the level of similarity you accept before anything is applied."
+msgstr "Scegli i prodotti nella tabella, un sito già analizzato e le aree da cui prendere ispirazione: ti preparo il messaggio da incollare al tuo assistente AI. Non scrive niente da solo: i testi li scrive l'assistente, originali, e tu decidi il livello di somiglianza che accetti prima che venga applicato qualcosa."
+
+#: src/components/IspirazioneConcorrente.js:61
+msgid "<strong>No competitor analyzed yet.</strong> Ask your assistant to analyze a site: it will appear in the «Competitors and comparison» section and you will be able to choose it here."
+msgstr "<strong>Nessun concorrente analizzato per ora.</strong> Chiedi al tuo assistente di analizzare un sito: comparirà nella sezione «Concorrenti e confronto» e potrai sceglierlo qui."
+
+#: src/components/IspirazioneConcorrente.js:72
+msgid "1. Products:"
+msgstr "1. Prodotti:"
+
+#: src/components/IspirazioneConcorrente.js:75
+msgid "tick at least one product in the first column of the table."
+msgstr "spunta almeno un prodotto nella prima colonna della tabella."
+
+#. translators: %d: number of selected products.
+#: src/components/IspirazioneConcorrente.js:81
+msgid "%d selected in the table."
+msgstr "%d selezionati nella tabella."
+
+#: src/components/IspirazioneConcorrente.js:90
+msgid "2. Competitor"
+msgstr "2. Concorrente"
+
+#: src/components/IspirazioneConcorrente.js:94
+msgid "Choose an analyzed site…"
+msgstr "Scegli un sito analizzato…"
+
+#. translators: 1: site, 2: score, 3: date of the analysis.
+#: src/components/IspirazioneConcorrente.js:103
+msgid "%1$s (score %2$s/9, %3$s)"
+msgstr "%1$s (punteggio %2$s/9, %3$s)"
+
+#: src/components/IspirazioneConcorrente.js:125
+msgid "3. Areas to take inspiration from"
+msgstr "3. Aree da cui prendere ispirazione"
+
+#. translators: 1: area name, 2: competitor score in that area.
+#: src/components/IspirazioneConcorrente.js:137
+msgid "%1$s (the competitor has %2$s/9)"
+msgstr "%1$s (il concorrente ha %2$s/9)"
+
+#: src/components/IspirazioneConcorrente.js:160
+msgid "These are the two areas that correspond to the fields the assistant writes. The others (headings, structured data, content, technical aspects) concern the site structure or the description. The competitor's score is only a reference: a low score does not rule out a good model."
+msgstr "Sono le due aree che corrispondono ai campi che l'assistente scrive. Le altre (intestazioni, dati strutturati, contenuto, aspetti tecnici) riguardano la struttura del sito o la descrizione. Il punteggio del concorrente è solo un riferimento: un voto basso non esclude un buon modello."
+
+#: src/components/IspirazioneConcorrente.js:168
+msgid "4. Accepted similarity (0 = none, 9 = copy)"
+msgstr "4. Somiglianza accettata (0 = nessuna, 9 = copia)"
+
+#: src/components/IspirazioneConcorrente.js:188
+#: src/components/MessaggioProntoAI.js:13
+msgid "Message ready for your AI assistant:"
+msgstr "Messaggio pronto per il tuo assistente AI:"
+
+#: src/components/IspirazioneConcorrente.js:195
+msgid "The message appears here when you have chosen at least one product, a competitor and an area."
+msgstr "Il messaggio compare qui quando hai scelto almeno un prodotto, un concorrente e un'area."
+
+#: src/components/LinkDescrizioniSezione.js:21
+msgid "Published"
+msgstr "Pubblicati"
+
+#: src/components/LinkDescrizioniSezione.js:22
+msgid "Drafts"
+msgstr "Bozze"
+
+#: src/components/LinkDescrizioniSezione.js:42
+#: src/components/LinkDescrizioniSezione.js:217
+msgid "Outgoing"
+msgstr "In uscita"
+
+#: src/components/LinkDescrizioniSezione.js:43
+#: src/components/LinkDescrizioniSezione.js:214
+msgid "Internal"
+msgstr "Interni"
+
+#: src/components/LinkDescrizioniSezione.js:44
+msgid "Other (anchors, email, phone)"
+msgstr "Altri (ancore, email, telefono)"
+
+#: src/components/LinkDescrizioniSezione.js:54
+msgctxt "no links"
+msgid "none"
+msgstr "nessuno"
+
+#: src/components/LinkDescrizioniSezione.js:61
+msgid "(no text)"
+msgstr "(senza testo)"
+
+#: src/components/LinkDescrizioniSezione.js:139
+msgid "Checks the description of each product and says how many links it has to other pages of your site (internal) and to other sites (outgoing). Yoast reports the lack of outgoing links as a problem: here you see right away which products lack them. Click \"See links\" for a product's addresses; \"Prepare message\" gives you the text to give your AI assistant to add one."
+msgstr "Controlla la descrizione di ogni prodotto e dice quanti link ha verso altre pagine del tuo sito (interni) e verso altri siti (in uscita). Yoast segnala come problema la mancanza di link in uscita: qui vedi subito quali prodotti li mancano. Clicca \"Vedi link\" per gli indirizzi di un prodotto; \"Prepara messaggio\" ti dà il testo da dare al tuo assistente AI per aggiungerne uno."
+
+#: src/components/LinkDescrizioniSezione.js:154 src/components/PrezziTab.js:304
+msgid "Products"
+msgstr "Prodotti"
+
+#: src/components/LinkDescrizioniSezione.js:160
+msgid "Only those without outgoing links"
+msgstr "Solo quelli senza link in uscita"
+
+#: src/components/LinkDescrizioniSezione.js:172
+msgid "Check"
+msgstr "Controlla"
+
+#. translators: 1: products analyzed, 2: without outgoing links, 3: without internal links.
+#: src/components/LinkDescrizioniSezione.js:189
+msgid "Analyzed <strong>%1$d</strong> products: <strong>%2$d</strong> without outgoing links, <strong>%3$d</strong> without internal links."
+msgstr "Analizzati <strong>%1$d</strong> prodotti: <strong>%2$d</strong> senza link in uscita, <strong>%3$d</strong> senza link interni."
+
+#: src/components/LinkDescrizioniSezione.js:203
+msgid "No products to show."
+msgstr "Nessun prodotto da mostrare."
+
+#: src/components/LinkDescrizioniSezione.js:220
+msgid "Result"
+msgstr "Esito"
+
+#: src/components/LinkDescrizioniSezione.js:251
+msgid "Hide"
+msgstr "Nascondi"
+
+#: src/components/LinkDescrizioniSezione.js:252
+msgid "See links"
+msgstr "Vedi link"
+
+#: src/components/MessaggioProntoAI.js:14
+msgid "Copy message"
+msgstr "Copia messaggio"
+
+#: src/components/MessaggioProntoAI.js:46
+msgid "Copied ✓"
+msgstr "Copiato ✓"
+
+#: src/components/PanoramicaTab.js:54
+msgid "First look at the shop: critical stock, last month's sales and catalog problems, with the default thresholds of the respective tabs. Click \"Go to...\" on each box for the filters and the full list."
+msgstr "Prima lettura del negozio: scorte critiche, vendite dell'ultimo mese e problemi nel catalogo, con le soglie di default delle rispettive tab. Clicca \"Vai a...\" su ogni riquadro per i filtri e l'elenco completo."
+
+#: src/components/PanoramicaTab.js:79 src/components/PanoramicaTab.js:155
+#: src/components/ScorteTab.js:107
+msgid "Out of stock"
+msgstr "Esaurito"
+
+#. translators: %d: number of pieces sold.
+#: src/components/PanoramicaTab.js:90
+msgid "%d pcs"
+msgstr "%d pz"
+
+#. translators: %d: stock threshold.
+#: src/components/PanoramicaTab.js:124
+msgid "Products (or variations) out of stock or with stock at or below %d units."
+msgstr "Prodotti (o varianti) esauriti o con scorte pari o sotto %d unita'."
+
+#: src/components/PanoramicaTab.js:130
+msgid "Go to Stock →"
+msgstr "Vai a Scorte →"
+
+#: src/components/PanoramicaTab.js:135 src/components/ScorteTab.js:73
+msgid "No product below the threshold."
+msgstr "Nessun prodotto sotto scorta."
+
+#: src/components/PanoramicaTab.js:162 src/components/ScorteTab.js:108
+msgid "Below threshold"
+msgstr "Sotto soglia"
+
+#. translators: %s: start date.
+#: src/components/PanoramicaTab.js:177
+msgid "Net revenue in the last month (since %s). Best-selling products by quantity."
+msgstr "Ricavo netto nell'ultimo mese (dal %s). Prodotti più venduti per quantita'."
+
+#: src/components/PanoramicaTab.js:183
+msgid "Go to Sales →"
+msgstr "Vai a Vendite →"
+
+#: src/components/PanoramicaTab.js:187 src/components/VenditeTab.js:91
+msgid "No sales in the period."
+msgstr "Nessuna vendita nel periodo."
+
+#: src/components/PanoramicaTab.js:197
+msgid "Published products with at least one problem, by most frequent type of problem."
+msgstr "Prodotti pubblicati con almeno un problema, per tipo di problema piu' frequente."
+
+#: src/components/PanoramicaTab.js:201
+msgid "Go to Catalog health →"
+msgstr "Vai a Salute catalogo →"
+
+#: src/components/PanoramicaTab.js:206 src/components/SaluteCatalogoTab.js:78
+msgid "No problems found in the catalog."
+msgstr "Nessun problema trovato nel catalogo."
+
+#: src/components/PrezziTab.js:107
+msgid "Specify a category and exactly one of percentage and delta."
+msgstr "Specificare una categoria ed esattamente uno tra percentuale e delta."
+
+#: src/components/PrezziTab.js:159
+msgid "Error while calculating."
+msgstr "Errore nel calcolo."
+
+#: src/components/PrezziTab.js:183
+msgid "Select at least one product to discount."
+msgstr "Seleziona almeno un prodotto da scontare."
+
+#: src/components/PrezziTab.js:206
+msgid "Error while applying."
+msgstr "Errore nell'applicazione."
+
+#: src/components/PrezziTab.js:221
+msgid "Choose a category, then optionally one or more specific products if you do not want to discount them all, and say how much to change the price (percentage, e.g. \"10\" for +10%, or a fixed amount in the shop currency, e.g. \"-5\"). \"Calculate preview\" only shows the new prices without writing anything: you can untick the products you do not want to touch before pressing \"Apply\"."
+msgstr "Scegli una categoria, poi eventualmente uno o più prodotti specifici se non vuoi scontarli tutti, e indica di quanto cambiare il prezzo (percentuale, es. \"10\" per +10%, oppure un importo fisso in euro, es. \"-5\"). \"Calcola anteprima\" mostra solo i nuovi prezzi senza scrivere nulla: puoi togliere la spunta ai prodotti che non vuoi toccare prima di premere \"Applica\"."
+
+#: src/components/PrezziTab.js:235
+msgid "Category"
+msgstr "Categoria"
+
+#: src/components/PrezziTab.js:241
+msgid "Loading…"
+msgstr "Caricamento…"
+
+#: src/components/PrezziTab.js:242
+msgid "Select a category"
+msgstr "Seleziona una categoria"
+
+#: src/components/PrezziTab.js:259
+msgid "Percentage (e.g. 10 or -10)"
+msgstr "Percentuale (es. 10 o -10)"
+
+#: src/components/PrezziTab.js:274
+msgid "Fixed delta (e.g. 5 or -5)"
+msgstr "Delta fisso (es. 5 o -5)"
+
+#: src/components/PrezziTab.js:293
+msgid "Calculate preview"
+msgstr "Calcola anteprima"
+
+#: src/components/PrezziTab.js:319
+msgid "Choose a category first"
+msgstr "Scegli prima una categoria"
+
+#: src/components/PrezziTab.js:321
+msgid "Loading products…"
+msgstr "Caricamento prodotti…"
+
+#: src/components/PrezziTab.js:322
+msgid "Empty = the whole category"
+msgstr "Vuoto = tutta la categoria"
+
+#. translators: %d: number of products.
+#: src/components/PrezziTab.js:343
+msgid "Prices applied to %d product."
+msgid_plural "Prices applied to %d products."
+msgstr[0] "Prezzi applicati a %d prodotto."
+msgstr[1] "Prezzi applicati a %d prodotti."
+
+#. translators: %d: number of variable products.
+#: src/components/PrezziTab.js:362
+msgid "%d variable product excluded (price managed by the variations):"
+msgid_plural "%d variable products excluded (price managed by the variations):"
+msgstr[0] "%d prodotto variabile escluso (prezzo gestito dalle varianti):"
+msgstr[1] "%d prodotti variabili esclusi (prezzo gestito dalle varianti):"
+
+#: src/components/PrezziTab.js:378
+msgid "No simple product to update in this category."
+msgstr "Nessun prodotto semplice da aggiornare in questa categoria."
+
+#: src/components/PrezziTab.js:406
+msgid "Select all"
+msgstr "Seleziona tutti"
+
+#: src/components/PrezziTab.js:414
+msgid "Deselect all"
+msgstr "Deseleziona tutti"
+
+#: src/components/PrezziTab.js:429
+msgid "Current price"
+msgstr "Prezzo attuale"
+
+#: src/components/PrezziTab.js:435
+msgid "New price"
+msgstr "Prezzo nuovo"
+
+#. translators: %d: number of selected products.
+#: src/components/PrezziTab.js:484
+msgid "Apply to %d selected product"
+msgid_plural "Apply to %d selected products"
+msgstr[0] "Applica a %d prodotto selezionato"
+msgstr[1] "Applica a %d prodotti selezionati"
+
+#: src/components/SaluteCatalogoTab.js:37
+msgid "Lists the published products with at least one problem: no image, no category, missing price or description too short compared with the given threshold. Click a product to open its edit page and fix it."
+msgstr "Elenca i prodotti pubblicati con almeno un problema: nessuna immagine, nessuna categoria, prezzo mancante o descrizione troppo corta rispetto alla soglia indicata. Clicca su un prodotto per aprirne la scheda di modifica e sistemarlo."
+
+#: src/components/SaluteCatalogoTab.js:51
+msgid "Minimum description length (characters)"
+msgstr "Soglia minima descrizione (caratteri)"
+
+#: src/components/SaluteCatalogoTab.js:91
+msgid "Problems"
+msgstr "Problemi"
+
+#: src/components/ScorteTab.js:35
+msgid "Lists the published products that are out of stock or whose remaining stock is at or below the given threshold (products without stock management appear only if they are out of stock). For a variable product the single variations (size, color...) with low stock or out of stock also appear. Change the threshold and press \"Update\" to see the list again; click a product to open its edit page."
+msgstr "Elenca i prodotti pubblicati esauriti o con scorte residue pari o sotto la soglia indicata (i prodotti senza gestione scorte attiva compaiono solo se risultano esauriti). Di un prodotto variabile compaiono anche le singole varianti (taglia, colore...) che hanno scorte basse o sono esaurite. Cambia la soglia e premi \"Aggiorna\" per rivedere l'elenco; clicca su un prodotto per aprirne la scheda di modifica."
+
+#: src/components/ScorteTab.js:49
+msgid "Stock threshold"
+msgstr "Soglia scorte"
+
+#: src/components/ScorteTab.js:82 src/components/VariantiDettaglio.js:91
+msgid "SKU"
+msgstr "SKU"
+
+#: src/components/SeoStatoTab.js:60
+msgid "Just added (last 3 hours)"
+msgstr "Appena inseriti (ultime 3 ore)"
+
+#: src/components/SeoStatoTab.js:63
+msgid "As draft"
+msgstr "In bozza"
+
+#: src/components/SeoStatoTab.js:65
+msgid "Established catalog (more than 3 hours old)"
+msgstr "Catalogo consolidato (da più di 3 ore)"
+
+#: src/components/SeoStatoTab.js:75
+msgid "Variable products"
+msgstr "Prodotti variabili"
+
+#: src/components/SeoStatoTab.js:77
+msgid "Variable products with problems in the variations"
+msgstr "Variabili con problemi nelle varianti"
+
+#: src/components/SeoStatoTab.js:87
+msgctxt "SEO fields"
+msgid "Put back to the base"
+msgstr "Riportati alla base"
+
+#: src/components/SeoStatoTab.js:91
+msgid "Put back the SEO fields of this product as in the base?"
+msgstr "Rimettere i campi SEO di questo prodotto come nella base?"
+
+#. translators: %d: number of products.
+#: src/components/SeoStatoTab.js:96
+msgid "Put back the SEO fields of %d product as in the base?"
+msgid_plural "Put back the SEO fields of %d products as in the base?"
+msgstr[0] "Rimettere i campi SEO di %d prodotto come nella base?"
+msgstr[1] "Rimettere i campi SEO di %d prodotti come nella base?"
+
+#: src/components/SeoStatoTab.js:105
+msgctxt "SEO fields"
+msgid "Put back to the previous"
+msgstr "Riportati al precedente"
+
+#: src/components/SeoStatoTab.js:109
+msgid "Put back the SEO fields of this product as in the previous?"
+msgstr "Rimettere i campi SEO di questo prodotto come nel precedente?"
+
+#. translators: %d: number of products.
+#: src/components/SeoStatoTab.js:114
+msgid "Put back the SEO fields of %d product as in the previous?"
+msgid_plural "Put back the SEO fields of %d products as in the previous?"
+msgstr[0] "Rimettere i campi SEO di %d prodotto come nel precedente?"
+msgstr[1] "Rimettere i campi SEO di %d prodotti come nel precedente?"
+
+#: src/components/SeoStatoTab.js:126
+msgid "Use the current values of this product as the new base? The base stops being the original state before our changes and that state will no longer be recoverable."
+msgstr "Usare i valori attuali di questo prodotto come nuova base? La base smette di essere lo stato originale prima dei nostri interventi e quello stato non sarà più recuperabile."
+
+#. translators: %d: number of products.
+#: src/components/SeoStatoTab.js:131
+msgid "Use the current values of %d product as the new base? The base stops being the original state before our changes and that state will no longer be recoverable."
+msgid_plural "Use the current values of %d products as the new base? The base stops being the original state before our changes and that state will no longer be recoverable."
+msgstr[0] "Usare i valori attuali di %d prodotto come nuova base? La base smette di essere lo stato originale prima dei nostri interventi e quello stato non sarà più recuperabile."
+msgstr[1] "Usare i valori attuali di %d prodotti come nuova base? La base smette di essere lo stato originale prima dei nostri interventi e quello stato non sarà più recuperabile."
+
+#. translators: 1: product name, 2: product ID, 3: current focus keyword.
+#: src/components/SeoStatoTab.js:156
+msgid "Write an optimized SEO title and meta description for the product \"%1$s\" (ID %2$d) on WooCommerce - current focus keyword: %3$s - then update them with push_contempt_mcp."
+msgstr "Scrivi un titolo SEO e una meta description ottimizzati per il prodotto \"%1$s\" (ID %2$d) su WooCommerce - parola chiave focus attuale: %3$s - poi aggiornali con push_contempt_mcp."
+
+#: src/components/SeoStatoTab.js:163 src/lib/messaggiContenuti.js:27
+#: src/lib/messaggiContenuti.js:64 src/lib/messaggioIspirazione.js:114
+#: src/lib/saluteVarianti.js:85
+msgctxt "no focus keyword"
+msgid "none"
+msgstr "nessuna"
+
+#: src/components/SeoStatoTab.js:230
+msgid "For each published or draft product shows whether the SEO title, meta description and focus keyword (set by Yoast) are present and how long they are - useful to understand where to start an optimization. Use the filter to focus on the products just uploaded, on those still in draft or on the established catalog. Click a product to open its edit page and fix the SEO fields."
+msgstr "Per ogni prodotto pubblicato o in bozza mostra se titolo SEO, meta description e parola chiave focus (impostati da Yoast) sono presenti e quanto sono lunghi - utile per capire da dove iniziare un'ottimizzazione. Usa il filtro per concentrarti sui prodotti appena caricati, su quelli ancora in bozza o sul catalogo consolidato. Clicca su un prodotto per aprirne la scheda di modifica e sistemare i campi SEO."
+
+#: src/components/SeoStatoTab.js:338
+msgid "Added"
+msgstr "Inserito"
+
+#: src/components/SeoStatoTab.js:339 src/components/VersioniTesti.js:8
+msgid "SEO title"
+msgstr "Titolo SEO"
+
+#: src/components/SeoStatoTab.js:404
+msgid "Hide variations"
+msgstr "Nascondi varianti"
+
+#: src/components/SeoStatoTab.js:408
+msgid "Show variations"
+msgstr "Mostra varianti"
+
+#: src/components/StatoCollegamentoAI.js:26
+msgid "Error while checking the status."
+msgstr "Errore nel controllo dello stato."
+
+#: src/components/StatoCollegamentoAI.js:58
+msgid "No push_contempt_mcp credentials found. <link>Go to Settings</link> to generate them."
+msgstr "Nessuna credenziale push_contempt_mcp trovata. <link>Vai a Impostazioni</link> per generarla."
+
+#. translators: %s: date and time of the last connection.
+#: src/components/StatoCollegamentoAI.js:84
+msgid "Last connection of push_contempt_mcp: %s."
+msgstr "Ultimo collegamento di push_contempt_mcp: %s."
+
+#: src/components/StatoCollegamentoAI.js:92
+msgid "Credentials generated, but push_contempt_mcp has not connected from here yet."
+msgstr "Credenziali generate, ma push_contempt_mcp non si è ancora collegato da qui."
+
+#: src/components/VariantiDettaglio.js:8
+msgctxt "severity"
+msgid "error"
+msgstr "errore"
+
+#: src/components/VariantiDettaglio.js:9
+msgctxt "severity"
+msgid "warning"
+msgstr "avviso"
+
+#: src/components/VariantiDettaglio.js:10
+msgctxt "severity"
+msgid "suggestion"
+msgstr "suggerimento"
+
+#: src/components/VariantiDettaglio.js:46
+msgid "No problems found on the variations."
+msgstr "Nessun problema trovato sulle varianti."
+
+#: src/components/VariantiDettaglio.js:86
+msgid "Variation"
+msgstr "Variante"
+
+#: src/components/VariantiDettaglio.js:88
+msgid "Price"
+msgstr "Prezzo"
+
+#: src/components/VariantiDettaglio.js:94
+msgid "Own image"
+msgstr "Immagine propria"
+
+#: src/components/VariantiDettaglio.js:121
+msgid "Yes"
+msgstr "Sì"
+
+#: src/components/VariantiDettaglio.js:122
+msgid "No"
+msgstr "No"
+
+#: src/components/VenditeTab.js:8
+msgid "Last month"
+msgstr "Ultimo mese"
+
+#: src/components/VenditeTab.js:9
+msgid "Last 3 months"
+msgstr "Ultimi 3 mesi"
+
+#: src/components/VenditeTab.js:10
+msgid "Last 6 months"
+msgstr "Ultimi 6 mesi"
+
+#: src/components/VenditeTab.js:11
+msgid "Last year"
+msgstr "Ultimo anno"
+
+#: src/components/VenditeTab.js:35
+msgid "For the chosen period, shows the best-selling products (quantity and net revenue on completed or processing orders) and those never sold - useful to understand what to push and what maybe to remove from the catalog. Click a product to open its edit page."
+msgstr "Mostra, per il periodo scelto, i prodotti più venduti (quantità e ricavo netto sugli ordini completati o in elaborazione) e quelli mai venduti - utile per capire cosa spingere e cosa magari togliere dal catalogo. Clicca su un prodotto per aprirne la scheda di modifica."
+
+#: src/components/VenditeTab.js:49
+msgid "Period"
+msgstr "Periodo"
+
+#. translators: 1: start date, 2: net revenue.
+#: src/components/VenditeTab.js:77
+msgid "Since %1$s · Net revenue in the period: <strong>%2$s</strong>"
+msgstr "Dal %1$s · Ricavo netto nel periodo: <strong>%2$s</strong>"
+
+#: src/components/VenditeTab.js:88
+msgid "Best sellers"
+msgstr "Più venduti"
+
+#: src/components/VenditeTab.js:105
+msgid "Quantity sold"
+msgstr "Quantità venduta"
+
+#: src/components/VenditeTab.js:111
+msgid "Net revenue"
+msgstr "Ricavo netto"
+
+#: src/components/VenditeTab.js:131
+msgid "Never sold"
+msgstr "Mai venduti"
+
+#: src/components/VenditeTab.js:134
+msgid "All the published products have at least one sale in the period."
+msgstr "Tutti i prodotti pubblicati hanno almeno una vendita nel periodo."
+
+#: src/components/VersioniTesti.js:15
+msgid "Keyword"
+msgstr "Parola chiave"
+
+#: src/components/VersioniTesti.js:31
+msgid "initial state"
+msgstr "stato iniziale"
+
+#: src/components/VersioniTesti.js:32
+msgid "manual edit"
+msgstr "modifica manuale"
+
+#: src/components/VersioniTesti.js:33
+msgid "set by the user"
+msgstr "impostata dall'utente"
+
+#: src/components/VersioniTesti.js:34
+msgid "restore of the base"
+msgstr "ripristino della base"
+
+#: src/components/VersioniTesti.js:35
+msgid "restore of the previous"
+msgstr "ripristino del precedente"
+
+#: src/components/VersioniTesti.js:163
+msgid "Base"
+msgstr "Base"
+
+#: src/components/VersioniTesti.js:164
+msgid "The starting point"
+msgstr "Il punto di partenza"
+
+#: src/components/VersioniTesti.js:168
+msgid "Original: as it was before our changes"
+msgstr "Originale: com'era prima dei nostri interventi"
+
+#. translators: %s: where the texts come from (Yoast, WooCommerce).
+#: src/components/VersioniTesti.js:174
+msgid "Set by you: it is not the %s original"
+msgstr "Impostata da te: non è l'originale di %s"
+
+#: src/components/VersioniTesti.js:195
+msgid "Previous"
+msgstr "Precedente"
+
+#: src/components/VersioniTesti.js:196
+msgid "The version you come from"
+msgstr "La versione da cui vieni"
+
+#: src/components/VersioniTesti.js:201
+msgid "Before the last change"
+msgstr "Prima dell'ultima modifica"
+
+#: src/components/VersioniTesti.js:207 src/components/VersioniTesti.js:234
+msgid "Same as the base."
+msgstr "Uguale alla base."
+
+#: src/components/VersioniTesti.js:221
+msgid "Current"
+msgstr "Attuale"
+
+#. translators: %s: where the texts come from (Yoast, WooCommerce).
+#: src/components/VersioniTesti.js:224
+msgid "In use now in %s"
+msgstr "In uso adesso in %s"
+
+#: src/components/VersioniTesti.js:228
+msgid "In use"
+msgstr "In uso"
+
+#: src/components/VersioniTesti.js:243
+msgid "Use the current one as the new base"
+msgstr "Usa l'attuale come nuova base"
+
+#. translators: 1: what was done, 2: products where it was done, 3: products selected.
+#: src/hooks/useAzioniVersioni.js:40
+msgid "%1$s: %2$d out of %3$d."
+msgstr "%1$s: %2$d su %3$d."
+
+#. translators: %d: number of products already identical.
+#: src/hooks/useAzioniVersioni.js:49
+msgid "%d already the same, left as it is."
+msgid_plural "%d already the same, left as they are."
+msgstr[0] "%d già uguale, lasciato com'è."
+msgstr[1] "%d già uguali, lasciati come sono."
+
+#: src/hooks/useAzioniVersioni.js:66
+msgid "Operation failed."
+msgstr "Operazione non riuscita."
+
+#: src/lib/azioniVersioni.js:3
+msgid "The current version will become the «previous»: you will always be able to go back to it."
+msgstr "La versione attuale diventerà il «precedente»: potrai sempre tornarci."
+
+#: src/lib/azioniVersioni.js:41
+msgid "New base set"
+msgstr "Nuova base impostata"
+
+#. translators: 1: product name, 2: product ID, 3: focus keyword.
+#: src/lib/messaggiContenuti.js:20
+msgid "Rewrite the description of the product «%1$s» (ID %2$d) - focus keyword: %3$s."
+msgstr "Riscrivi la descrizione del prodotto «%1$s» (ID %2$d) - parola chiave focus: %3$s."
+
+#: src/lib/messaggiContenuti.js:30
+msgid "1. Read the current description with leggi_descrizione_prodotto."
+msgstr "1. Leggi la descrizione attuale con leggi_descrizione_prodotto."
+
+#: src/lib/messaggiContenuti.js:35
+msgid "2. Write it again in HTML: the keyword in the text and in an H2 heading, at least one internal link and one outgoing link, without inventing technical data you do not know."
+msgstr "2. Scrivila di nuovo in HTML: la parola chiave nel testo e in un titolo H2, almeno un link interno e uno in uscita, senza inventare dati tecnici che non conosci."
+
+#: src/lib/messaggiContenuti.js:40
+msgid "3. Save it with aggiorna_descrizione_prodotto and show me before and after (I will always be able to go back to the previous version)."
+msgstr "3. Salvala con aggiorna_descrizione_prodotto e mostrami prima e dopo (potrò sempre tornare alla versione precedente)."
+
+#. translators: 1: product name, 2: product ID, 3: focus keyword.
+#: src/lib/messaggiContenuti.js:57
+msgid "Write the ALT text of the images of the product «%1$s» (ID %2$d) - focus keyword: %3$s."
+msgstr "Scrivi il testo ALT delle immagini del prodotto «%1$s» (ID %2$d) - parola chiave focus: %3$s."
+
+#: src/lib/messaggiContenuti.js:67
+msgid "1. Read the images with leggi_alt_immagini_prodotto."
+msgstr "1. Leggi le immagini con leggi_alt_immagini_prodotto."
+
+#: src/lib/messaggiContenuti.js:72
+msgid "2. For each one write a short ALT that really describes what can be seen and contains the keyword (do not repeat it identically in all of them)."
+msgstr "2. Per ciascuna scrivi un ALT breve che descriva davvero cosa si vede e contenga la parola chiave (non ripeterla uguale in tutte)."
+
+#: src/lib/messaggiContenuti.js:77
+msgid "3. Save them with aggiorna_alt_immagini_prodotto and show me before and after."
+msgstr "3. Salvali con aggiorna_alt_immagini_prodotto e mostrami prima e dopo."
+
+#: src/lib/messaggioBlog.js:15
+msgid "an article"
+msgstr "un articolo"
+
+#. translators: %d: number of articles.
+#: src/lib/messaggioBlog.js:17
+msgid "%d article"
+msgid_plural "%d articles"
+msgstr[0] "%d articolo"
+msgstr[1] "%d articoli"
+
+#. translators: %s: how many articles ("an article", "3 articles").
+#: src/lib/messaggioBlog.js:28
+msgid "Write %s for the shop's blog and save them as drafts. Start from leggi_brief_blog and contesto_blog: topic, audience, tone, length, products and existing articles are saved in the plugin."
+msgstr "Scrivi %s per il blog del negozio e salvali in bozza. Parti da leggi_brief_blog e contesto_blog: argomento, pubblico, tono, lunghezza, prodotti e articoli già presenti sono salvati nel plugin."
+
+#: src/lib/messaggioBlog.js:35
+msgid "Before writing, propose the plan to me (for each article title, key phrase and products to link, without repeating topics already covered) and wait for my ok."
+msgstr "Prima di scrivere proponimi il piano (per ogni articolo titolo, frase chiave e prodotti da linkare, senza ripetere argomenti già presenti) e aspetta il mio ok."
+
+#: src/lib/messaggioBlog.js:41
+msgid "Optimize each article for AEO and GEO following the rules you find in leggi_brief_blog (regole_aeo_geo): questions as subheadings with a short answer, lists, tables, FAQ."
+msgstr "Ottimizza ogni articolo per AEO e GEO seguendo le regole che trovi in leggi_brief_blog (regole_aeo_geo): domande come sottotitoli con risposta breve, elenchi, tabelle, FAQ."
+
+#: src/lib/messaggioBlog.js:46
+msgid "Then write each article in HTML with H2/H3, using only information you can verify (look for sources on the web and link at least one): no invented data, statistics, quotes or product features, and no prices in the text. Link the products with the addresses from contesto_blog. Images must not be generated: use the products' ones or the ones I point you to, with a descriptive ALT."
+msgstr "Poi scrivi ogni articolo in HTML con H2/H3, usando solo informazioni che puoi verificare (cerca le fonti sul web e linkane almeno una): niente dati, statistiche, citazioni o caratteristiche dei prodotti inventati, e niente prezzi nel testo. Linka i prodotti con gli indirizzi di contesto_blog. Le immagini non vanno generate: usa quelle dei prodotti o quelle che ti indico io, con un ALT descrittivo."
+
+#: src/lib/messaggioBlog.js:51
+msgid "Save with crea_articolo_bozza, fix the warnings it returns and at the end report to me for each article title, words, links and edit address. Do not publish anything: I review and publish the drafts myself."
+msgstr "Salva con crea_articolo_bozza, correggi gli avvisi che restituisce e alla fine riportami per ogni articolo titolo, parole, link e indirizzo di modifica. Non pubblicare niente: le bozze le rivedo e le pubblico io."
+
+#: src/lib/messaggioCarica.js:15
+msgid "[PASTE THE FOLDER PATH HERE]"
+msgstr "[INCOLLA QUI IL PERCORSO DELLA CARTELLA]"
+
+#. translators: %s: folder path.
+#: src/lib/messaggioCarica.js:19
+msgid "Upload to WooCommerce the new products you find in %s: for each one read the available images and text, create the product with a suitable title, description and category, and also write the SEO title and meta description with Yoast."
+msgstr "Carica su WooCommerce i prodotti nuovi che trovi in %s: per ciascuno leggi immagini e testo disponibili, crea il prodotto con titolo, descrizione e categoria adatti, e scrivi anche titolo SEO e meta description con Yoast."
+
+#: src/lib/messaggioCarica.js:26
+msgid "Products with variations (colors, memory, sizes...): use crea_prodotto_variabile. If the text file has a line \"varianti: Colore: Nero, Bianco | Memoria: 256 GB, 512 GB\" use it as it is. If the variations are only described in the text, work them out from what is really written, without inventing values, and before creating show me the preview of the variations and wait for my ok. One price for all the variations, no stock."
+msgstr "Prodotti con varianti (colori, memoria, taglie...): usa crea_prodotto_variabile. Se nel file di testo c'è una riga \"varianti: Colore: Nero, Bianco | Memoria: 256 GB, 512 GB\" usala così com'è. Se le varianti sono solo descritte nel testo, ricavale da quello che c'è scritto davvero, senza inventare valori, e prima di creare mostrami l'anteprima delle varianti e aspetta il mio ok. Prezzo unico per tutte le varianti, nessuna scorta."
+
+#: src/lib/messaggioCarica.js:31
+msgid "The folders mirror the WooCommerce categories (e.g. Indumenti/Magliette/<Product>/): use the percorso_categoria the scan finds, so the missing categories are created one inside the other. A category name must exist only once: if the scan reports problems with the categories, or folders to check, do not upload those products and report the problem to me as it is, without solving it yourself."
+msgstr "Le cartelle rispecchiano le categorie di WooCommerce (es. Indumenti/Magliette/<Prodotto>/): usa il percorso_categoria che trova la scansione, così le categorie mancanti si creano una dentro l'altra. Un nome di categoria deve esistere una volta sola: se la scansione segnala problemi con le categorie, o cartelle da controllare, non caricare quei prodotti e riportami il problema così com'è, senza risolverlo da solo."
+
+#: src/lib/messaggioIspirazione.js:13
+msgid "SEO titles"
+msgstr "Titoli SEO"
+
+#: src/lib/messaggioIspirazione.js:14
+msgctxt "area name inside a sentence"
+msgid "SEO titles"
+msgstr "titoli SEO"
+
+#: src/lib/messaggioIspirazione.js:23
+msgid "meta description"
+msgstr "meta description"
+
+#: src/lib/messaggioIspirazione.js:35
+msgid "I'll decide after seeing the results"
+msgstr "Lo decido io dopo aver visto i risultati"
+
+#: src/lib/messaggioIspirazione.js:42
+msgid "Up to 2: only occasional coincidences"
+msgstr "Fino a 2: solo coincidenze occasionali"
+
+#: src/lib/messaggioIspirazione.js:49
+msgid "Up to 4: a few phrases in common"
+msgstr "Fino a 4: qualche frase in comune"
+
+#: src/lib/messaggioIspirazione.js:53
+msgid "Up to 6: traced parts too"
+msgstr "Fino a 6: anche parti ricalcate"
+
+#: src/lib/messaggioIspirazione.js:66
+msgid "and"
+msgstr "e"
+
+#. translators: 1: product name, 2: product ID, 3: current focus keyword.
+#: src/lib/messaggioIspirazione.js:107
+msgid "- %1$s (ID %2$d), current focus keyword: %3$s"
+msgstr "- %1$s (ID %2$d), parola chiave focus attuale: %3$s"
+
+#. translators: %s: maximum similarity level, 0-9.
+#: src/lib/messaggioIspirazione.js:121
+msgid "The maximum level of similarity I accept is %s out of 9: pass it as the threshold to controlla_somiglianza and, if a text exceeds it, rewrite it. Show me the score and similar passages anyway before applying."
+msgstr "Il livello massimo di somiglianza che accetto è %s su 9: passalo come soglia a controlla_somiglianza e, se un testo lo supera, riscrivilo. Mostrami comunque punteggio e passaggi simili prima di applicare."
+
+#: src/lib/messaggioIspirazione.js:127
+msgid "I will choose the level of similarity I accept after seeing the results: show me the score, meaning and similar passages of each text and do not apply anything until I tell you."
+msgstr "Il livello di somiglianza che accetto lo scelgo io dopo aver visto i risultati: mostrami punteggio, significato e passaggi simili di ogni testo e non applicare niente finché non te lo dico."
+
+#. translators: %s: names of the areas not chosen.
+#: src/lib/messaggioIspirazione.js:135
+msgid "For %s do not follow the competitor: keep the current ones (aggiorna_seo_prodotto wants all three fields, so pass the existing ones unchanged)."
+msgstr "Per %s non seguire il concorrente: lascia quelli attuali (aggiorna_seo_prodotto vuole tutti e tre i campi, quindi passa quelli esistenti invariati)."
+
+#. translators: 1: names of the chosen areas, 2: competitor site.
+#: src/lib/messaggioIspirazione.js:146
+msgid "Rewrite the %1$s of the products below taking inspiration from the competitor site %2$s."
+msgstr "Riscrivi %1$s dei prodotti qui sotto prendendo ispirazione dal sito concorrente %2$s."
+
+#. translators: 1: competitor address, 2: analysis date, 3: overall score, 4: scores of the chosen areas.
+#: src/lib/messaggioIspirazione.js:156
+msgid "Competitor: %1$s (analyzed on %2$s, overall score %3$s/9; in the chosen areas: %4$s)."
+msgstr "Concorrente: %1$s (analizzato il %2$s, punteggio complessivo %3$s/9; nelle aree scelte: %4$s)."
+
+#: src/lib/messaggioIspirazione.js:161
+msgid "unknown date"
+msgstr "data non nota"
+
+#. translators: %s: names of the chosen areas.
+#: src/lib/messaggioIspirazione.js:167
+msgid "I chose the areas to take inspiration from: %s."
+msgstr "Le aree da cui prendere ispirazione le ho scelte io: %s."
+
+#: src/lib/messaggioIspirazione.js:174
+msgid "Products:"
+msgstr "Prodotti:"
+
+#: src/lib/messaggioIspirazione.js:177
+msgid "How to proceed:"
+msgstr "Come procedere:"
+
+#: src/lib/messaggioIspirazione.js:178
+msgid "1. Analyze the competitor site with analizza_seo_sito and use it only as inspiration: write ORIGINAL texts, in your own words and only true things about our products, without copying sentences, titles or descriptions. Keep the current focus keyword (if it is missing, propose one)."
+msgstr "1. Analizza il sito del concorrente con analizza_seo_sito e usalo solo come ispirazione: scrivi testi ORIGINALI, con parole tue e solo cose vere sui nostri prodotti, senza copiare frasi, titoli o description. Mantieni la parola chiave focus attuale (se manca, proponine una)."
+
+#. translators: %s: the rule on the similarity level.
+#: src/lib/messaggioIspirazione.js:184
+msgid "2. Before applying, check each text with controlla_somiglianza. %s"
+msgstr "2. Prima di applicare, controlla ogni testo con controlla_somiglianza. %s"
+
+#. translators: %s: competitor site.
+#: src/lib/messaggioIspirazione.js:192
+msgid "3. Apply with aggiorna_seo_prodotto passing origine=\"competitor %s\"."
+msgstr "3. Applica con aggiorna_seo_prodotto passando origine=\"concorrente %s\"."
+
+#: src/lib/messaggioIspirazione.js:198
+msgid "4. At the end show me before and after for each product. The previous versions stay in the SEO tab (base and previous): from there I can go back."
+msgstr "4. Alla fine mostrami prima e dopo di ogni prodotto. Le versioni precedenti restano nella tab SEO (base e precedente): da lì posso tornare indietro."
+
+#. translators: 1: product name, 2: product ID.
+#: src/lib/messaggioLink.js:16
+msgid "Add an outgoing link to the description of the product «%1$s» (ID %2$d)."
+msgstr "Aggiungi un link in uscita alla descrizione del prodotto «%1$s» (ID %2$d)."
+
+#: src/lib/messaggioLink.js:24
+msgid "1. Read the current description with leggi_descrizione_prodotto and the links it already has with analizza_link_prodotto."
+msgstr "1. Leggi la descrizione attuale con leggi_descrizione_prodotto e i link che ha già con analizza_link_prodotto."
+
+#: src/lib/messaggioLink.js:29
+msgid "2. Choose a relevant link to an authoritative source (manufacturer site, official data sheet) and insert it in the text naturally, without changing the rest."
+msgstr "2. Scegli un link pertinente verso una fonte autorevole (sito del produttore, scheda tecnica ufficiale) e inseriscilo nel testo in modo naturale, senza cambiare il resto."
+
+#: src/lib/messaggioLink.js:34
+msgid "3. Write the new description with aggiorna_descrizione_prodotto and show me before and after."
+msgstr "3. Scrivi la nuova descrizione con aggiorna_descrizione_prodotto e mostrami prima e dopo."
+
+#: src/lib/messaggioLink.js:49
+msgid "No links"
+msgstr "Nessun link"
+
+#: src/lib/messaggioLink.js:52
+msgid "Outgoing link missing"
+msgstr "Manca il link in uscita"
+
+#. translators: %d: number of errors.
+#: src/lib/saluteVarianti.js:17
+msgid "%d error"
+msgid_plural "%d errors"
+msgstr[0] "%d errore"
+msgstr[1] "%d errori"
+
+#. translators: %d: number of warnings.
+#: src/lib/saluteVarianti.js:26
+msgid "%d warning"
+msgid_plural "%d warnings"
+msgstr[0] "%d avviso"
+msgstr[1] "%d avvisi"
+
+#. translators: %d: number of suggestions.
+#: src/lib/saluteVarianti.js:35
+msgid "%d suggestion"
+msgid_plural "%d suggestions"
+msgstr[0] "%d suggerimento"
+msgstr[1] "%d suggerimenti"
+
+#: src/lib/saluteVarianti.js:47
+msgid "Variations all right"
+msgstr "Varianti a posto"
+
+#. translators: 1: product name, 2: product ID, 3: current focus keyword.
+#: src/lib/saluteVarianti.js:78
+msgid "Optimize the SEO of the variable product \"%1$s\" (ID %2$d) on WooCommerce: current focus keyword: %3$s. First read the variations and the problems with leggi_seo_varianti, then fix the SEO title, meta description and description of the product (they must talk about the product with its variations, not about just one), aggiorna_seo_varianti for the descriptions and SKUs of the variations and the ALT texts of the variation images. Show me what you will change before writing."
+msgstr "Ottimizza la SEO del prodotto variabile \"%1$s\" (ID %2$d) su WooCommerce: parola chiave focus attuale: %3$s. Leggi prima le varianti e i problemi con leggi_seo_varianti, poi correggi titolo SEO, meta description e descrizione del prodotto (devono parlare del prodotto con le sue varianti, non di una sola), aggiorna_seo_varianti per le descrizioni e gli SKU delle varianti e gli ALT delle immagini di variante. Fammi vedere cosa cambierai prima di scrivere."
+
+#: src/lib/tipoPrezzo.js:4
+msgctxt "product type"
+msgid "Simple"
+msgstr "Semplice"
+
+#: src/lib/tipoPrezzo.js:5
+msgctxt "product type"
+msgid "Variable"
+msgstr "Variabile"
+
+#: src/lib/tipoPrezzo.js:6
+msgctxt "product type"
+msgid "Grouped"
+msgstr "Raggruppato"
+
+#: src/lib/tipoPrezzo.js:7
+msgctxt "product type"
+msgid "External"
+msgstr "Esterno"
+
+#. translators: %d: number of variations.
+#: src/lib/tipoPrezzo.js:48
+msgid "%d variation"
+msgid_plural "%d variations"
+msgstr[0] "%d variante"
+msgstr[1] "%d varianti"

@@ -51,28 +51,32 @@ class VariantiProdotto {
 		);
 
 		if ( ! is_array( $attributi ) || array() === $attributi ) {
-			$esito['errori'][] = 'Un prodotto variabile ha bisogno di almeno un attributo (per esempio Colore con i suoi valori).';
+			$esito['errori'][] = __( 'A variable product needs at least one attribute (for example Color with its values).', 'push-contempt' );
 			return $esito;
 		}
 		if ( count( $attributi ) > self::MAX_ATTRIBUTI ) {
-			$errori[] = 'Troppi attributi (' . count( $attributi ) . '): al massimo ' . self::MAX_ATTRIBUTI . '.';
+			/* translators: 1: number of attributes given, 2: maximum number of attributes. */
+			$errori[] = sprintf( __( 'Too many attributes (%1$d): at most %2$d.', 'push-contempt' ), count( $attributi ), self::MAX_ATTRIBUTI );
 		}
 
 		$visti_nomi = array();
 		foreach ( array_values( $attributi ) as $posizione => $attributo ) {
 			$nome = self::pulisci( is_array( $attributo ) ? ( $attributo['nome'] ?? '' ) : '' );
 			if ( '' === $nome ) {
-				$errori[] = 'L\'attributo n. ' . ( $posizione + 1 ) . ' non ha un nome.';
+				/* translators: %d: position of the attribute. */
+				$errori[] = sprintf( __( 'Attribute no. %d has no name.', 'push-contempt' ), $posizione + 1 );
 				continue;
 			}
 			$chiave = mb_strtolower( $nome );
 			if ( isset( $visti_nomi[ $chiave ] ) ) {
-				$errori[] = "L'attributo «{$nome}» compare piu' di una volta.";
+				/* translators: %s: attribute name. */
+				$errori[] = sprintf( __( 'The attribute «%s» appears more than once.', 'push-contempt' ), $nome );
 				continue;
 			}
 			$visti_nomi[ $chiave ] = true;
 			if ( mb_strlen( $nome ) > self::MAX_LUNGHEZZA ) {
-				$errori[] = "Il nome dell'attributo «{$nome}» e' troppo lungo.";
+				/* translators: %s: attribute name. */
+				$errori[] = sprintf( __( 'The name of the attribute «%s» is too long.', 'push-contempt' ), $nome );
 			}
 
 			$valori = self::valori( $nome, $attributo['valori'] ?? null, $errori );
@@ -96,7 +100,8 @@ class VariantiProdotto {
 		}
 		if ( $numero > self::MAX_VARIANTI ) {
 			$esito['attributi'] = array();
-			$esito['errori']    = array( "Le combinazioni sono {$numero}: al massimo " . self::MAX_VARIANTI . ' varianti. Riduci i valori o dividi in piu\' prodotti.' );
+			/* translators: 1: number of combinations, 2: maximum number of variations. */
+			$esito['errori'] = array( sprintf( __( 'There are %1$d combinations: at most %2$d variations. Reduce the values or split into several products.', 'push-contempt' ), $numero, self::MAX_VARIANTI ) );
 			return $esito;
 		}
 
@@ -113,7 +118,8 @@ class VariantiProdotto {
 	 */
 	private static function valori( string $nome, $valori, array &$errori ): array {
 		if ( ! is_array( $valori ) || array() === $valori ) {
-			$errori[] = "L'attributo «{$nome}» non ha nessun valore.";
+			/* translators: %s: attribute name. */
+			$errori[] = sprintf( __( 'The attribute «%s» has no value.', 'push-contempt' ), $nome );
 			return array();
 		}
 		$puliti = array();
@@ -121,16 +127,19 @@ class VariantiProdotto {
 		foreach ( $valori as $valore ) {
 			$valore = self::pulisci( is_scalar( $valore ) ? (string) $valore : '' );
 			if ( '' === $valore ) {
-				$errori[] = "L'attributo «{$nome}» ha un valore vuoto.";
+				/* translators: %s: attribute name. */
+				$errori[] = sprintf( __( 'The attribute «%s» has an empty value.', 'push-contempt' ), $nome );
 				continue;
 			}
 			if ( mb_strlen( $valore ) > self::MAX_LUNGHEZZA ) {
-				$errori[] = "Il valore «{$valore}» dell'attributo «{$nome}» e' troppo lungo.";
+				/* translators: 1: value, 2: attribute name. */
+				$errori[] = sprintf( __( 'The value «%1$s» of the attribute «%2$s» is too long.', 'push-contempt' ), $valore, $nome );
 				continue;
 			}
 			$chiave = mb_strtolower( $valore );
 			if ( isset( $visti[ $chiave ] ) ) {
-				$errori[] = "Il valore «{$valore}» dell'attributo «{$nome}» compare piu' di una volta.";
+				/* translators: 1: value, 2: attribute name. */
+				$errori[] = sprintf( __( 'The value «%1$s» of the attribute «%2$s» appears more than once.', 'push-contempt' ), $valore, $nome );
 				continue;
 			}
 			$visti[ $chiave ] = true;

@@ -1,8 +1,10 @@
+import { _n, _x, sprintf } from '@wordpress/i18n';
+
 const TIPI = {
-	simple: 'Semplice',
-	variable: 'Variabile',
-	grouped: 'Raggruppato',
-	external: 'Esterno',
+	simple: _x( 'Simple', 'product type', 'push-contempt' ),
+	variable: _x( 'Variable', 'product type', 'push-contempt' ),
+	grouped: _x( 'Grouped', 'product type', 'push-contempt' ),
+	external: _x( 'External', 'product type', 'push-contempt' ),
 };
 
 /**
@@ -42,5 +44,13 @@ export function etichettaVarianti( prodotto ) {
 	if ( null === n || undefined === n ) {
 		return '';
 	}
-	return 1 === n ? '1 variante' : `${ n } varianti`;
+	return sprintf(
+		/* translators: %d: number of variations. */ _n(
+			'%d variation',
+			'%d variations',
+			n,
+			'push-contempt'
+		),
+		n
+	);
 }

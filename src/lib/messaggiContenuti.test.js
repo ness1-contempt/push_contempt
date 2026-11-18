@@ -1,18 +1,28 @@
-import { anteprimaHtml, messaggioAlt, messaggioDescrizione } from './messaggiContenuti';
+import {
+	anteprimaHtml,
+	messaggioAlt,
+	messaggioDescrizione,
+} from './messaggiContenuti';
 
-const prodotto = { id: 7, titolo: 'Sedia rossa', parola_chiave_focus: 'sedia rossa' };
+const prodotto = {
+	id: 7,
+	titolo: 'Sedia rossa',
+	parola_chiave_focus: 'sedia rossa',
+};
 
 describe( 'messaggioDescrizione', () => {
 	it( 'identifica il prodotto, la parola chiave e gli strumenti', () => {
 		const testo = messaggioDescrizione( prodotto );
 		expect( testo ).toContain( '«Sedia rossa» (ID 7)' );
-		expect( testo ).toContain( 'parola chiave focus: sedia rossa' );
+		expect( testo ).toContain( 'focus keyword: sedia rossa' );
 		expect( testo ).toContain( 'leggi_descrizione_prodotto' );
 		expect( testo ).toContain( 'aggiorna_descrizione_prodotto' );
 	} );
 
 	it( 'senza parola chiave dice "nessuna"', () => {
-		expect( messaggioDescrizione( { ...prodotto, parola_chiave_focus: null } ) ).toContain( 'focus: nessuna' );
+		expect(
+			messaggioDescrizione( { ...prodotto, parola_chiave_focus: null } )
+		).toContain( 'focus keyword: none' );
 	} );
 } );
 
@@ -27,9 +37,11 @@ describe( 'messaggioAlt', () => {
 
 describe( 'anteprimaHtml', () => {
 	it( 'toglie i tag e normalizza gli spazi', () => {
-		expect( anteprimaHtml( '<h2>Titolo</h2>\n<p>Testo&nbsp;con   <b>grassetto</b> &amp; altro</p>' ) ).toBe(
-			'Titolo Testo con grassetto & altro'
-		);
+		expect(
+			anteprimaHtml(
+				'<h2>Titolo</h2>\n<p>Testo&nbsp;con   <b>grassetto</b> &amp; altro</p>'
+			)
+		).toBe( 'Titolo Testo con grassetto & altro' );
 	} );
 
 	it( 'accorcia con i puntini solo se serve', () => {

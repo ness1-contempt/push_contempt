@@ -4,7 +4,14 @@ import { Button } from '@wordpress/components';
  * Riquadro della Panoramica: numero grande, breve spiegazione, grafico o
  * elenco passato come children, link alla tab di dettaglio corrispondente.
  */
-export default function StatCard( { titolo, valoreGrande, descrizione, azioneLabel, onAzione, children } ) {
+export default function StatCard( {
+	titolo,
+	valoreGrande,
+	descrizione,
+	azioneLabel,
+	onAzione,
+	children,
+} ) {
 	return (
 		<div
 			style={ {
@@ -17,10 +24,25 @@ export default function StatCard( { titolo, valoreGrande, descrizione, azioneLab
 			} }
 		>
 			<h3 style={ { marginTop: 0, marginBottom: '4px' } }>{ titolo }</h3>
-			<div style={ { fontSize: '28px', fontWeight: 600, color: '#1e1e1e', marginBottom: '4px' } }>
+			<div
+				style={ {
+					fontSize: '28px',
+					fontWeight: 600,
+					color: '#1e1e1e',
+					marginBottom: '4px',
+				} }
+			>
 				{ valoreGrande }
 			</div>
-			<p style={ { margin: '0 0 12px', fontSize: '13px', color: '#50575e' } }>{ descrizione }</p>
+			<p
+				style={ {
+					margin: '0 0 12px',
+					fontSize: '13px',
+					color: '#50575e',
+				} }
+			>
+				{ descrizione }
+			</p>
 			{ children }
 			<div style={ { marginTop: '12px' } }>
 				<Button variant="link" onClick={ onAzione }>

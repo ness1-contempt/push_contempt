@@ -1,3 +1,5 @@
+import { __, _x, sprintf } from '@wordpress/i18n';
+
 /**
  * Le aree della valutazione da cui si puo' prendere ispirazione per i campi
  * SEO dei prodotti: solo quelle che corrispondono a un campo che l'assistente
@@ -6,8 +8,20 @@
  * la descrizione, non questi campi.
  */
 export const AREE_ISPIRAZIONE = [
-	{ chiave: 'titoli', etichetta: 'Titoli SEO', nome: 'titoli SEO' },
-	{ chiave: 'meta_description', etichetta: 'Meta description', nome: 'meta description' },
+	{
+		chiave: 'titoli',
+		etichetta: __( 'SEO titles', 'push-contempt' ),
+		nome: _x(
+			'SEO titles',
+			'area name inside a sentence',
+			'push-contempt'
+		),
+	},
+	{
+		chiave: 'meta_description',
+		etichetta: __( 'Meta description', 'push-contempt' ),
+		nome: __( 'meta description', 'push-contempt' ),
+	},
 ];
 
 /**
@@ -16,11 +30,41 @@ export const AREE_ISPIRAZIONE = [
  * livello lo decide lui in chat, dopo aver visto i risultati.
  */
 export const LIVELLI_SOMIGLIANZA = [
-	{ valore: '', etichetta: 'Lo decido io dopo aver visto i risultati' },
-	{ valore: '2', etichetta: 'Fino a 2: solo coincidenze occasionali' },
-	{ valore: '4', etichetta: 'Fino a 4: qualche frase in comune' },
-	{ valore: '6', etichetta: 'Fino a 6: anche parti ricalcate' },
+	{
+		valore: '',
+		etichetta: __(
+			"I'll decide after seeing the results",
+			'push-contempt'
+		),
+	},
+	{
+		valore: '2',
+		etichetta: __(
+			'Up to 2: only occasional coincidences',
+			'push-contempt'
+		),
+	},
+	{
+		valore: '4',
+		etichetta: __( 'Up to 4: a few phrases in common', 'push-contempt' ),
+	},
+	{
+		valore: '6',
+		etichetta: __( 'Up to 6: traced parts too', 'push-contempt' ),
+	},
 ];
+
+/**
+ * Nomi di piu' aree uniti in una frase ("titoli SEO e meta description").
+ *
+ * @param {Object[]} aree Aree di AREE_ISPIRAZIONE.
+ * @return {string} I nomi uniti.
+ */
+function uniti( aree ) {
+	return aree
+		.map( ( a ) => a.nome )
+		.join( ` ${ __( 'and', 'push-contempt' ) } ` );
+}
 
 /**
  * Messaggio da incollare nella chat dell'assistente AI: riscrivere titolo SEO e
@@ -35,36 +79,125 @@ export const LIVELLI_SOMIGLIANZA = [
  * @param {string[]} dati.aree       Chiavi delle aree scelte (vedi AREE_ISPIRAZIONE).
  * @param {string}   dati.livello    Livello massimo accettato ('' = lo decide l'utente in chat).
  */
-export function messaggioIspirazione( { prodotti, concorrente, aree, livello } ) {
-	const scelte = AREE_ISPIRAZIONE.filter( ( area ) => aree.includes( area.chiave ) );
-	const nonScelte = AREE_ISPIRAZIONE.filter( ( area ) => ! aree.includes( area.chiave ) );
+export function messaggioIspirazione( {
+	prodotti,
+	concorrente,
+	aree,
+	livello,
+} ) {
+	const scelte = AREE_ISPIRAZIONE.filter( ( area ) =>
+		aree.includes( area.chiave )
+	);
+	const nonScelte = AREE_ISPIRAZIONE.filter(
+		( area ) => ! aree.includes( area.chiave )
+	);
 	const punteggi = scelte
-		.map( ( area ) => `${ area.nome } ${ concorrente.aree[ area.chiave ]?.punteggio ?? '—' }/9` )
+		.map(
+			( area ) =>
+				`${ area.nome } ${
+					concorrente.aree[ area.chiave ]?.punteggio ?? '—'
+				}/9`
+		)
 		.join( ', ' );
 	const indirizzo = concorrente.url || `https://${ concorrente.sito }`;
 	const elencoProdotti = prodotti
-		.map( ( p ) => `- ${ p.titolo } (ID ${ p.id }), parola chiave focus attuale: ${ p.parola_chiave_focus || 'nessuna' }` )
+		.map( ( p ) =>
+			sprintf(
+				/* translators: 1: product name, 2: product ID, 3: current focus keyword. */
+				__(
+					'- %1$s (ID %2$d), current focus keyword: %3$s',
+					'push-contempt'
+				),
+				p.titolo,
+				p.id,
+				p.parola_chiave_focus ||
+					_x( 'none', 'no focus keyword', 'push-contempt' )
+			)
+		)
 		.join( '\n' );
 	const regolaLivello = livello
-		? `Il livello massimo di somiglianza che accetto è ${ livello } su 9: passalo come soglia a controlla_somiglianza e, se un testo lo supera, riscrivilo. Mostrami comunque punteggio e passaggi simili prima di applicare.`
-		: 'Il livello di somiglianza che accetto lo scelgo io dopo aver visto i risultati: mostrami punteggio, significato e passaggi simili di ogni testo e non applicare niente finché non te lo dico.';
+		? sprintf(
+				/* translators: %s: maximum similarity level, 0-9. */
+				__(
+					'The maximum level of similarity I accept is %s out of 9: pass it as the threshold to controlla_somiglianza and, if a text exceeds it, rewrite it. Show me the score and similar passages anyway before applying.',
+					'push-contempt'
+				),
+				livello
+		  )
+		: __(
+				'I will choose the level of similarity I accept after seeing the results: show me the score, meaning and similar passages of each text and do not apply anything until I tell you.',
+				'push-contempt'
+		  );
 	const lasciare = nonScelte.length
-		? ` Per ${ nonScelte.map( ( a ) => a.nome ).join( ' e ' ) } non seguire il concorrente: lascia quelli attuali (aggiorna_seo_prodotto vuole tutti e tre i campi, quindi passa quelli esistenti invariati).`
+		? ' ' +
+		  sprintf(
+				/* translators: %s: names of the areas not chosen. */
+				__(
+					'For %s do not follow the competitor: keep the current ones (aggiorna_seo_prodotto wants all three fields, so pass the existing ones unchanged).',
+					'push-contempt'
+				),
+				uniti( nonScelte )
+		  )
 		: '';
 
 	return [
-		`Riscrivi ${ scelte.map( ( a ) => a.nome ).join( ' e ' ) } dei prodotti qui sotto prendendo ispirazione dal sito concorrente ${ concorrente.sito }.`,
+		sprintf(
+			/* translators: 1: names of the chosen areas, 2: competitor site. */
+			__(
+				'Rewrite the %1$s of the products below taking inspiration from the competitor site %2$s.',
+				'push-contempt'
+			),
+			uniti( scelte ),
+			concorrente.sito
+		),
 		'',
-		`Concorrente: ${ indirizzo } (analizzato il ${ concorrente.data || 'data non nota' }, punteggio complessivo ${ concorrente.punteggio ?? '—' }/9; nelle aree scelte: ${ punteggi }).`,
-		`Le aree da cui prendere ispirazione le ho scelte io: ${ scelte.map( ( a ) => a.nome ).join( ', ' ) }.${ lasciare }`,
+		sprintf(
+			/* translators: 1: competitor address, 2: analysis date, 3: overall score, 4: scores of the chosen areas. */
+			__(
+				'Competitor: %1$s (analyzed on %2$s, overall score %3$s/9; in the chosen areas: %4$s).',
+				'push-contempt'
+			),
+			indirizzo,
+			concorrente.data || __( 'unknown date', 'push-contempt' ),
+			concorrente.punteggio ?? '—',
+			punteggi
+		),
+		sprintf(
+			/* translators: %s: names of the chosen areas. */
+			__(
+				'I chose the areas to take inspiration from: %s.',
+				'push-contempt'
+			),
+			scelte.map( ( a ) => a.nome ).join( ', ' )
+		) + lasciare,
 		'',
-		'Prodotti:',
+		__( 'Products:', 'push-contempt' ),
 		elencoProdotti,
 		'',
-		'Come procedere:',
-		`1. Analizza il sito del concorrente con analizza_seo_sito e usalo solo come ispirazione: scrivi testi ORIGINALI, con parole tue e solo cose vere sui nostri prodotti, senza copiare frasi, titoli o description. Mantieni la parola chiave focus attuale (se manca, proponine una).`,
-		`2. Prima di applicare, controlla ogni testo con controlla_somiglianza. ${ regolaLivello }`,
-		`3. Applica con aggiorna_seo_prodotto passando origine="concorrente ${ concorrente.sito }".`,
-		'4. Alla fine mostrami prima e dopo di ogni prodotto. Le versioni precedenti restano nella tab SEO (base e precedente): da lì posso tornare indietro.',
+		__( 'How to proceed:', 'push-contempt' ),
+		__(
+			'1. Analyze the competitor site with analizza_seo_sito and use it only as inspiration: write ORIGINAL texts, in your own words and only true things about our products, without copying sentences, titles or descriptions. Keep the current focus keyword (if it is missing, propose one).',
+			'push-contempt'
+		),
+		sprintf(
+			/* translators: %s: the rule on the similarity level. */
+			__(
+				'2. Before applying, check each text with controlla_somiglianza. %s',
+				'push-contempt'
+			),
+			regolaLivello
+		),
+		sprintf(
+			/* translators: %s: competitor site. */
+			__(
+				'3. Apply with aggiorna_seo_prodotto passing origine="competitor %s".',
+				'push-contempt'
+			),
+			concorrente.sito
+		),
+		__(
+			'4. At the end show me before and after for each product. The previous versions stay in the SEO tab (base and previous): from there I can go back.',
+			'push-contempt'
+		),
 	].join( '\n' );
 }

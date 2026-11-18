@@ -1,6 +1,14 @@
 import { Notice, Spinner } from '@wordpress/components';
+import { __, _x } from '@wordpress/i18n';
 import useRestFetch from '../hooks/useRestFetch';
 import { COLORE_GRAVITA } from '../lib/saluteVarianti';
+
+// Severity codes sent by the plugin (errore, avviso, suggerimento), as shown to the user.
+const GRAVITA = {
+	errore: _x( 'error', 'severity', 'push-contempt' ),
+	avviso: _x( 'warning', 'severity', 'push-contempt' ),
+	suggerimento: _x( 'suggestion', 'severity', 'push-contempt' ),
+};
 
 /**
  * Dettaglio SEO delle varianti di un prodotto variabile, letto su richiesta da
@@ -35,7 +43,10 @@ export default function VariantiDettaglio( { id } ) {
 		<div style={ { padding: '8px 0' } }>
 			{ 0 === dati.problemi.length ? (
 				<p style={ { color: '#00a32a', margin: 0 } }>
-					Nessun problema trovato sulle varianti.
+					{ __(
+						'No problems found on the variations.',
+						'push-contempt'
+					) }
 				</p>
 			) : (
 				<ul style={ { margin: '0 0 12px 18px', listStyle: 'disc' } }>
@@ -46,7 +57,8 @@ export default function VariantiDettaglio( { id } ) {
 									color: COLORE_GRAVITA[ problema.gravita ],
 								} }
 							>
-								{ problema.gravita }
+								{ GRAVITA[ problema.gravita ] ??
+									problema.gravita }
 							</strong>
 							{ ': ' }
 							{ problema.messaggio }
@@ -71,11 +83,17 @@ export default function VariantiDettaglio( { id } ) {
 			>
 				<thead>
 					<tr>
-						<th>Variante</th>
-						<th style={ { width: '90px' } }>Prezzo</th>
-						<th style={ { width: '130px' } }>SKU</th>
-						<th style={ { width: '120px' } }>Immagine propria</th>
-						<th>Descrizione</th>
+						<th>{ __( 'Variation', 'push-contempt' ) }</th>
+						<th style={ { width: '90px' } }>
+							{ __( 'Price', 'push-contempt' ) }
+						</th>
+						<th style={ { width: '130px' } }>
+							{ __( 'SKU', 'push-contempt' ) }
+						</th>
+						<th style={ { width: '120px' } }>
+							{ __( 'Own image', 'push-contempt' ) }
+						</th>
+						<th>{ __( 'Description', 'push-contempt' ) }</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -93,12 +111,16 @@ export default function VariantiDettaglio( { id } ) {
 							<td>
 								{ variante.prezzo || (
 									<span style={ { color: '#b32d2e' } }>
-										Mancante
+										{ __( 'Missing', 'push-contempt' ) }
 									</span>
 								) }
 							</td>
 							<td>{ variante.sku || '—' }</td>
-							<td>{ variante.immagine_propria ? 'Sì' : 'No' }</td>
+							<td>
+								{ variante.immagine_propria
+									? __( 'Yes', 'push-contempt' )
+									: __( 'No', 'push-contempt' ) }
+							</td>
 							<td>{ variante.descrizione || '—' }</td>
 						</tr>
 					) ) }

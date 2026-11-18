@@ -1,4 +1,5 @@
 import apiFetch from '@wordpress/api-fetch';
+import { __ } from '@wordpress/i18n';
 import { Notice, ToggleControl } from '@wordpress/components';
 import { useEffect, useState } from '@wordpress/element';
 
@@ -15,7 +16,9 @@ export default function InterruttoreSchemaVarianti() {
 		apiFetch( { path: '/push-contempt/v1/seo/schema-varianti' } )
 			.then( ( risposta ) => setAttivo( risposta.attivo ) )
 			.catch( ( err ) =>
-				setErrore( err.message || 'Errore nel caricamento.' )
+				setErrore(
+					err.message || __( 'Error while loading.', 'push-contempt' )
+				)
 			);
 	}, [] );
 
@@ -28,7 +31,9 @@ export default function InterruttoreSchemaVarianti() {
 		} )
 			.then( ( risposta ) => setAttivo( risposta.attivo ) )
 			.catch( ( err ) =>
-				setErrore( err.message || 'Errore nel salvataggio.' )
+				setErrore(
+					err.message || __( 'Error while saving.', 'push-contempt' )
+				)
 			);
 	};
 
@@ -40,11 +45,20 @@ export default function InterruttoreSchemaVarianti() {
 		<div style={ { margin: '16px 0', maxWidth: '780px' } }>
 			{ null !== attivo && (
 				<ToggleControl
-					label="Dati strutturati dei prodotti variabili"
+					label={ __(
+						'Structured data of variable products',
+						'push-contempt'
+					) }
 					help={
 						attivo
-							? 'Acceso: nella scheda di un prodotto variabile Google riceve una voce per ogni variante (colore, taglia, prezzo, disponibilità). Se i dati delle varianti non sono affidabili, resta il markup di WooCommerce.'
-							: 'Spento: la scheda dei prodotti variabili ha solo il markup di WooCommerce (un unico prezzo minimo–massimo).'
+							? __(
+									'On: on the page of a variable product Google receives one entry for each variation (color, size, price, availability). If the variations data is not reliable, the WooCommerce markup stays.',
+									'push-contempt'
+							  )
+							: __(
+									'Off: the page of variable products has only the WooCommerce markup (a single minimum–maximum price).',
+									'push-contempt'
+							  )
 					}
 					checked={ attivo }
 					onChange={ cambia }

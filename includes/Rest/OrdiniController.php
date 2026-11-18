@@ -154,7 +154,7 @@ class OrdiniController {
 
 		// I rimborsi sono oggetti "ordine" a parte: qui interessano solo gli ordini veri.
 		if ( ! $ordine instanceof WC_Order ) {
-			return new WP_Error( 'push_contempt_ordine_non_trovato', 'Ordine non trovato.', array( 'status' => 404 ) );
+			return new WP_Error( 'push_contempt_ordine_non_trovato', __( 'Order not found.', 'push-contempt' ), array( 'status' => 404 ) );
 		}
 
 		return new WP_REST_Response( self::dettaglio( $ordine ), 200 );

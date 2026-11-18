@@ -10,6 +10,7 @@ import {
 	TextareaControl,
 } from '@wordpress/components';
 import { useEffect, useState } from '@wordpress/element';
+import { __, sprintf } from '@wordpress/i18n';
 import LinkProdotto from './LinkProdotto';
 import MessaggioProntoAI from './MessaggioProntoAI';
 import StatoCollegamentoAI from './StatoCollegamentoAI';
@@ -25,7 +26,8 @@ const LINGUE = [
 ];
 
 const LUNGHEZZE = [ 600, 900, 1200, 1500, 2000 ].map( ( parole ) => ( {
-	label: `circa ${ parole } parole`,
+	/* translators: %d: number of words. */
+	label: sprintf( __( 'about %d words', 'push-contempt' ), parole ),
 	value: String( parole ),
 } ) );
 
@@ -49,7 +51,12 @@ function BriefBlog( { onSalvato } ) {
 				setBrief( dati );
 				onSalvato( dati );
 			} )
-			.catch( ( err ) => setErrore( err.message || 'Errore nel caricamento del brief.' ) );
+			.catch( ( err ) =>
+				setErrore(
+					err.message ||
+						__( 'Error while loading the brief.', 'push-contempt' )
+				)
+			);
 		apiFetch( { path: '/wp/v2/product_cat?per_page=100&_fields=id,name' } )
 			.then( setCategorie )
 			.catch( () => setCategorie( [] ) );
@@ -79,77 +86,109 @@ function BriefBlog( { onSalvato } ) {
 	const salva = () => {
 		setInCorso( true );
 		setErrore( null );
-		apiFetch( { path: '/push-contempt/v1/blog/brief', method: 'POST', data: brief } )
+		apiFetch( {
+			path: '/push-contempt/v1/blog/brief',
+			method: 'POST',
+			data: brief,
+		} )
 			.then( ( dati ) => {
 				setBrief( dati );
 				onSalvato( dati );
 				setSalvato( true );
 			} )
-			.catch( ( err ) => setErrore( err.message || 'Salvataggio non riuscito.' ) )
+			.catch( ( err ) =>
+				setErrore(
+					err.message || __( 'Saving failed.', 'push-contempt' )
+				)
+			)
 			.finally( () => setInCorso( false ) );
 	};
 
 	return (
 		<div style={ { maxWidth: '640px', marginBottom: '24px' } }>
-			<h3 style={ { marginTop: 0 } }>Brief del blog</h3>
+			<h3 style={ { marginTop: 0 } }>
+				{ __( 'Blog brief', 'push-contempt' ) }
+			</h3>
 			<TextControl
-				label="Argomento"
-				help="Di cosa deve parlare il blog (es. zaini e attrezzatura per il trekking)."
+				label={ __( 'Topic', 'push-contempt' ) }
+				help={ __(
+					'What the blog must talk about (e.g. backpacks and trekking gear).',
+					'push-contempt'
+				) }
 				value={ brief.argomento }
 				onChange={ cambia( 'argomento' ) }
 				__next40pxDefaultSize
 			/>
 			<TextControl
-				label="Pubblico"
-				help="A chi si rivolge (es. escursionisti alle prime armi)."
+				label={ __( 'Audience', 'push-contempt' ) }
+				help={ __(
+					'Who it is aimed at (e.g. beginner hikers).',
+					'push-contempt'
+				) }
 				value={ brief.pubblico }
 				onChange={ cambia( 'pubblico' ) }
 				__next40pxDefaultSize
 			/>
 			<TextControl
-				label="Tono"
-				help="Come scrivere (es. amichevole e pratico, senza tecnicismi)."
+				label={ __( 'Tone', 'push-contempt' ) }
+				help={ __(
+					'How to write (e.g. friendly and practical, without jargon).',
+					'push-contempt'
+				) }
 				value={ brief.tono }
 				onChange={ cambia( 'tono' ) }
 				__next40pxDefaultSize
 			/>
 			<div style={ { display: 'flex', gap: '16px', flexWrap: 'wrap' } }>
 				<SelectControl
-					label="Lingua"
+					label={ __( 'Language', 'push-contempt' ) }
 					value={ brief.lingua }
 					options={ LINGUE }
 					onChange={ cambia( 'lingua' ) }
 					__next40pxDefaultSize
 				/>
 				<SelectControl
-					label="Lunghezza"
+					label={ __( 'Length', 'push-contempt' ) }
 					value={ String( brief.lunghezza_parole ) }
 					options={ LUNGHEZZE }
-					onChange={ ( valore ) => cambia( 'lunghezza_parole' )( Number( valore ) ) }
+					onChange={ ( valore ) =>
+						cambia( 'lunghezza_parole' )( Number( valore ) )
+					}
 					__next40pxDefaultSize
 				/>
 				<TextControl
-					label="Articoli per volta"
+					label={ __( 'Articles at a time', 'push-contempt' ) }
 					type="number"
 					min={ 1 }
 					max={ 10 }
 					value={ brief.n_articoli }
-					onChange={ ( valore ) => cambia( 'n_articoli' )( Number( valore ) ) }
+					onChange={ ( valore ) =>
+						cambia( 'n_articoli' )( Number( valore ) )
+					}
 					__next40pxDefaultSize
 				/>
 			</div>
 
 			{ categorie.length > 0 && (
-				<fieldset style={ { margin: '8px 0 16px', border: 0, padding: 0 } }>
+				<fieldset
+					style={ { margin: '8px 0 16px', border: 0, padding: 0 } }
+				>
 					<legend style={ { fontWeight: 600, marginBottom: '8px' } }>
-						Prodotti da far comparire (nessuna scelta = tutto il catalogo)
+						{ __(
+							'Products to feature (no choice = the whole catalog)',
+							'push-contempt'
+						) }
 					</legend>
 					{ categorie.map( ( categoria ) => (
 						<CheckboxControl
 							key={ categoria.id }
 							label={ categoria.name }
-							checked={ brief.categorie_prodotti.includes( categoria.id ) }
-							onChange={ ( scelta ) => cambiaCategoria( categoria.id, scelta ) }
+							checked={ brief.categorie_prodotti.includes(
+								categoria.id
+							) }
+							onChange={ ( scelta ) =>
+								cambiaCategoria( categoria.id, scelta )
+							}
 							__nextHasNoMarginBottom
 						/>
 					) ) }
@@ -157,25 +196,40 @@ function BriefBlog( { onSalvato } ) {
 			) }
 
 			<ToggleControl
-				label="Ottimizza per AEO e GEO"
-				help="Scrittura pensata per motori di risposta e AI come ChatGPT o Perplexity: domande come sottotitoli con risposta breve, elenchi, tabelle e FAQ. Le regole sono nel server MCP."
+				label={ __( 'Optimize for AEO and GEO', 'push-contempt' ) }
+				help={ __(
+					'Writing designed for answer engines and AIs like ChatGPT or Perplexity: questions as subheadings with a short answer, lists, tables and FAQ. The rules are in the MCP server.',
+					'push-contempt'
+				) }
 				checked={ brief.ottimizza_aeo_geo }
 				onChange={ cambia( 'ottimizza_aeo_geo' ) }
 				__nextHasNoMarginBottom
 			/>
 
 			<TextareaControl
-				label="Note per l'assistente"
-				help="Regole in più: cosa evitare, come citare i prodotti, indicazioni AEO/GEO..."
+				label={ __( 'Notes for the assistant', 'push-contempt' ) }
+				help={ __(
+					'Extra rules: what to avoid, how to mention the products, AEO/GEO directions...',
+					'push-contempt'
+				) }
 				value={ brief.note }
 				onChange={ cambia( 'note' ) }
 				rows={ 4 }
 			/>
 
-			<Button variant="primary" onClick={ salva } isBusy={ inCorso } disabled={ inCorso }>
-				Salva brief
+			<Button
+				variant="primary"
+				onClick={ salva }
+				isBusy={ inCorso }
+				disabled={ inCorso }
+			>
+				{ __( 'Save brief', 'push-contempt' ) }
 			</Button>
-			{ salvato && <span style={ { marginLeft: '12px' } }>Salvato ✓</span> }
+			{ salvato && (
+				<span style={ { marginLeft: '12px' } }>
+					{ __( 'Saved ✓', 'push-contempt' ) }
+				</span>
+			) }
 		</div>
 	);
 }
@@ -186,22 +240,34 @@ function BriefBlog( { onSalvato } ) {
  * visibile la lista precedente.
  */
 function BozzeBlog() {
-	const { dati: articoli, errore, carica } = useRestFetch(
-		() => '/push-contempt/v1/blog/articoli?stato=draft'
-	);
+	const {
+		dati: articoli,
+		errore,
+		carica,
+	} = useRestFetch( () => '/push-contempt/v1/blog/articoli?stato=draft' );
 
 	return (
 		<div style={ { marginTop: '32px', maxWidth: '780px' } }>
-			<div style={ { display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' } }>
-				<h3 style={ { margin: 0 } }>Articoli in bozza</h3>
+			<div
+				style={ {
+					display: 'flex',
+					alignItems: 'center',
+					gap: '8px',
+					marginBottom: '8px',
+				} }
+			>
+				<h3 style={ { margin: 0 } }>
+					{ __( 'Draft articles', 'push-contempt' ) }
+				</h3>
 				<Button variant="link" onClick={ carica }>
-					Aggiorna
+					{ __( 'Update', 'push-contempt' ) }
 				</Button>
 			</div>
 			<p style={ { marginBottom: '16px', color: '#50575e' } }>
-				Articoli scritti dal tuo assistente AI e non ancora pubblicati: aprili per rivederli (testo,
-				fonti, immagini, SEO) e pubblicali da wp-admin quando sono pronti. Le bozze vanno sempre lette
-				da una persona prima di uscire.
+				{ __(
+					'Articles written by your AI assistant and not yet published: open them to review them (text, sources, images, SEO) and publish them from wp-admin when they are ready. Drafts must always be read by a person before going out.',
+					'push-contempt'
+				) }
 			</p>
 
 			{ errore && (
@@ -212,24 +278,35 @@ function BozzeBlog() {
 
 			{ ! articoli && ! errore && <Spinner /> }
 
-			{ articoli && 0 === articoli.length && <p>Nessun articolo in bozza al momento.</p> }
+			{ articoli && 0 === articoli.length && (
+				<p>
+					{ __(
+						'No draft articles at the moment.',
+						'push-contempt'
+					) }
+				</p>
+			) }
 
 			{ articoli && articoli.length > 0 && (
 				<table className="widefat striped">
 					<thead>
 						<tr>
-							<th>Titolo</th>
-							<th>Parole</th>
-							<th>Link interni</th>
-							<th>Link esterni</th>
-							<th>Prodotti collegati</th>
+							<th>{ __( 'Title', 'push-contempt' ) }</th>
+							<th>{ __( 'Words', 'push-contempt' ) }</th>
+							<th>{ __( 'Internal links', 'push-contempt' ) }</th>
+							<th>{ __( 'External links', 'push-contempt' ) }</th>
+							<th>
+								{ __( 'Linked products', 'push-contempt' ) }
+							</th>
 						</tr>
 					</thead>
 					<tbody>
 						{ articoli.map( ( articolo ) => (
 							<tr key={ articolo.id }>
 								<td>
-									<LinkProdotto id={ articolo.id }>{ articolo.titolo }</LinkProdotto>
+									<LinkProdotto id={ articolo.id }>
+										{ articolo.titolo }
+									</LinkProdotto>
 								</td>
 								<td>{ articolo.n_parole }</td>
 								<td>{ articolo.n_link_interni ?? '—' }</td>
@@ -257,10 +334,17 @@ export default function BlogTab( { onNavigate } ) {
 
 	return (
 		<div style={ { marginTop: '16px' } }>
-			<p style={ { maxWidth: '780px', marginBottom: '16px', color: '#50575e' } }>
-				Gli articoli non si scrivono da qui: li scrive il tuo assistente AI (Claude Code, Cursor, Windsurf
-				e simili, con push_contempt_mcp configurato) e li lascia in bozza. Qui definisci di cosa deve
-				parlare il blog, copi il messaggio da incollare nella chat e rivedi le bozze.
+			<p
+				style={ {
+					maxWidth: '780px',
+					marginBottom: '16px',
+					color: '#50575e',
+				} }
+			>
+				{ __(
+					'Articles are not written from here: your AI assistant writes them (Claude Code, Cursor, Windsurf and the like, with push_contempt_mcp configured) and leaves them as drafts. Here you define what the blog must talk about, copy the message to paste in the chat and review the drafts.',
+					'push-contempt'
+				) }
 			</p>
 
 			<StatoCollegamentoAI onNavigate={ onNavigate } />
@@ -268,9 +352,21 @@ export default function BlogTab( { onNavigate } ) {
 			<BriefBlog onSalvato={ setBrief } />
 
 			{ brief && brief.compilato ? (
-				<MessaggioProntoAI testo={ messaggioBlog( brief.n_articoli, brief.ottimizza_aeo_geo ) } />
+				<MessaggioProntoAI
+					testo={ messaggioBlog(
+						brief.n_articoli,
+						brief.ottimizza_aeo_geo
+					) }
+				/>
 			) : (
-				brief && <p style={ { color: '#50575e' } }>Scrivi l'argomento e salva il brief per avere il messaggio pronto.</p>
+				brief && (
+					<p style={ { color: '#50575e' } }>
+						{ __(
+							'Write the topic and save the brief to get the message ready.',
+							'push-contempt'
+						) }
+					</p>
+				)
 			) }
 
 			<BozzeBlog />

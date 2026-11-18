@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Push Contempt
- * Description:       Strumenti WooCommerce: scorte, prezzi in blocco, report vendite, salute catalogo, SEO, caricamento prodotti (con assistente AI via MCP).
+ * Description:       WooCommerce tools: stock, bulk prices, sales report, catalog health, SEO, product upload (with an AI assistant via MCP).
  * Version:           0.1.21
  * Requires at least: 6.4
  * Requires PHP:      8.0
@@ -10,6 +10,7 @@
  * License:           GPL v2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       push-contempt
+ * Domain Path:       /languages
  *
  * @package PushContempt
  */
@@ -25,6 +26,14 @@ define( 'PUSH_CONTEMPT_URL', plugin_dir_url( __FILE__ ) );
 if ( file_exists( PUSH_CONTEMPT_DIR . 'vendor/autoload.php' ) ) {
 	require_once PUSH_CONTEMPT_DIR . 'vendor/autoload.php';
 }
+
+// Translations: English is the source language, languages/ holds the others (it_IT).
+add_action(
+	'init',
+	function () {
+		load_plugin_textdomain( 'push-contempt', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+	}
+);
 
 add_action(
 	'rest_api_init',
@@ -49,6 +58,7 @@ add_action(
 		\PushContempt\Rest\CategorieController::register();
 		\PushContempt\Rest\OrdiniController::register();
 		\PushContempt\Rest\BlogController::register();
+		\PushContempt\Rest\CacheController::register();
 	}
 );
 

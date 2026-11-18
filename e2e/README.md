@@ -12,6 +12,10 @@ pannello «Riscrivi con ispirazione» (scelte dell'utente, messaggio generato, c
 Tab Contenuti: versioni e ripristino delle descrizioni, correzione degli ALT, controllo dei link, tipo e prezzo
 dei prodotti variabili.
 
+Il sito di prova è in italiano: il plugin ha l'inglese come lingua sorgente e i test controllano l'interfaccia
+tradotta dai file di `languages/`. `site.sh setup` imposta la lingua con un mu-plugin (WordPress rifiuta
+`WPLANG=it_IT` senza il pacchetto di lingua del core, che resta in inglese).
+
 ## Prerequisiti
 
 - il plugin compilato: `npm ci && npm run build` nella cartella del plugin;

@@ -237,7 +237,7 @@ class CategorieController {
 		if ( ! ConfermaAzione::valido( (string) $request->get_param( 'codice_conferma' ), self::AZIONE, $stato, $segreto ) ) {
 			return new WP_Error(
 				'push_contempt_conferma_non_valida',
-				"Manca il codice di conferma dell'anteprima, o l'albero delle categorie e' cambiato dopo: rifai l'anteprima, falla vedere all'utente e usa il nuovo codice. Non e' stato spostato niente.",
+				__( 'The preview confirmation code is missing, or the category tree changed afterwards: redo the preview, show it to the user and use the new code. Nothing was moved.', 'push-contempt' ),
 				array( 'status' => 409 )
 			);
 		}
@@ -282,13 +282,16 @@ class CategorieController {
 
 		$avvisi = array();
 		if ( $url_prima !== $url_dopo ) {
-			$avvisi[] = "L'indirizzo della categoria cambia da {$url_prima} a {$url_dopo}"
-				. ( $piano['sottocategorie'] ? ' (e cambiano anche quelli delle sue sottocategorie)' : '' )
-				. '. Il vecchio indirizzo continua a rispondere ma ha come canonical il nuovo; WordPress non crea un redirect 301: se serve va configurato a parte.';
+			$avvisi[] = $piano['sottocategorie']
+				/* translators: 1: old address, 2: new address. */
+				? sprintf( __( 'The category address changes from %1$s to %2$s (and so do those of its subcategories). The old address keeps answering but has the new one as canonical; WordPress does not create a 301 redirect: if needed it must be set up separately.', 'push-contempt' ), $url_prima, $url_dopo )
+				/* translators: 1: old address, 2: new address. */
+				: sprintf( __( 'The category address changes from %1$s to %2$s. The old address keeps answering but has the new one as canonical; WordPress does not create a 301 redirect: if needed it must be set up separately.', 'push-contempt' ), $url_prima, $url_dopo );
 		}
 		$prodotti = self::prodotti_del_ramo( $categorie, $ramo );
 		if ( false !== strpos( (string) ( function_exists( 'wc_get_permalink_structure' ) ? wc_get_permalink_structure()['product_base'] : '' ), '%product_cat%' ) && $prodotti['totale'] > 0 ) {
-			$avvisi[] = "Gli indirizzi dei prodotti includono la categoria: cambieranno anche quelli di {$prodotti['totale']} prodotti.";
+			/* translators: %d: number of products. */
+			$avvisi[] = sprintf( __( 'The product addresses include the category: the addresses of %d products will change too.', 'push-contempt' ), $prodotti['totale'] );
 		}
 
 		return array(

@@ -136,7 +136,8 @@ class DescrizioneProdottoController {
 		if ( ! $prodotto || $prodotto->is_type( 'variation' ) ) {
 			return new WP_Error(
 				'push_contempt_prodotto_non_trovato',
-				"Nessun prodotto con id {$prodotto_id}",
+				/* translators: %d: product ID. */
+				sprintf( __( 'No product with ID %d', 'push-contempt' ), $prodotto_id ),
 				array( 'status' => 404 )
 			);
 		}

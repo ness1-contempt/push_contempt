@@ -1,10 +1,23 @@
 import { Button, Notice, Spinner, TextControl } from '@wordpress/components';
-import { useState } from '@wordpress/element';
+import { createInterpolateElement, useState } from '@wordpress/element';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import LinkProdotto from './LinkProdotto';
 import MessaggioProntoAI from './MessaggioProntoAI';
 import StatoCollegamentoAI from './StatoCollegamentoAI';
 import useRestFetch from '../hooks/useRestFetch';
 import { messaggioCarica } from '../lib/messaggioCarica';
+
+/**
+ * Testo tradotto con le parti in grassetto (<strong>) e in codice (<code>).
+ *
+ * @param {string} messaggio Testo con eventuali <strong> e <code>.
+ */
+function testo( messaggio ) {
+	return createInterpolateElement( messaggio, {
+		strong: <strong />,
+		code: <code />,
+	} );
+}
 
 /**
  * Prodotti creati da crea_prodotto e non ancora pubblicati: promemoria
@@ -17,21 +30,34 @@ function ProdottiInBozza() {
 	// caricamento non serve qui: a differenza delle altre tab-elenco, un
 	// refresh manuale lascia visibile la lista precedente invece di
 	// nasconderla dietro uno Spinner (nessun flash tra un "Aggiorna" e l'altro).
-	const { dati: prodotti, errore, carica } = useRestFetch(
-		() => '/push-contempt/v1/prodotti/bozze'
-	);
+	const {
+		dati: prodotti,
+		errore,
+		carica,
+	} = useRestFetch( () => '/push-contempt/v1/prodotti/bozze' );
 
 	return (
 		<div style={ { marginTop: '32px', maxWidth: '640px' } }>
-			<div style={ { display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' } }>
-				<h3 style={ { margin: 0 } }>Prodotti in bozza</h3>
+			<div
+				style={ {
+					display: 'flex',
+					alignItems: 'center',
+					gap: '8px',
+					marginBottom: '8px',
+				} }
+			>
+				<h3 style={ { margin: 0 } }>
+					{ __( 'Draft products', 'push-contempt' ) }
+				</h3>
 				<Button variant="link" onClick={ carica }>
-					Aggiorna
+					{ __( 'Update', 'push-contempt' ) }
 				</Button>
 			</div>
 			<p style={ { marginBottom: '16px', color: '#50575e' } }>
-				Prodotti creati dal tuo assistente AI ma non ancora pubblicati: apri ciascuno per rivederlo
-				(testo, immagini, SEO) e pubblicarlo da wp-admin quando è pronto.
+				{ __(
+					'Products created by your AI assistant but not yet published: open each one to review it (text, images, SEO) and publish it from wp-admin when it is ready.',
+					'push-contempt'
+				) }
 			</p>
 
 			{ errore && (
@@ -42,14 +68,33 @@ function ProdottiInBozza() {
 
 			{ ! prodotti && ! errore && <Spinner /> }
 
-			{ prodotti && 0 === prodotti.length && <p>Nessun prodotto in bozza al momento.</p> }
+			{ prodotti && 0 === prodotti.length && (
+				<p>
+					{ __(
+						'No draft products at the moment.',
+						'push-contempt'
+					) }
+				</p>
+			) }
 
 			{ prodotti && prodotti.length > 0 && (
 				<ul>
 					{ prodotti.map( ( prodotto ) => (
 						<li key={ prodotto.id }>
-							<LinkProdotto id={ prodotto.id }>{ prodotto.titolo }</LinkProdotto>
-							{ 'variable' === prodotto.tipo && ` — variabile, ${ prodotto.numero_varianti } varianti` }
+							<LinkProdotto id={ prodotto.id }>
+								{ prodotto.titolo }
+							</LinkProdotto>
+							{ 'variable' === prodotto.tipo &&
+								` — ${ sprintf(
+									/* translators: %d: number of variations. */
+									_n(
+										'variable, %d variation',
+										'variable, %d variations',
+										prodotto.numero_varianti,
+										'push-contempt'
+									),
+									prodotto.numero_varianti
+								) }` }
 						</li>
 					) ) }
 				</ul>
@@ -71,31 +116,60 @@ export default function CaricaProdottiTab( { onNavigate } ) {
 
 	return (
 		<div style={ { marginTop: '16px' } }>
-			<p style={ { maxWidth: '780px', marginBottom: '16px', color: '#50575e' } }>
-				Il caricamento non avviene da qui: serve leggere file sul tuo computer e scrivere i testi con
-				l'AI, cose che un browser non può fare. Lo fa il tuo assistente AI - Claude Code, Cursor, Windsurf
-				e simili (con push_contempt_mcp configurato - vedi la tab Impostazioni se non l'hai ancora fatto).
-				Qui sotto prepari il percorso e il messaggio da incollare nella chat con il tuo assistente AI.
+			<p
+				style={ {
+					maxWidth: '780px',
+					marginBottom: '16px',
+					color: '#50575e',
+				} }
+			>
+				{ __(
+					'The upload does not happen from here: it needs to read files on your computer and write the texts with AI, things a browser cannot do. Your AI assistant does it - Claude Code, Cursor, Windsurf and the like (with push_contempt_mcp configured - see the Settings tab if you have not done it yet). Below you prepare the path and the message to paste in the chat with your AI assistant.',
+					'push-contempt'
+				) }
 			</p>
 
 			<StatoCollegamentoAI onNavigate={ onNavigate } />
 
-			<ol style={ { maxWidth: '640px', marginBottom: '16px', color: '#1e1e1e' } }>
-				<li>Trova la cartella dei prodotti sul tuo computer.</li>
+			<ol
+				style={ {
+					maxWidth: '640px',
+					marginBottom: '16px',
+					color: '#1e1e1e',
+				} }
+			>
 				<li>
-					Copiane il percorso completo: su Windows, Maiusc + click destro sulla cartella → "Copia come
-					percorso"; su Mac, Option + click destro → "Copia [cartella] come nome percorso" (oppure
-					trascinala su un terminale, se ne hai uno aperto).
+					{ __(
+						'Find the products folder on your computer.',
+						'push-contempt'
+					) }
 				</li>
-				<li>Incolla quel percorso nel campo qui sotto.</li>
+				<li>
+					{ __(
+						'Copy its full path: on Windows, Shift + right click on the folder → "Copy as path"; on Mac, Option + right click → "Copy [folder] as Pathname" (or drag it onto a terminal, if you have one open).',
+						'push-contempt'
+					) }
+				</li>
+				<li>
+					{ __(
+						'Paste that path in the field below.',
+						'push-contempt'
+					) }
+				</li>
 			</ol>
 
 			<div style={ { maxWidth: '640px', marginBottom: '16px' } }>
 				<TextControl
-					label="Percorso della cartella prodotti"
+					label={ __(
+						'Path of the products folder',
+						'push-contempt'
+					) }
 					value={ cartella }
 					onChange={ setCartella }
-					placeholder="/Utenti/nome/Scrivania/Prodotti"
+					placeholder={ __(
+						'/Users/name/Desktop/Products',
+						'push-contempt'
+					) }
 					__next40pxDefaultSize
 				/>
 			</div>
@@ -103,55 +177,95 @@ export default function CaricaProdottiTab( { onNavigate } ) {
 			<MessaggioProntoAI testo={ messaggioCarica( cartella.trim() ) } />
 
 			<details style={ { maxWidth: '640px', margin: '16px 0' } }>
-				<summary style={ { cursor: 'pointer', fontWeight: 600 } }>Come organizzare le cartelle (categorie)</summary>
+				<summary style={ { cursor: 'pointer', fontWeight: 600 } }>
+					{ __(
+						'How to organize the folders (categories)',
+						'push-contempt'
+					) }
+				</summary>
 				<p>
-					Le cartelle sono lo <strong>specchio delle categorie</strong> di WooCommerce, a qualsiasi profondità
-					(fino a 5 livelli). Una cartella con le foto e un file di testo è un prodotto; le cartelle sopra di lei
-					sono le sue categorie, una dentro l'altra:
+					{ testo(
+						__(
+							'The folders are the <strong>mirror of the categories</strong> of WooCommerce, at any depth (up to 5 levels). A folder with the photos and a text file is a product; the folders above it are its categories, one inside the other:',
+							'push-contempt'
+						)
+					) }
 				</p>
-				<pre style={ { background: '#f0f0f1', padding: '8px', whiteSpace: 'pre-wrap' } }>
-					Prodotti/{ '\n' }
-					└ Indumenti/{ '\n' }
+				<pre
+					style={ {
+						background: '#f0f0f1',
+						padding: '8px',
+						whiteSpace: 'pre-wrap',
+					} }
+				>
+					Prodotti/{ '\n' }└ Indumenti/{ '\n' }
 					{ '  ' }└ Magliette/{ '\n' }
-					{ '    ' }└ Maglietta rossa/   ← foto + file di testo
+					{ '    ' }└ Maglietta rossa/ ←{ ' ' }
+					{ __( 'photos + text file', 'push-contempt' ) }
 				</pre>
 				<p>
-					Le categorie che mancano vengono create nel posto giusto (qui Magliette dentro Indumenti), quelle che
-					esistono già si riusano, e il prodotto va nella categoria più in basso.
+					{ __(
+						'The missing categories are created in the right place (here Magliette inside Indumenti), the existing ones are reused, and the product goes in the lowest category.',
+						'push-contempt'
+					) }
 				</p>
 				<p>
-					<strong>Un nome di categoria può esistere una volta sola</strong> in tutto l'albero. Se la stessa
-					categoria compare in due punti (fra le cartelle, o fra le cartelle e il sito, per esempio Magliette sia
-					dentro Indumenti sia dentro Sport) il caricamento di quei prodotti{ ' ' }
-					<strong>viene fermato e il problema ti viene segnalato</strong>, senza creare niente: sistema le cartelle
-					o le categorie e riprova. Vengono segnalate anche le cartelle dubbie (con foto e sottocartelle insieme, o
-					un prodotto fuori da una cartella di categoria).
+					{ testo(
+						__(
+							'<strong>A category name can exist only once</strong> in the whole tree. If the same category appears in two places (among the folders, or between the folders and the site, for example Magliette both inside Indumenti and inside Sport) the upload of those products <strong>is stopped and the problem is reported to you</strong>, without creating anything: fix the folders or the categories and try again. Doubtful folders are reported too (with photos and subfolders together, or a product outside a category folder).',
+							'push-contempt'
+						)
+					) }
 				</p>
 			</details>
 
 			<details style={ { maxWidth: '640px', margin: '16px 0' } }>
-				<summary style={ { cursor: 'pointer', fontWeight: 600 } }>Prodotti con varianti (colori, memoria, taglie)</summary>
+				<summary style={ { cursor: 'pointer', fontWeight: 600 } }>
+					{ __(
+						'Products with variations (colors, memory, sizes)',
+						'push-contempt'
+					) }
+				</summary>
 				<p>
-					Un prodotto <strong>variabile</strong> ha più varianti dello stesso articolo. Si creano sempre in
-					bozza, con <strong>un prezzo unico</strong> per tutte le varianti e <strong>senza scorte</strong>{ ' ' }
-					(prezzi e scorte per singola variante si cambiano poi da wp-admin).
+					{ testo(
+						__(
+							'A <strong>variable</strong> product has several variations of the same item. They are always created as drafts, with <strong>one price</strong> for all the variations and <strong>no stock</strong> (prices and stock for each single variation are changed later from wp-admin).',
+							'push-contempt'
+						)
+					) }
 				</p>
 				<p>
-					<strong>Modo preciso.</strong> Nel file di testo del prodotto scrivi una riga sola con gli attributi
-					separati da <code>|</code> e i valori separati da virgola:
+					{ testo(
+						__(
+							"<strong>Precise way.</strong> In the product's text file write a single line with the attributes separated by <code>|</code> and the values separated by commas:",
+							'push-contempt'
+						)
+					) }
 				</p>
-				<pre style={ { background: '#f0f0f1', padding: '8px', whiteSpace: 'pre-wrap' } }>
+				<pre
+					style={ {
+						background: '#f0f0f1',
+						padding: '8px',
+						whiteSpace: 'pre-wrap',
+					} }
+				>
 					varianti: Colore: Nero, Bianco | Memoria: 256 GB, 512 GB
 				</pre>
 				<p>
-					Le varianti sono tutte le combinazioni (qui 4). Valori e nomi non possono contenere <code>|</code> o
-					virgole; al massimo 4 attributi e 50 varianti.
+					{ testo(
+						__(
+							'The variations are all the combinations (here 4). Values and names cannot contain <code>|</code> or commas; at most 4 attributes and 50 variations.',
+							'push-contempt'
+						)
+					) }
 				</p>
 				<p>
-					<strong>Modo automatico.</strong> Senza quella riga l'assistente prova a ricavare le varianti dal testo
-					libero. È più comodo ma può sbagliare: leggere male un valore, inventarne uno, scambiare una
-					descrizione per una variante. Per questo prima di creare deve mostrarti l'
-					<strong>anteprima</strong> (le varianti che nascerebbero) e aspettare il tuo ok. Controllala sempre.
+					{ testo(
+						__(
+							'<strong>Automatic way.</strong> Without that line the assistant tries to work out the variations from the free text. It is more convenient but it can make mistakes: misread a value, invent one, take a description for a variation. That is why before creating it must show you the <strong>preview</strong> (the variations that would be created) and wait for your ok. Always check it.',
+							'push-contempt'
+						)
+					) }
 				</p>
 			</details>
 

@@ -125,7 +125,7 @@ class CategorieControllerTest extends RestTestCase {
 
 		$dati = $this->sposta( $b, $a )->get_data();
 		$this->assertSame( array( 'B > Figlia' ), $dati['sottocategorie'] );
-		$this->assertStringContainsString( 'sottocategorie', implode( ' ', $dati['avvisi'] ) );
+		$this->assertStringContainsString( 'subcategories', implode( ' ', $dati['avvisi'] ) );
 
 		$this->sposta( $b, $a, false, $dati['codice_conferma'] );
 		$this->assertSame( $b, get_term( $figlia, 'product_cat' )->parent, 'La figlia resta sotto B.' );
@@ -157,7 +157,7 @@ class CategorieControllerTest extends RestTestCase {
 
 		$avvisi = implode( ' ', $this->sposta( $b, $a )->get_data()['avvisi'] );
 
-		$this->assertStringContainsString( 'indirizzi dei prodotti', $avvisi );
+		$this->assertStringContainsString( 'product addresses', $avvisi );
 		delete_option( 'woocommerce_permalinks' );
 	}
 

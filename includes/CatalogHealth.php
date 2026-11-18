@@ -27,20 +27,21 @@ class CatalogHealth {
 		$problemi = array();
 
 		if ( empty( $dati['ha_immagine'] ) ) {
-			$problemi[] = 'Nessuna immagine in evidenza';
+			$problemi[] = __( 'No featured image', 'push-contempt' );
 		}
 
 		if ( 0 === (int) $dati['numero_categorie'] ) {
-			$problemi[] = 'Nessuna categoria';
+			$problemi[] = __( 'No category', 'push-contempt' );
 		}
 
 		if ( empty( $dati['prezzo_dai_figli'] ) && ! self::prezzo_valido( $dati['prezzo_regolare'] ?? null ) ) {
-			$problemi[] = 'Prezzo mancante, zero o non valido';
+			$problemi[] = __( 'Missing, zero or invalid price', 'push-contempt' );
 		}
 
 		$testo = trim( (string) preg_replace( '/<[^>]+>/', '', (string) ( $dati['descrizione'] ?? '' ) ) );
 		if ( strlen( $testo ) < $soglia_descrizione ) {
-			$problemi[] = "Descrizione troppo corta (meno di {$soglia_descrizione} caratteri)";
+			/* translators: %d: minimum number of characters. */
+			$problemi[] = sprintf( __( 'Description too short (fewer than %d characters)', 'push-contempt' ), $soglia_descrizione );
 		}
 
 		return $problemi;

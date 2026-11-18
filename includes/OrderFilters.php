@@ -43,7 +43,8 @@ class OrderFilters {
 			}
 			if ( ! in_array( $stato, $validi, true ) ) {
 				throw new InvalidArgumentException(
-					sprintf( 'Stato ordine sconosciuto "%s". Validi: %s.', $stato, implode( ', ', $validi ) )
+					/* translators: 1: the status given, 2: the valid statuses. */
+					sprintf( __( 'Unknown order status "%1$s". Valid ones: %2$s.', 'push-contempt' ), $stato, implode( ', ', $validi ) )
 				);
 			}
 			$richiesti[ $stato ] = $stato;
@@ -67,7 +68,8 @@ class OrderFilters {
 		$testo = trim( $testo );
 		if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}([T ]\d{2}:\d{2}(:\d{2})?)?(Z|[+-]\d{2}:?\d{2})?$/', $testo ) ) {
 			throw new InvalidArgumentException(
-				sprintf( 'Data non valida "%s": usa YYYY-MM-DD oppure YYYY-MM-DDTHH:MM.', $testo )
+				/* translators: %s: the date given. */
+				sprintf( __( 'Invalid date "%s": use YYYY-MM-DD or YYYY-MM-DDTHH:MM.', 'push-contempt' ), $testo )
 			);
 		}
 
@@ -102,7 +104,8 @@ class OrderFilters {
 			'piu_vecchi_di_ore' => $piu_vecchi_di_ore,
 		) as $nome => $ore ) {
 			if ( null !== $ore && $ore < 0 ) {
-				throw new InvalidArgumentException( sprintf( '%s non puo\' essere negativo.', $nome ) );
+				/* translators: %s: name of the parameter. */
+				throw new InvalidArgumentException( sprintf( __( '%s cannot be negative.', 'push-contempt' ), $nome ) );
 			}
 		}
 
@@ -125,7 +128,7 @@ class OrderFilters {
 		$fine   = $massimi ? min( $massimi ) : null;
 
 		if ( null !== $inizio && null !== $fine && $inizio > $fine ) {
-			throw new InvalidArgumentException( 'I filtri di data non lasciano nessun intervallo valido (inizio dopo la fine).' );
+			throw new InvalidArgumentException( __( 'The date filters leave no valid interval (start after the end).', 'push-contempt' ) );
 		}
 
 		return array( $inizio, $fine );

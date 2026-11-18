@@ -298,10 +298,10 @@ class BlogController {
 		$titolo    = sanitize_text_field( (string) $request->get_param( 'titolo' ) );
 		$contenuto = wp_kses_post( (string) $request->get_param( 'contenuto' ) );
 		if ( '' === $titolo ) {
-			return self::errore( 'push_contempt_titolo_mancante', 'Serve il titolo dell\'articolo.', 400 );
+			return self::errore( 'push_contempt_titolo_mancante', __( 'The article title is required.', 'push-contempt' ), 400 );
 		}
 		if ( 0 === TestoBlog::conta_parole( $contenuto ) ) {
-			return self::errore( 'push_contempt_contenuto_vuoto', 'Il testo dell\'articolo e\' vuoto.', 400 );
+			return self::errore( 'push_contempt_contenuto_vuoto', __( 'The article text is empty.', 'push-contempt' ), 400 );
 		}
 
 		if ( ! $request->get_param( 'consenti_duplicato' ) ) {
@@ -309,7 +309,8 @@ class BlogController {
 			if ( $doppione ) {
 				return self::errore(
 					'push_contempt_articolo_duplicato',
-					"Esiste gia' un articolo con questo titolo (id {$doppione->ID}, {$doppione->post_status}). Cambia titolo, modifica quello esistente o passa consenti_duplicato.",
+					/* translators: 1: ID of the existing article, 2: its status. */
+					sprintf( __( 'An article with this title already exists (ID %1$d, %2$s). Change the title, edit the existing one or pass consenti_duplicato.', 'push-contempt' ), $doppione->ID, $doppione->post_status ),
 					409,
 					array( 'articolo_id' => $doppione->ID )
 				);
@@ -368,7 +369,8 @@ class BlogController {
 		if ( ! in_array( $articolo->post_status, array( 'draft', 'pending' ), true ) ) {
 			return self::errore(
 				'push_contempt_articolo_non_in_bozza',
-				"L'articolo {$articolo->ID} e' {$articolo->post_status}, non in bozza: da qui si modificano solo le bozze. Per cambiarlo usa wp-admin.",
+				/* translators: 1: article ID, 2: article status. */
+				sprintf( __( 'Article %1$d is %2$s, not a draft: only drafts are edited from here. To change it use wp-admin.', 'push-contempt' ), $articolo->ID, $articolo->post_status ),
 				409
 			);
 		}
@@ -377,14 +379,14 @@ class BlogController {
 		if ( $request->has_param( 'titolo' ) ) {
 			$titolo = sanitize_text_field( (string) $request->get_param( 'titolo' ) );
 			if ( '' === $titolo ) {
-				return self::errore( 'push_contempt_titolo_mancante', 'Il titolo non puo\' essere vuoto.', 400 );
+				return self::errore( 'push_contempt_titolo_mancante', __( 'The title cannot be empty.', 'push-contempt' ), 400 );
 			}
 			$modifiche['post_title'] = $titolo;
 		}
 		if ( $request->has_param( 'contenuto' ) ) {
 			$contenuto = wp_kses_post( (string) $request->get_param( 'contenuto' ) );
 			if ( 0 === TestoBlog::conta_parole( $contenuto ) ) {
-				return self::errore( 'push_contempt_contenuto_vuoto', 'Il testo dell\'articolo non puo\' essere vuoto.', 400 );
+				return self::errore( 'push_contempt_contenuto_vuoto', __( 'The article text cannot be empty.', 'push-contempt' ), 400 );
 			}
 			$modifiche['post_content'] = $contenuto;
 		}
@@ -519,7 +521,8 @@ class BlogController {
 	private static function trova( int $id ) {
 		$articolo = get_post( $id );
 		if ( ! $articolo instanceof WP_Post || 'post' !== $articolo->post_type || in_array( $articolo->post_status, array( 'trash', 'auto-draft' ), true ) ) {
-			return self::errore( 'push_contempt_articolo_non_trovato', "Nessun articolo con id {$id}", 404 );
+			/* translators: %d: article ID. */
+			return self::errore( 'push_contempt_articolo_non_trovato', sprintf( __( 'No article with ID %d', 'push-contempt' ), $id ), 404 );
 		}
 		return $articolo;
 	}
@@ -551,11 +554,13 @@ class BlogController {
 	private static function verifica_riferimenti( WP_REST_Request $request ) {
 		$immagine = $request->get_param( 'immagine_evidenza_id' );
 		if ( $immagine && 'attachment' !== get_post_type( (int) $immagine ) ) {
-			return self::errore( 'push_contempt_immagine_non_trovata', "Nessuna immagine con id {$immagine} nella libreria media.", 400 );
+			/* translators: %d: attachment ID. */
+			return self::errore( 'push_contempt_immagine_non_trovata', sprintf( __( 'No image with ID %d in the media library.', 'push-contempt' ), $immagine ), 400 );
 		}
 		foreach ( (array) $request->get_param( 'prodotti_ids' ) as $prodotto_id ) {
 			if ( ! wc_get_product( (int) $prodotto_id ) ) {
-				return self::errore( 'push_contempt_prodotto_non_trovato', "Nessun prodotto con id {$prodotto_id}.", 400 );
+				/* translators: %d: product ID. */
+				return self::errore( 'push_contempt_prodotto_non_trovato', sprintf( __( 'No product with ID %d.', 'push-contempt' ), $prodotto_id ), 400 );
 			}
 		}
 		return true;

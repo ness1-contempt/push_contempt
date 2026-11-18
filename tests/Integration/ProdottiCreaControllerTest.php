@@ -165,7 +165,7 @@ class ProdottiCreaControllerTest extends RestTestCase {
 		$this->assertSame( array( 'Colore' => 'Nero', 'Memoria' => '256 GB' ), $dati['varianti'][0]['valori'] );
 		$this->assertSame( '702', $dati['varianti'][0]['prezzo'] );
 		$this->assertTrue( $dati['categoria_nuova'] );
-		$this->assertSame( 'non gestite', $dati['scorte'] );
+		$this->assertSame( 'not managed', $dati['scorte'] );
 		$this->assertSame( $prima, $this->conta_prodotti() );
 		$this->assertFalse( get_term_by( 'name', 'Categoria di prova', 'product_cat' ) );
 	}
@@ -279,7 +279,7 @@ class ProdottiCreaControllerTest extends RestTestCase {
 
 		remove_action( 'woocommerce_new_product_variation', $guasto );
 		$this->assertSame( 500, $risposta->get_status() );
-		$this->assertStringContainsString( 'non e\' stato creato niente', $risposta->get_data()['message'] );
+		$this->assertStringContainsString( 'nothing was created', $risposta->get_data()['message'] );
 		$this->assertSame( $prima, $this->conta_prodotti() );
 	}
 
@@ -363,8 +363,8 @@ class ProdottiCreaControllerTest extends RestTestCase {
 		$risposta = $this->crea( array( 'percorso_categoria' => array( 'Indumenti', 'Magliette' ) ) );
 
 		$this->assertSame( 409, $risposta->get_status() );
-		$this->assertStringContainsString( 'esiste gia\' come «Abbigliamento > Magliette»', $risposta->get_data()['message'] );
-		$this->assertStringContainsString( 'la cartella la vuole in «Indumenti > Magliette»', $risposta->get_data()['message'] );
+		$this->assertStringContainsString( 'already exists as «Abbigliamento > Magliette»', $risposta->get_data()['message'] );
+		$this->assertStringContainsString( 'the folder wants it in «Indumenti > Magliette»', $risposta->get_data()['message'] );
 		$this->assertSame( $prima_cat, $this->conta_categorie() ); // Nemmeno Indumenti e' stata creata.
 		$this->assertSame( $prima, $this->conta_prodotti() );
 	}
@@ -378,7 +378,7 @@ class ProdottiCreaControllerTest extends RestTestCase {
 		$risposta = $this->crea( array( 'percorso_categoria' => array( 'Magliette' ) ) );
 
 		$this->assertSame( 409, $risposta->get_status() );
-		$this->assertStringContainsString( 'Esistono 2 categorie chiamate «Magliette»', $risposta->get_data()['message'] );
+		$this->assertStringContainsString( 'There are 2 categories named «Magliette»', $risposta->get_data()['message'] );
 	}
 
 	public function test_l_anteprima_mostra_cosa_si_creerebbe_senza_creare_niente(): void {

@@ -80,7 +80,8 @@ class LinkProdottoController {
 		if ( ! $prodotto || $prodotto->is_type( 'variation' ) ) {
 			return new WP_Error(
 				'push_contempt_prodotto_non_trovato',
-				"Nessun prodotto con id {$prodotto_id}",
+				/* translators: %d: product ID. */
+				sprintf( __( 'No product with ID %d', 'push-contempt' ), $prodotto_id ),
 				array( 'status' => 404 )
 			);
 		}
@@ -186,7 +187,7 @@ class LinkProdottoController {
 	private static function errore_dom(): WP_Error {
 		return new WP_Error(
 			'push_contempt_dom_mancante',
-			"L'estensione PHP dom non e' attiva su questo hosting: non posso leggere i link.",
+			__( 'The PHP dom extension is not active on this hosting: I cannot read the links.', 'push-contempt' ),
 			array( 'status' => 501 )
 		);
 	}

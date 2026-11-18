@@ -1,4 +1,5 @@
 import apiFetch from '@wordpress/api-fetch';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { useState } from '@wordpress/element';
 
 /**
@@ -17,13 +18,16 @@ export default function useAzioniVersioni( azioni, onEseguita ) {
 
 	const esegui = ( azione, ids ) => {
 		const { path, dati, esitoOk, conferma, verbo } = azioni[ azione ];
-		const quanti = 1 === ids.length ? 'di questo prodotto' : `di ${ ids.length } prodotti`;
-		if ( ! window.confirm( conferma( quanti ) ) ) {
+		if ( ! window.confirm( conferma( ids.length ) ) ) {
 			return;
 		}
 		setInCorso( true );
 		setEsito( null );
-		apiFetch( { path: `/push-contempt/v1${ path }`, method: 'POST', data: { ids, ...dati } } )
+		apiFetch( {
+			path: `/push-contempt/v1${ path }`,
+			method: 'POST',
+			data: { ids, ...dati },
+		} )
 			.then( ( esiti ) => {
 				const valori = Object.values( esiti );
 				const fatti = valori.filter( ( e ) => esitoOk === e ).length;
@@ -31,12 +35,37 @@ export default function useAzioniVersioni( azioni, onEseguita ) {
 				setEsito( {
 					status: fatti + gia === ids.length ? 'success' : 'warning',
 					testo:
-						`${ verbo }: ${ fatti } su ${ ids.length }.` +
-						( gia ? ` ${ gia } già uguali, lasciati come sono.` : '' ),
+						sprintf(
+							/* translators: 1: what was done, 2: products where it was done, 3: products selected. */
+							__( '%1$s: %2$d out of %3$d.', 'push-contempt' ),
+							verbo,
+							fatti,
+							ids.length
+						) +
+						( gia
+							? ' ' +
+							  sprintf(
+									/* translators: %d: number of products already identical. */
+									_n(
+										'%d already the same, left as it is.',
+										'%d already the same, left as they are.',
+										gia,
+										'push-contempt'
+									),
+									gia
+							  )
+							: '' ),
 				} );
 				onEseguita();
 			} )
-			.catch( ( err ) => setEsito( { status: 'error', testo: err.message || 'Operazione non riuscita.' } ) )
+			.catch( ( err ) =>
+				setEsito( {
+					status: 'error',
+					testo:
+						err.message ||
+						__( 'Operation failed.', 'push-contempt' ),
+				} )
+			)
 			.finally( () => setInCorso( false ) );
 	};
 

@@ -3,3 +3,4 @@
 /build/
 *.log
 .phpunit.result.cache
+__pycache__/

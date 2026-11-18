@@ -88,13 +88,13 @@ class AnalisiVarianti {
 	 */
 	private static function prezzi( array $in_vendita ): array {
 		if ( ! $in_vendita ) {
-			return array( self::problema( 'nessuna_variante_in_vendita', self::ERRORE, 'Nessuna variante e\' pubblicata: il prodotto non ha prezzo ne\' dati di offerta.', array() ) );
+			return array( self::problema( 'nessuna_variante_in_vendita', self::ERRORE, __( 'No variation is published: the product has no price and no offer data.', 'push-contempt' ), array() ) );
 		}
 		$senza_prezzo = self::ids( $in_vendita, static fn( array $v ): bool => '' === trim( (string) $v['prezzo'] ) );
 		if ( ! $senza_prezzo ) {
 			return array();
 		}
-		return array( self::problema( 'variante_senza_prezzo', self::ERRORE, 'Varianti pubblicate senza prezzo: non si possono acquistare e non entrano nell\'intervallo di prezzo.', $senza_prezzo ) );
+		return array( self::problema( 'variante_senza_prezzo', self::ERRORE, __( 'Published variations without a price: they cannot be bought and are left out of the price range.', 'push-contempt' ), $senza_prezzo ) );
 	}
 
 	/**
@@ -112,7 +112,7 @@ class AnalisiVarianti {
 			}
 		);
 		if ( $qualsiasi ) {
-			$problemi[] = self::problema( 'variante_qualsiasi', self::AVVISO, 'Varianti con un attributo su "qualsiasi": la combinazione e\' ambigua e non si puo\' descrivere come offerta precisa nei dati strutturati.', $qualsiasi );
+			$problemi[] = self::problema( 'variante_qualsiasi', self::AVVISO, __( 'Variations with an attribute set to "any": the combination is ambiguous and cannot be described as a precise offer in the structured data.', 'push-contempt' ), $qualsiasi );
 		}
 
 		$viste    = array();
@@ -127,7 +127,7 @@ class AnalisiVarianti {
 			}
 		}
 		if ( $doppioni ) {
-			$problemi[] = self::problema( 'combinazione_duplicata', self::ERRORE, 'Piu\' varianti pubblicate hanno la stessa combinazione di attributi: il cliente non le distingue e le offerte si sovrappongono.', array_values( $doppioni ) );
+			$problemi[] = self::problema( 'combinazione_duplicata', self::ERRORE, __( 'Several published variations have the same combination of attributes: the customer cannot tell them apart and the offers overlap.', 'push-contempt' ), array_values( $doppioni ) );
 		}
 
 		return $problemi;
@@ -148,7 +148,8 @@ class AnalisiVarianti {
 		if ( ! $nascosti ) {
 			return array();
 		}
-		return array( self::problema( 'attributo_nascosto', self::AVVISO, 'Attributi non mostrati nella scheda prodotto (' . implode( ', ', $nascosti ) . '): i loro valori restano fuori dal testo della pagina.', array() ) );
+		/* translators: %s: names of the hidden attributes. */
+		return array( self::problema( 'attributo_nascosto', self::AVVISO, sprintf( __( 'Attributes not shown on the product page (%s): their values stay out of the page text.', 'push-contempt' ), implode( ', ', $nascosti ) ), array() ) );
 	}
 
 	/**
@@ -159,13 +160,15 @@ class AnalisiVarianti {
 	private static function titolo_e_parola_chiave( array $padre ): array {
 		$problemi = array();
 		$campi    = array(
-			'titolo_seo_con_una_variante'    => array( self::AVVISO, 'titolo_seo', 'Il titolo SEO cita solo una variante' ),
-			'parola_chiave_con_una_variante' => array( self::SUGGERIMENTO, 'parola_chiave', 'La parola chiave focus cita solo una variante' ),
+			/* translators: %s: the variation values the SEO title names. */
+			'titolo_seo_con_una_variante'    => array( self::AVVISO, 'titolo_seo', __( 'The SEO title names only one variation (%s): there is a single page for all the variations, that text would make it look like only that one.', 'push-contempt' ) ),
+			/* translators: %s: the variation values the focus keyword names. */
+			'parola_chiave_con_una_variante' => array( self::SUGGERIMENTO, 'parola_chiave', __( 'The focus keyword names only one variation (%s): there is a single page for all the variations, that text would make it look like only that one.', 'push-contempt' ) ),
 		);
-		foreach ( $campi as $codice => list( $gravita, $campo, $inizio ) ) {
+		foreach ( $campi as $codice => list( $gravita, $campo, $messaggio ) ) {
 			$citati = self::valori_citati( (string) ( $padre[ $campo ] ?? '' ), $padre['attributi'] );
 			if ( $citati ) {
-				$problemi[] = self::problema( $codice, $gravita, $inizio . ' (' . implode( ', ', $citati ) . '): la pagina e\' una sola per tutte le varianti, quel testo la farebbe sembrare solo quella.', array() );
+				$problemi[] = self::problema( $codice, $gravita, sprintf( $messaggio, implode( ', ', $citati ) ), array() );
 			}
 		}
 		return $problemi;
@@ -189,7 +192,8 @@ class AnalisiVarianti {
 		if ( ! $mancano ) {
 			return array();
 		}
-		return array( self::problema( 'valori_non_nel_testo', self::SUGGERIMENTO, 'Valori che nel testo della pagina non compaiono (' . implode( '; ', $mancano ) . '): chi cerca "' . self::esempio( $mancano ) . '" non trova parole corrispondenti.', array() ) );
+		/* translators: 1: the missing values, 2: an example of a missing value. */
+		return array( self::problema( 'valori_non_nel_testo', self::SUGGERIMENTO, sprintf( __( 'Values that do not appear in the page text (%1$s): people searching for "%2$s" find no matching words.', 'push-contempt' ), implode( '; ', $mancano ), self::esempio( $mancano ) ), array() ) );
 	}
 
 	/**
@@ -206,9 +210,9 @@ class AnalisiVarianti {
 			return array();
 		}
 		if ( count( $senza ) === count( $in_vendita ) ) {
-			return array( self::problema( 'varianti_senza_immagine_propria', self::SUGGERIMENTO, 'Nessuna variante ha un\'immagine propria: tutte mostrano quella del prodotto, anche dove il colore o il modello cambia.', $senza ) );
+			return array( self::problema( 'varianti_senza_immagine_propria', self::SUGGERIMENTO, __( 'No variation has its own image: they all show the product one, even where the color or model changes.', 'push-contempt' ), $senza ) );
 		}
-		return array( self::problema( 'varianti_senza_immagine_propria', self::AVVISO, 'Alcune varianti hanno un\'immagine propria e altre no: chi le sceglie vede quella del padre.', $senza ) );
+		return array( self::problema( 'varianti_senza_immagine_propria', self::AVVISO, __( 'Some variations have their own image and others do not: whoever chooses them sees the parent one.', 'push-contempt' ), $senza ) );
 	}
 
 	/**
@@ -221,7 +225,7 @@ class AnalisiVarianti {
 		if ( ! $senza ) {
 			return array();
 		}
-		return array( self::problema( 'varianti_senza_sku', self::SUGGERIMENTO, 'Varianti senza SKU: nei dati strutturati e nei feed non hanno un codice che le identifichi.', $senza ) );
+		return array( self::problema( 'varianti_senza_sku', self::SUGGERIMENTO, __( 'Variations without an SKU: in the structured data and in feeds they have no code to identify them.', 'push-contempt' ), $senza ) );
 	}
 
 	/**

@@ -1,6 +1,7 @@
 import apiFetch from '@wordpress/api-fetch';
 import { Button, Notice } from '@wordpress/components';
-import { useState } from '@wordpress/element';
+import { createInterpolateElement, useState } from '@wordpress/element';
+import { __ } from '@wordpress/i18n';
 import MessaggioProntoAI from './MessaggioProntoAI';
 
 /**
@@ -20,7 +21,12 @@ export default function ImpostazioniTab() {
 		setErrore( null );
 		apiFetch( { path: '/push-contempt/v1/credenziali', method: 'POST' } )
 			.then( setCredenziali )
-			.catch( ( err ) => setErrore( err.message || 'Errore nella generazione.' ) )
+			.catch( ( err ) =>
+				setErrore(
+					err.message ||
+						__( 'Error while generating.', 'push-contempt' )
+				)
+			)
 			.finally( () => setCaricamento( false ) );
 	};
 
@@ -30,19 +36,34 @@ export default function ImpostazioniTab() {
 
 	return (
 		<div style={ { marginTop: '16px' } }>
-			<p style={ { maxWidth: '780px', marginBottom: '16px', color: '#50575e' } }>
-				Genera le credenziali per collegare il tuo assistente AI (Claude Code, Cursor, Windsurf e simili) a
-				questo sito dopo aver installato push_contempt_mcp. Una volta cliccato il bottone "Genera credenziali"
-				le vecchie smettono di funzionare, quindi copiale e incollale nel file <code>.env</code> che si trova
-				nella cartella push_contempt_mcp sostituendo i vecchi campi con i nuovi generati.
+			<p
+				style={ {
+					maxWidth: '780px',
+					marginBottom: '16px',
+					color: '#50575e',
+				} }
+			>
+				{ createInterpolateElement(
+					__(
+						'Generate the credentials to connect your AI assistant (Claude Code, Cursor, Windsurf and the like) to this site after installing push_contempt_mcp. Once you click the "Generate credentials" button the old ones stop working, so copy them and paste them into the <code>.env</code> file in the push_contempt_mcp folder, replacing the old fields with the newly generated ones.',
+						'push-contempt'
+					),
+					{ code: <code /> }
+				) }
 			</p>
 
 			<Button variant="primary" onClick={ genera } isBusy={ caricamento }>
-				{ credenziali ? 'Rigenera credenziali' : 'Genera credenziali' }
+				{ credenziali
+					? __( 'Regenerate credentials', 'push-contempt' )
+					: __( 'Generate credentials', 'push-contempt' ) }
 			</Button>
 
 			{ errore && (
-				<Notice status="error" isDismissible={ false } style={ { marginTop: '16px', maxWidth: '640px' } }>
+				<Notice
+					status="error"
+					isDismissible={ false }
+					style={ { marginTop: '16px', maxWidth: '640px' } }
+				>
 					{ errore }
 				</Notice>
 			) }
@@ -50,14 +71,19 @@ export default function ImpostazioniTab() {
 			{ credenziali && (
 				<div style={ { marginTop: '16px', maxWidth: '640px' } }>
 					<Notice status="warning" isDismissible={ false }>
-						Questa password è mostrata una sola volta: WordPress non la rimemorizza in chiaro. Copiala
-						subito.
+						{ __(
+							'This password is shown only once: WordPress does not store it again in clear text. Copy it now.',
+							'push-contempt'
+						) }
 					</Notice>
 					<div style={ { marginTop: '12px' } }>
 						<MessaggioProntoAI
 							testo={ testoEnv }
-							etichetta="Incolla in push_contempt_mcp/.env:"
-							etichettaBottone="Copia"
+							etichetta={ __(
+								'Paste into push_contempt_mcp/.env:',
+								'push-contempt'
+							) }
+							etichettaBottone={ __( 'Copy', 'push-contempt' ) }
 						/>
 					</div>
 				</div>

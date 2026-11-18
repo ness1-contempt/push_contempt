@@ -1,4 +1,5 @@
 import apiFetch from '@wordpress/api-fetch';
+import { __ } from '@wordpress/i18n';
 import { useEffect, useState } from '@wordpress/element';
 
 /**
@@ -24,7 +25,11 @@ export default function useRestFetch( pathFn ) {
 		setErrore( null );
 		apiFetch( { path: pathFn() } )
 			.then( setDati )
-			.catch( ( err ) => setErrore( err.message || 'Errore nel caricamento.' ) )
+			.catch( ( err ) =>
+				setErrore(
+					err.message || __( 'Error while loading.', 'push-contempt' )
+				)
+			)
 			.finally( () => setCaricamento( false ) );
 	};
 

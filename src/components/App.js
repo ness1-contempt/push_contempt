@@ -1,11 +1,11 @@
 import { TabPanel } from '@wordpress/components';
+import { __ } from '@wordpress/i18n';
 import { useState } from '@wordpress/element';
 import BlogTab from './BlogTab';
 import CaricaProdottiTab from './CaricaProdottiTab';
 import ContenutiTab from './ContenutiTab';
 import ImpostazioniTab from './ImpostazioniTab';
 import PanoramicaTab from './PanoramicaTab';
-import PlaceholderTab from './PlaceholderTab';
 import PrezziTab from './PrezziTab';
 import SaluteCatalogoTab from './SaluteCatalogoTab';
 import ScorteTab from './ScorteTab';
@@ -13,16 +13,19 @@ import SeoStatoTab from './SeoStatoTab';
 import VenditeTab from './VenditeTab';
 
 const TABS = [
-	{ name: 'panoramica', title: 'Panoramica' },
-	{ name: 'impostazioni', title: 'Impostazioni' },
-	{ name: 'carica-prodotti', title: 'Carica prodotti' },
-	{ name: 'seo', title: 'SEO' },
-	{ name: 'contenuti', title: 'Contenuti' },
-	{ name: 'blog', title: 'Blog' },
-	{ name: 'prezzi', title: 'Prezzi' },
-	{ name: 'scorte', title: 'Scorte' },
-	{ name: 'vendite', title: 'Vendite' },
-	{ name: 'salute-catalogo', title: 'Salute catalogo' },
+	{ name: 'panoramica', title: __( 'Overview', 'push-contempt' ) },
+	{ name: 'impostazioni', title: __( 'Settings', 'push-contempt' ) },
+	{
+		name: 'carica-prodotti',
+		title: __( 'Upload products', 'push-contempt' ),
+	},
+	{ name: 'seo', title: __( 'SEO', 'push-contempt' ) },
+	{ name: 'contenuti', title: __( 'Content', 'push-contempt' ) },
+	{ name: 'blog', title: __( 'Blog', 'push-contempt' ) },
+	{ name: 'prezzi', title: __( 'Prices', 'push-contempt' ) },
+	{ name: 'scorte', title: __( 'Stock', 'push-contempt' ) },
+	{ name: 'vendite', title: __( 'Sales', 'push-contempt' ) },
+	{ name: 'salute-catalogo', title: __( 'Catalog health', 'push-contempt' ) },
 ];
 
 // Tab che chiamano direttamente la REST API del plugin, sempre disponibili
@@ -48,8 +51,18 @@ export default function App() {
 
 	return (
 		<div className="push-contempt-app">
-			<TabPanel key={ tabAttiva } tabs={ TABS } initialTabName={ tabAttiva } onSelect={ setTabAttiva }>
-				{ ( tab ) => <Contenuto nomeTab={ tab.name } onNavigate={ setTabAttiva } /> }
+			<TabPanel
+				key={ tabAttiva }
+				tabs={ TABS }
+				initialTabName={ tabAttiva }
+				onSelect={ setTabAttiva }
+			>
+				{ ( tab ) => (
+					<Contenuto
+						nomeTab={ tab.name }
+						onNavigate={ setTabAttiva }
+					/>
+				) }
 			</TabPanel>
 		</div>
 	);
@@ -57,8 +70,5 @@ export default function App() {
 
 function Contenuto( { nomeTab, onNavigate } ) {
 	const Tab = CONTENUTI[ nomeTab ];
-	if ( Tab ) {
-		return <Tab onNavigate={ onNavigate } />;
-	}
-	return <PlaceholderTab messaggio="In arrivo." />;
+	return <Tab onNavigate={ onNavigate } />;
 }

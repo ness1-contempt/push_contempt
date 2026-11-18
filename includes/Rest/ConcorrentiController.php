@@ -89,7 +89,7 @@ class ConcorrentiController {
 		if ( null === $analisi ) {
 			return new WP_Error(
 				'push_contempt_analisi_non_valida',
-				'Riepilogo non utilizzabile: servono "sito" e almeno un\'area con punteggio da 0 a 9.',
+				__( 'Summary not usable: "sito" and at least one area with a score from 0 to 9 are required.', 'push-contempt' ),
 				array( 'status' => 400 )
 			);
 		}

@@ -253,7 +253,7 @@ class ProdottiController {
 			$varianti = VariantiProdotto::analizza( $request->get_param( 'attributi' ) );
 			$errori   = $varianti['errori'];
 			if ( ! CatalogHealth::prezzo_valido( $prezzo ) ) {
-				$errori[] = 'Il prezzo unico delle varianti deve essere un numero maggiore di zero, con il punto come decimale.';
+				$errori[] = __( 'The single price of the variations must be a number greater than zero, with a dot as the decimal separator.', 'push-contempt' );
 			}
 			$errori = array_merge( $errori, self::nomi_attributi_in_conflitto( $varianti['attributi'] ) );
 			if ( array() !== $errori ) {
@@ -276,7 +276,7 @@ class ProdottiController {
 				return $piano;
 			}
 		} elseif ( '' === trim( (string) $request->get_param( 'categoria' ) ) ) {
-			return new WP_Error( 'push_contempt_categoria_mancante', 'Serve la categoria (o il percorso delle categorie).', array( 'status' => 400 ) );
+			return new WP_Error( 'push_contempt_categoria_mancante', __( 'The category (or the category path) is required.', 'push-contempt' ), array( 'status' => 400 ) );
 		}
 
 		if ( $request->get_param( 'solo_anteprima' ) ) {
@@ -326,7 +326,8 @@ class ProdottiController {
 				self::togli_categorie( $categorie_create );
 				return new WP_Error(
 					'push_contempt_creazione_varianti_fallita',
-					'Creazione delle varianti non riuscita, non e\' stato creato niente: ' . $errore->getMessage(),
+					/* translators: %s: error message. */
+					sprintf( __( 'Creating the variations failed, nothing was created: %s', 'push-contempt' ), $errore->getMessage() ),
 					array( 'status' => 500 )
 				);
 			}
@@ -536,7 +537,7 @@ class ProdottiController {
 
 		$esito['attributi']       = $varianti['attributi'];
 		$esito['numero_varianti'] = count( $varianti['combinazioni'] );
-		$esito['scorte']          = 'non gestite';
+		$esito['scorte']          = __( 'not managed', 'push-contempt' );
 		$esito['varianti']        = array_map(
 			static function ( array $valori ) use ( $prezzo ): array {
 				return array(
@@ -563,9 +564,11 @@ class ProdottiController {
 		foreach ( $attributi as $attributo ) {
 			$slug = sanitize_title( $attributo['nome'] );
 			if ( '' === $slug ) {
-				$errori[] = "Il nome dell'attributo «{$attributo['nome']}» non contiene lettere o numeri.";
+				/* translators: %s: attribute name. */
+				$errori[] = sprintf( __( 'The name of the attribute «%s» contains no letters or numbers.', 'push-contempt' ), $attributo['nome'] );
 			} elseif ( isset( $visti[ $slug ] ) ) {
-				$errori[] = "Gli attributi «{$visti[ $slug ]}» e «{$attributo['nome']}» hanno lo stesso identificativo ({$slug}).";
+				/* translators: 1: first attribute name, 2: second attribute name, 3: the shared identifier. */
+				$errori[] = sprintf( __( 'The attributes «%1$s» and «%2$s» have the same identifier (%3$s).', 'push-contempt' ), $visti[ $slug ], $attributo['nome'], $slug );
 			}
 			$visti[ $slug ] = $attributo['nome'];
 		}

@@ -61,15 +61,15 @@ class PercorsoCategorieTest extends TestCase {
 		);
 
 		$this->assertCount( 1, $esito['errori'] );
-		$this->assertStringContainsString( 'esiste gia\' come «Abbigliamento > Magliette»', $esito['errori'][0] );
-		$this->assertStringContainsString( 'la cartella la vuole in «Indumenti > Magliette»', $esito['errori'][0] );
+		$this->assertStringContainsString( 'already exists as «Abbigliamento > Magliette»', $esito['errori'][0] );
+		$this->assertStringContainsString( 'the folder wants it in «Indumenti > Magliette»', $esito['errori'][0] );
 		$this->assertSame( 'conflitto', $esito['livelli'][1]['stato'] );
 	}
 
 	public function test_una_categoria_che_esiste_in_radice_ma_la_cartella_vuole_dentro_un_altra_e_un_conflitto(): void {
 		$esito = PercorsoCategorie::risolvi( array( 'Indumenti', 'Magliette' ), array( $this->c( 1, 'Indumenti' ), $this->c( 2, 'Magliette' ) ) );
 
-		$this->assertStringContainsString( 'esiste gia\' come «Magliette»', $esito['errori'][0] );
+		$this->assertStringContainsString( 'already exists as «Magliette»', $esito['errori'][0] );
 	}
 
 	public function test_una_madre_da_creare_con_un_figlio_gia_esistente_altrove_e_un_conflitto(): void {
@@ -86,7 +86,7 @@ class PercorsoCategorieTest extends TestCase {
 			array( $this->c( 1, 'Magliette' ), $this->c( 2, 'Abbigliamento' ), $this->c( 3, 'magliette', 2 ) )
 		);
 
-		$this->assertStringContainsString( 'Esistono 2 categorie chiamate «Magliette»', $esito['errori'][0] );
+		$this->assertStringContainsString( 'There are 2 categories named «Magliette»', $esito['errori'][0] );
 		$this->assertStringContainsString( 'Abbigliamento > magliette', $esito['errori'][0] );
 		$this->assertSame( 'conflitto', $esito['livelli'][0]['stato'] );
 	}
@@ -98,7 +98,7 @@ class PercorsoCategorieTest extends TestCase {
 			$this->assertNotSame( array(), PercorsoCategorie::pulisci( $caso )['errori'] );
 		}
 		$this->assertCount( 2, PercorsoCategorie::pulisci( array( 'A', ' ', 'a' ) )['errori'] ); // Vuoto e doppio.
-		$this->assertStringContainsString( 'Troppi livelli', PercorsoCategorie::pulisci( array( 'a', 'b', 'c', 'd', 'e', 'f' ) )['errori'][0] );
+		$this->assertStringContainsString( 'Too many category levels', PercorsoCategorie::pulisci( array( 'a', 'b', 'c', 'd', 'e', 'f' ) )['errori'][0] );
 	}
 
 	public function test_lo_stesso_nome_in_due_punti_delle_cartelle_si_segnala(): void {

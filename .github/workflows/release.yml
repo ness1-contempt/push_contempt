@@ -36,7 +36,7 @@ jobs:
       - name: Prepara la cartella del plugin
         run: |
           mkdir -p dist/push_contempt
-          cp -r push-contempt.php includes build vendor LICENSE README.md dist/push_contempt/
+          cp -r push-contempt.php includes build languages vendor LICENSE README.md dist/push_contempt/
 
       - name: Crea lo zip
         run: |

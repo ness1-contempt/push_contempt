@@ -32,7 +32,7 @@ class SaluteCatalogoControllerTest extends RestTestCase {
 		$prodotto->set_status( 'publish' );
 		$id = $prodotto->save();
 
-		$this->assertContains( 'Prezzo mancante, zero o non valido', $this->problemi_di( $id ) );
+		$this->assertContains( 'Missing, zero or invalid price', $this->problemi_di( $id ) );
 	}
 
 	public function test_un_raggruppato_non_e_segnalato_per_il_prezzo(): void {
@@ -43,7 +43,7 @@ class SaluteCatalogoControllerTest extends RestTestCase {
 		$gruppo->set_children( array( $figlio ) );
 		$id = $gruppo->save();
 
-		$this->assertNotContains( 'Prezzo mancante, zero o non valido', $this->problemi_di( $id ) );
+		$this->assertNotContains( 'Missing, zero or invalid price', $this->problemi_di( $id ) );
 	}
 
 	public function test_un_variabile_non_e_segnalato_per_il_prezzo_e_le_righe_hanno_tipo_e_prezzo(): void {
@@ -60,7 +60,7 @@ class SaluteCatalogoControllerTest extends RestTestCase {
 		}
 
 		$this->assertNotNull( $riga ); // Senza immagine e categoria compare comunque.
-		$this->assertNotContains( 'Prezzo mancante, zero o non valido', $riga['problemi'] );
+		$this->assertNotContains( 'Missing, zero or invalid price', $riga['problemi'] );
 		$this->assertSame( 'variable', $riga['tipo'] );
 		$this->assertArrayHasKey( 'prezzo_min', $riga );
 	}
