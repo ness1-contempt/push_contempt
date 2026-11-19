@@ -60,6 +60,7 @@ add_action(
 		\PushContempt\Rest\OrdiniController::register();
 		\PushContempt\Rest\BlogController::register();
 		\PushContempt\Rest\CacheController::register();
+		\PushContempt\Rest\CatalogoController::register();
 	}
 );
 
