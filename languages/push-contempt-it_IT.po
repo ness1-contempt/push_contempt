@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Push Contempt\n"
 "Report-Msgid-Bugs-To: https://github.com/ness1-contempt/push_contempt/issues\n"
-"POT-Creation-Date: 2026-11-18T14:56:37+00:00\n"
+"POT-Creation-Date: 2026-11-19T10:14:39+00:00\n"
 "PO-Revision-Date: 2026-11-18 14:15+0000\n"
 "Last-Translator: push_contempt\n"
 "Language-Team: Italiano\n"
@@ -106,6 +106,74 @@ msgstr "Prezzo mancante, zero o non valido"
 #, php-format
 msgid "Description too short (fewer than %d characters)"
 msgstr "Descrizione troppo corta (meno di %d caratteri)"
+
+#: includes/ImmagineCategoria.php:46
+msgid "Removing the image cannot be combined with a new image or a new ALT text: do one thing at a time."
+msgstr "Togliere l'immagine non si può combinare con una nuova immagine o un nuovo testo ALT: una cosa alla volta."
+
+#: includes/ImmagineCategoria.php:49
+msgid "Nothing to do: give an image (allegato_id), a new ALT text (alt) or ask to remove the image (rimuovi)."
+msgstr "Non c'è niente da fare: indica un'immagine (allegato_id), un nuovo testo ALT (alt) oppure chiedi di togliere l'immagine (rimuovi)."
+
+#: includes/ImmagineCategoria.php:54
+msgid "The category has no image to remove."
+msgstr "La categoria non ha un'immagine da togliere."
+
+#: includes/ImmagineCategoria.php:64
+msgid "The category has no image: give an image (allegato_id) first."
+msgstr "La categoria non ha un'immagine: indica prima un'immagine (allegato_id)."
+
+#: includes/ImmagineCategoria.php:67
+msgid "The image already has this ALT text: nothing to change."
+msgstr "L'immagine ha già questo testo ALT: non c'è niente da cambiare."
+
+#. translators: %d: attachment ID.
+#: includes/ImmagineCategoria.php:77
+#, php-format
+msgid "No file with ID %d in the media library."
+msgstr "Nessun file con id %d nella libreria media."
+
+#. translators: %d: attachment ID.
+#: includes/ImmagineCategoria.php:81
+#, php-format
+msgid "The file %d in the media library is not an image."
+msgstr "Il file %d della libreria media non è un'immagine."
+
+#: includes/ImmagineCategoria.php:84
+msgid "The category already has this image: nothing to change."
+msgstr "La categoria ha già questa immagine: non c'è niente da cambiare."
+
+#: includes/ImmagineCategoria.php:116
+msgid "The image has no ALT text: write one (it describes the image to search engines and to screen readers)."
+msgstr "L'immagine non ha il testo ALT: scrivilo (descrive l'immagine ai motori di ricerca e a chi usa uno screen reader)."
+
+#. translators: %d: recommended maximum number of characters.
+#: includes/ImmagineCategoria.php:120
+#, php-format
+msgid "The ALT text is longer than %d characters: shorter is better."
+msgstr "Il testo ALT supera i %d caratteri: meglio più corto."
+
+#. translators: %d: number of other categories.
+#: includes/ImmagineCategoria.php:125
+#, php-format
+msgid "This image is also used by %d other categories: the ALT text belongs to the image, so it changes there too."
+msgstr "Questa immagine è usata anche da altre %d categorie: il testo ALT appartiene all'immagine, quindi cambia anche lì."
+
+#: includes/ImmagineCategoria.php:128
+msgid "The ALT text belongs to the image: it changes everywhere the same image is used."
+msgstr "Il testo ALT appartiene all'immagine: cambia ovunque la stessa immagine è usata."
+
+#. translators: %d: attachment ID.
+#: includes/ImmagineCategoria.php:132
+#, php-format
+msgid "The previous image (%d) stays in the media library: to go back, set it again."
+msgstr "L'immagine precedente (%d) resta nella libreria media: per tornare indietro, impostala di nuovo."
+
+#. translators: %d: attachment ID.
+#: includes/ImmagineCategoria.php:136
+#, php-format
+msgid "The image (%d) stays in the media library: to go back, set it again."
+msgstr "L'immagine (%d) resta nella libreria media: per tornare indietro, impostala di nuovo."
 
 #: includes/NuovaCategoria.php:30
 msgid "The category name is empty."
@@ -291,6 +359,13 @@ msgstr "L'indirizzo della categoria cambia da %1$s a %2$s. Il vecchio indirizzo 
 msgid "The product addresses include the category: the addresses of %d products will change too."
 msgstr "Gli indirizzi dei prodotti includono la categoria: cambieranno anche quelli di %d prodotti."
 
+#. translators: %d: category ID.
+#: includes/Rest/CategorieImmaginiController.php:181
+#: includes/SpostamentoCategoria.php:33
+#, php-format
+msgid "No category with ID %d."
+msgstr "Nessuna categoria con id %d."
+
 #: includes/Rest/ConcorrentiController.php:92
 msgid "Summary not usable: \"sito\" and at least one area with a score from 0 to 9 are required."
 msgstr "Riepilogo non utilizzabile: servono \"sito\" e almeno un'area con punteggio da 0 a 9."
@@ -394,12 +469,6 @@ msgstr "\"%1$s\" e' dato sia alla variante %2$d sia alla %3$d"
 #, php-format
 msgid "\"%1$s\" already belongs to product %2$d"
 msgstr "\"%1$s\" e' gia' del prodotto %2$d"
-
-#. translators: %d: category ID.
-#: includes/SpostamentoCategoria.php:33
-#, php-format
-msgid "No category with ID %d."
-msgstr "Nessuna categoria con id %d."
 
 #. translators: %d: category ID.
 #: includes/SpostamentoCategoria.php:37

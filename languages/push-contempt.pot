@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Push Contempt 0.1.21\n"
+"Project-Id-Version: Push Contempt 2.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/ness1-contempt/push_contempt/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-18T14:56:37+00:00\n"
+"POT-Creation-Date: 2026-11-19T10:14:56+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: push-contempt\n"
@@ -107,6 +107,74 @@ msgstr ""
 #: includes/CatalogHealth.php:44
 #, php-format
 msgid "Description too short (fewer than %d characters)"
+msgstr ""
+
+#: includes/ImmagineCategoria.php:46
+msgid "Removing the image cannot be combined with a new image or a new ALT text: do one thing at a time."
+msgstr ""
+
+#: includes/ImmagineCategoria.php:49
+msgid "Nothing to do: give an image (allegato_id), a new ALT text (alt) or ask to remove the image (rimuovi)."
+msgstr ""
+
+#: includes/ImmagineCategoria.php:54
+msgid "The category has no image to remove."
+msgstr ""
+
+#: includes/ImmagineCategoria.php:64
+msgid "The category has no image: give an image (allegato_id) first."
+msgstr ""
+
+#: includes/ImmagineCategoria.php:67
+msgid "The image already has this ALT text: nothing to change."
+msgstr ""
+
+#. translators: %d: attachment ID.
+#: includes/ImmagineCategoria.php:77
+#, php-format
+msgid "No file with ID %d in the media library."
+msgstr ""
+
+#. translators: %d: attachment ID.
+#: includes/ImmagineCategoria.php:81
+#, php-format
+msgid "The file %d in the media library is not an image."
+msgstr ""
+
+#: includes/ImmagineCategoria.php:84
+msgid "The category already has this image: nothing to change."
+msgstr ""
+
+#: includes/ImmagineCategoria.php:116
+msgid "The image has no ALT text: write one (it describes the image to search engines and to screen readers)."
+msgstr ""
+
+#. translators: %d: recommended maximum number of characters.
+#: includes/ImmagineCategoria.php:120
+#, php-format
+msgid "The ALT text is longer than %d characters: shorter is better."
+msgstr ""
+
+#. translators: %d: number of other categories.
+#: includes/ImmagineCategoria.php:125
+#, php-format
+msgid "This image is also used by %d other categories: the ALT text belongs to the image, so it changes there too."
+msgstr ""
+
+#: includes/ImmagineCategoria.php:128
+msgid "The ALT text belongs to the image: it changes everywhere the same image is used."
+msgstr ""
+
+#. translators: %d: attachment ID.
+#: includes/ImmagineCategoria.php:132
+#, php-format
+msgid "The previous image (%d) stays in the media library: to go back, set it again."
+msgstr ""
+
+#. translators: %d: attachment ID.
+#: includes/ImmagineCategoria.php:136
+#, php-format
+msgid "The image (%d) stays in the media library: to go back, set it again."
 msgstr ""
 
 #: includes/NuovaCategoria.php:30
@@ -294,6 +362,13 @@ msgstr ""
 msgid "The product addresses include the category: the addresses of %d products will change too."
 msgstr ""
 
+#. translators: %d: category ID.
+#: includes/Rest/CategorieImmaginiController.php:181
+#: includes/SpostamentoCategoria.php:33
+#, php-format
+msgid "No category with ID %d."
+msgstr ""
+
 #: includes/Rest/ConcorrentiController.php:92
 msgid "Summary not usable: \"sito\" and at least one area with a score from 0 to 9 are required."
 msgstr ""
@@ -396,12 +471,6 @@ msgstr ""
 #: includes/Rest/SeoVariantiController.php:360
 #, php-format
 msgid "\"%1$s\" already belongs to product %2$d"
-msgstr ""
-
-#. translators: %d: category ID.
-#: includes/SpostamentoCategoria.php:33
-#, php-format
-msgid "No category with ID %d."
 msgstr ""
 
 #. translators: %d: category ID.

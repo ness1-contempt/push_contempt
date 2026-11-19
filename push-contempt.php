@@ -56,6 +56,7 @@ add_action(
 		\PushContempt\Rest\ProdottiController::register();
 		\PushContempt\Rest\PubblicaProdottiController::register();
 		\PushContempt\Rest\CategorieController::register();
+		\PushContempt\Rest\CategorieImmaginiController::register();
 		\PushContempt\Rest\OrdiniController::register();
 		\PushContempt\Rest\BlogController::register();
 		\PushContempt\Rest\CacheController::register();

@@ -107,7 +107,7 @@ class CategorieController {
 	 *
 	 * @return array[]
 	 */
-	private static function categorie(): array {
+	public static function categorie(): array {
 		$termini = get_terms(
 			array(
 				'taxonomy'   => 'product_cat',
