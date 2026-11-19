@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Push Contempt
  * Description:       WooCommerce tools: stock, bulk prices, sales report, catalog health, SEO, product upload (with an AI assistant via MCP).
- * Version:           2.2.0
+ * Version:           2.3.0
  * Requires at least: 6.4
  * Requires PHP:      8.0
  * Author:            ness1-contempt
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Niente accesso diretto al file.
 }
 
-define( 'PUSH_CONTEMPT_VERSION', '2.2.0' );
+define( 'PUSH_CONTEMPT_VERSION', '2.3.0' );
 define( 'PUSH_CONTEMPT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PUSH_CONTEMPT_URL', plugin_dir_url( __FILE__ ) );
 

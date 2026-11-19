@@ -239,6 +239,8 @@ Redis vera. In CI è il job `integration`; le versioni di WordPress e WooCommerc
 | `/ordini` | GET | elenco ordini per stato (nativi WooCommerce) e finestra temporale, senza dati personali |
 | `/ordini/<id>` | GET | dettaglio di un ordine, con dati del cliente |
 | `/salute-catalogo` | GET | prodotti pubblicati ma incompleti |
+| `/catalogo/riepilogo` | GET | sola lettura: prodotti per stato, numero e peso totale delle immagini (per l'export del catalogo in locale del server MCP) |
+| `/catalogo/esporta` | GET | sola lettura: tutti i prodotti (bozze e privati inclusi, cestino escluso) a pagine con cursore (`dopo_id`, `quanti` fino a 100, `max_px`, `solo_id`): categorie con percorso (la principale per prima), descrizioni, prezzi, scorte, SEO Yoast, attributi, varianti e immagini con URL e ALT |
 | `/prezzi/calcola` | GET | anteprima aggiornamento prezzi per categoria |
 | `/prezzi/applica` | POST | applica l'aggiornamento prezzi approvato |
 | `/seo/stato` | GET | vista d'insieme SEO su tutto il catalogo |

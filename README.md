@@ -240,6 +240,8 @@ Route names and parameters are Italian, like the MCP server's tools. Messages fo
 | `/ordini` | GET | list of orders by status (native WooCommerce) and time window, without personal data |
 | `/ordini/<id>` | GET | detail of an order, with customer data |
 | `/salute-catalogo` | GET | published but incomplete products |
+| `/catalogo/riepilogo` | GET | read-only: products per status, number and total size of the images (for the MCP server's local catalog export) |
+| `/catalogo/esporta` | GET | read-only: all products (drafts and private included, trash excluded) in pages with a cursor (`dopo_id`, `quanti` up to 100, `max_px`, `solo_id`): categories with path (main one first), descriptions, prices, stock, Yoast SEO, attributes, variations and images with URL and ALT |
 | `/prezzi/calcola` | GET | preview of the price update for a category |
 | `/prezzi/applica` | POST | applies the approved price update |
 | `/seo/stato` | GET | SEO overview of the whole catalog |
